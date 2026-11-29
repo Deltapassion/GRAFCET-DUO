@@ -1,0 +1,92 @@
+{
+  "name": "grafcet-duo",
+  "productName": "GRAFCET DUO",
+  "version": "1.0.0",
+  "description": "GRAFCET, simulation, parties opératives animées et programmes d'automates (Zelio, OpenPLC, Arduino)",
+  "homepage": "https://deltapassion.github.io/GRAFCET-DUO/",
+  "author": {
+    "name": "Jacques Branas",
+    "email": "deltapassion@gmx.com"
+  },
+  "license": "GPL-3.0-or-later",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "io.github.deltapassion.grafcetduo",
+    "productName": "GRAFCET DUO",
+    "copyright": "Jacques Branas — GNU GPL v3",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "icon.png",
+      "app/**"
+    ],
+    "afterPack": "./signer-mac.js",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "GRAFCET-DUO-Windows-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "multiLanguageInstaller": true,
+      "license": "build/LICENSE.txt",
+      "artifactName": "GRAFCET-DUO-Windows-Setup.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg"
+        },
+        {
+          "target": "zip"
+        }
+      ],
+      "category": "public.app-category.education",
+      "icon": "build/icon.png",
+      "identity": null,
+      "artifactName": "GRAFCET-DUO-macOS-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "GRAFCET DUO"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb",
+        "tar.gz"
+      ],
+      "category": "Education",
+      "icon": "build/icon.png",
+      "maintainer": "Jacques Branas <deltapassion@gmx.com>",
+      "synopsis": "GRAFCET, simulation et programmes d'automates",
+      "artifactName": "GRAFCET-DUO-Linux-${arch}.${ext}"
+    }
+  }
+}
