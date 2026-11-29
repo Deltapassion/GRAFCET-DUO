@@ -1,0 +1,13 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRAFCET DUO — Notice</title><link rel="icon" href="../favicon.png">
+<script>
+(function(){
+  var L = ["fr", "en", "es", "pt", "de", "it", "el", "zh", "ru", "uk", "ar", "sq"], l = new URLSearchParams(location.search).get('lang');
+  if (L.indexOf(l) < 0) { try { l = localStorage.getItem('grafcetduo.lang'); } catch(e) {} }
+  if (L.indexOf(l) < 0) { var n = navigator.languages || [navigator.language || 'fr']; l = 'fr';
+    for (var i = 0; i < n.length; i++) { var c = String(n[i]).slice(0, 2).toLowerCase(); if (L.indexOf(c) >= 0) { l = c; break; } } }
+  location.replace(l + '.html' + location.hash);
+})();
+</script>
+<style>body{font-family:system-ui,sans-serif;max-width:600px;margin:40px auto;padding:0 16px} li{margin:6px 0}</style></head>
+<body><h1>GRAFCET DUO — Notice</h1><ul><li><a href="fr.html">Français</a></li><li><a href="en.html">English</a></li><li><a href="es.html">Español</a></li><li><a href="pt.html">Português</a></li><li><a href="de.html">Deutsch</a></li><li><a href="it.html">Italiano</a></li><li><a href="el.html">Ελληνικά</a></li><li><a href="zh.html">中文</a></li><li><a href="ru.html">Русский</a></li><li><a href="uk.html">Українська</a></li><li><a href="ar.html">العربية</a></li><li><a href="sq.html">Shqip</a></li></ul></body></html>
