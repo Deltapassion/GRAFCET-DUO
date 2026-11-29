@@ -1,0 +1,33 @@
+GRAFCET DUO 1.0.0 — première version publique
+Jacques Branas, en collaboration avec Claude.ai — licence GNU GPL v3
+
+Le logiciel
+- Un seul fichier, GRAFCET-DUO.html : rien à installer, fonctionne sans Internet (Chrome ou Edge conseillés).
+- Interface en 12 langues : français, anglais, espagnol, portugais, allemand, italien, grec, chinois, russe, ukrainien, arabe, albanais.
+- Projets en onglets (réduire, plein écran, fermer), page blanche au démarrage, enregistrement automatique,
+  fichiers .grafcet, Annuler / Rétablir / Supprimer toujours visibles.
+
+GRAFCET et simulation
+- Dessin aéré au clavier (Entrée = transition et étape suivantes), divergences et convergences OU / ET,
+  temporisations, fronts, compteurs, vérification automatique, export SVG.
+- Simulation : étapes actives en vert, transitions validées en orange, pas à pas, vitesse de ×0,25 à ×5.
+
+Parties opératives
+- Systèmes tirés des TP avec leur fonctionnement à programmer : barrière (moteur sur l'axe), perceuse (moteurs embarqués),
+  porte coulissante (personnes, mur en briques), transfert de pièces (bac de réception), chariot, dégraissage, cuve,
+  remplissage d'un réservoir.
+- Tous les appareils se déplacent ; 12 types de capteurs ; arrêt d'urgence animé ; moteurs un ou deux sens.
+- Hydraulique : pompes, tuyaux, coudes, tés, croix, robinets, électrovannes, réservoirs, niveaux intermédiaires.
+- Export du sujet élève (sans GRAFCET ni schéma) pour l'ouvrir sur un autre ordinateur.
+
+Programmes et câblage
+- Affectation Zelio / OpenPLC / Arduino ; ladder Zelio en monitoring et fiche de saisie Zelio Soft 2 / Crouzet Soft ;
+  OpenPLC (ST) ; Arduino avec supervision en direct par USB.
+- Schéma de raccordement avec la bibliothèque de PDF DUO : repères à gauche et déplaçables, contacts animés,
+  relais thermique (clic : il clignote en orange foncé et son contact à ouverture s'ouvre ; clic sur le contact : réarmement),
+  corrigé automatique.
+
+Documentation
+- Notice illustrée en 12 langues (HTML et PDF), site deltapassion.github.io/GRAFCET-DUO, vidéos de présentation.
+
+Soutenir le projet : ko-fi.com/djlatinjazz — contact : deltapassion@gmx.com

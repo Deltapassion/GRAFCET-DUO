@@ -1,0 +1,747 @@
+0|# V sensors
+1|# V ∼ direct
+2|# V ∼ via # V / # V transformer
+3|# V ⎓ (PLC supply)
+4|# error(s)
+5|#. Input / output assignment
+6|#. Procedure in Zelio Soft
+7|#. The GRAFCET
+8|#. Block parameters
+9|(analog input used as on/off)
+10|(contact C#)
+11|(contact T#)
+12|(not used)
+13|(one coil per line, # contacts maximum). A normally closed contact is written in lower case (i#, m#…).
+14|(one per box, « ＋ action » button)
+15|) for #-# V sensors
+16|) rising edge,
+17|), an OpenPLC address or an Arduino pin to match your wiring.
+18|). Enter the lines in order, one coil per line.
+19|+# V inputs
+20|: # s after the activation of
+21|: NOT (bar)
+22|: counter
+23|: always true
+24|: step # active
+25|= t# + Init +
+26|STOP
+27|EMERGENCY STOP
+28|Continuous action
+29|Actuators controlled by
+30|Operated by the operative part
+31|Actions
+32|Actions (one per line)
+33|Activation of
+34|Assignment
+35|Variable assignment
+36|Show the operative part next to the GRAFCET
+37|Show the operation to program
+38|Maximise (full screen)
+39|Reminder
+40|Add
+41|Power supply
+42|# V ∼ / # V ⎓ power supply
+43|Switching on
+44|Undo (Ctrl+Z)
+45|After pressing the cycle start button (S#), the carriage goes down at high speed with the drill spindle turning, down to the middle position (S#). Then it keeps going down at low speed.
+46|After this wait, the basket goes back up (fch).
+48|Once at the top, the carriage goes to the far right (c#) where it will be unloaded.
+49|Emergency stop (mushroom head)
+50|Emergency stop (NC)
+51|Emergency stop (mushroom head, NC)
+52|Suction (inlet) side
+53|At start
+54|No operation described. Click « Edit » to write the scenario the students will have to program.
+55|Auto
+56|PLC
+57|PLC of the assignment
+58|Tank (decoration)
+59|Car park barrier
+60|Lifting barrier
+61|Internal bit
+62|Block
+63|Solenoid valve coil (cylinder)
+64|Solenoid valve / directional valve coil (Y)
+65|KM contactor coil
+66|KM contactor coil (A# / A#)
+67|Relay / contactor coil (KM, KA)
+68|Terminal
+69|Single terminal (X#)
+70|Terminals and connections
+71|Terminal block (X)
+72|Red stop button (NC)
+73|Blue start button
+74|Black start button
+75|Green start button
+76|Push button (choice of colour)
+77|NC push button
+78|NO push button
+79|Normally open push button
+80|Normally closed push button
+81|Buttons (control)
+82|Box
+83|Branch towards
+84|Connect the Arduino programmed with the generated sketch, then click « Connect » (Chrome or Edge).
+85|Sump / well (unlimited supply)
+86|C# (preset #)
+87|Capacity (litres)
+88|Capacity of the collecting bin (boxes)
+89|Sensor (operated by hand)
+90|Capacitive sensor
+91|Level sensor
+92|Motion detector sensor
+93|Roller limit switch sensor (NC)
+94|Roller limit switch sensor (NO)
+95|Inductive sensor
+96|Float switch sensor
+97|Magnetic sensor (reed switch)
+98|Magnetic reed switch sensor
+99|Low level sensor
+100|High level sensor
+101|Intermediate level sensor (optional)
+102|Through-beam photoelectric sensor
+103|Reflex photoelectric sensor
+104|Position sensor # (tank)
+105|Position sensor # (loading)
+106|Position sensor # (unloading)
+107|Low position sensor
+108|High position sensor
+109|Middle position sensor
+110|Station sensor
+111|Station sensor # (left)
+112|Pressure switch sensor
+113|Thermostat sensor
+114|Rod retracted sensor
+115|Rod extended sensor
+116|Ultrasonic sensor
+117|Sensors
+118|Sensors to the inputs
+119|Rating
+120|Load
+121|Load at start
+122|Load the carriage example
+123|Load the system
+124|Degreasing carriage
+125|Rail carriage / overhead crane (# to # stations)
+126|Choose a system first.
+127|Choose a symbol in the library on the left, start with the PLC.
+128|Choose a « Ready-made system » or add devices (« Add » menu).
+129|Click the round ＋ under step # (or Enter) to add the transition and the next step.
+130|Click the buttons, sensors, « ＋ box », person, vehicle… to act on the system
+131|Output control
+132|Selector switch
+133|Selector switch # /
+134|Latching switch
+135|Component (diagram)
+136|Counting C# (+# at each activation)
+137|Counter
+138|Counters
+139|Design:
+140|Firing conditions
+141|Contact
+142|Contact (NC)
+143|Contact (NO)
+144|NC interlock contact (#-#)
+145|NC electrical interlock contact (#-#)
+146|NO contact (#-#)
+147|Self-holding contact (NO #-#)
+148|Thermal overload relay contact (NC #-#)
+149|On-delay timed contact (NO)
+150|Normally open contact (NO)
+151|Normally closed contact (NC)
+152|Three-pole contactor (power contacts)
+153|Single-pole contactor (power pole)
+154|Contactors and relays
+155|Copy not possible here: use « Download ».
+156|Copy
+157|Copied to the clipboard.
+158|Automatic answer key
+159|#° elbow
+160|Colour
+161|Single-pole fuse holder / isolator
+162|Star connection (Dahlander high speed)
+163|Cylinder A stroke (s)
+164|Cylinder B stroke (s)
+165|Cross (# ports)
+166|Create a new program, choose the module model (SR# or SR#) and the language
+167|Create or load an operative part first.
+168|Tank and pump
+169|Detailed cycle:
+170|Down
+171|Carriage down
+172|Hoist down (optional)
+173|Basket down (M−)
+174|Circuit breaker
+175|Two-pole miniature circuit breaker
+176|Phase + neutral miniature circuit breaker
+177|Single-pole miniature circuit breaker
+178|Three-pole motor circuit breaker
+179|Duplicate
+180|Stroke time (s)
+181|Operating time (s)
+182|Full travel time (s)
+183|Up / down time (s)
+184|CYCLE START
+185|Flow (litres/s)
+186|Pump flow (%/s)
+187|Drain flow (%/s)
+188|Fully open tap flow (%/s)
+189|Move right
+190|Move right (C+)
+191|Move left
+192|Move left (C−)
+193|Deactivation of
+194|Capacitive detector (# wires)
+195|Motion detector (# wires)
+196|Motion / presence detector (# wires)
+197|Capacitive proximity detector (# wires)
+198|Inductive proximity detector (# wires)
+199|Belt start detector (optional)
+200|Belt end detector
+201|Inductive detector (# wires)
+202|Photoelectric / infrared detector (# wires)
+203|Ultrasonic detector (# wires)
+204|Vehicle detection (loop)
+205|In service
+206|In Edit mode, drag the sensors and motors to place them where you want. Position sensors detect where you place them (to create a new exercise).
+207|Save
+208|Save (Ctrl+S)
+209|Input
+210|Inputs
+211|Analog inputs used as on/off: {}. Possible at 0/24 V, but they will no longer be free for a 0-10 V sensor (tick « Reserve the analog inputs » to avoid them).
+212|Vertical spacing for « add next »
+213|Example
+214|Export SVG
+215|Export the drawing as a vector image
+216|Close
+217|Close this project
+218|Close the project « {} »? (Remember to save it first with « Save ».)
+219|Closing at high speed (direction # HS KM# + KM#) up to the intermediate closing sensor S#, then at low speed (KM#) up to the closing limit switch S#.
+220|Zelio sheet
+221|Zelio input sheet
+222|Zelio Soft input sheet
+223|Printable sheet for entering the program in Zelio Soft
+224|Unreadable file.
+225|Bottom limit switch
+226|Top limit switch
+227|Hoist bottom limit switch
+228|Hoist top limit switch
+229|Basket bottom limit switch (in the tank or resting on a station)
+230|Basket top limit switch
+231|NC roller limit switch
+232|NO roller limit switch
+233|End of initialisation (bit set to # on the first cycle)
+234|Rising edge of dcy
+235|Rising edge ↑dcy
+236|Leak / permanent consumption (%/s)
+237|Fuse
+240|GRAFCET alongside
+241|High speed
+242|High speed (stroke/s)
+243|High speed only with the star connection
+244|AC voltage source
+245|DC voltage source
+246|Print / PDF
+247|Init
+248|Initialisation (#st cycle)
+249|Switch (manual control)
+250|Float switch
+251|Float switch (level)
+252|Reed switch (ILS)
+254|The PLC is already on the diagram.
+255|LADDER
+256|The detection of a person (presence detector S#) opens the door.
+257|The drilling machine
+258|The pump stops at the high level. When consumption (manual tap under the tank) brings the water below the intermediate level (nm), the pump restarts.
+259|The sliding door
+260|The receptivity of t
+261|The receptivity of t{} is always false.
+262|Ladder (Zelio)
+263|Counter {} is compared with several values: Zelio has only one preset per counter.
+264|The cycle is over when both cylinders are retracted.
+265|The cycle ends when the carriage is back in the high position (S#).
+266|Motor M# is a two-speed Dahlander motor with two directions of rotation.
+267|The basket then goes down into this tank (fcb) where it stays for # seconds.
+268|The program has {} lines: Zelio Logic is limited to 120 lines in Ladder.
+269|The manual tap under the tank simulates water consumption.
+270|The « Go » light (H#) comes on.
+271|Cylinder A extends (A+) and pushes the box onto the platform up to S#.
+272|Variable names must be those of the GRAFCET. The sensors are then operated automatically during the simulation.
+273|Addresses are assigned automatically. You can force a Zelio address (e.g.
+274|Basket hoisting
+275|Links
+276|Length (× #)
+277|M# head travel
+278|M# spindle rotation
+279|START
+280|Hold (switch)
+281|Start
+282|Reverse (optional)
+283|Run direction
+284|Run direction # (optional)
+285|Hide the operative part
+286|Ground
+287|Mirror (M)
+288|My system
+289|Monitoring
+290|Up
+291|Carriage up
+292|Hoist up (optional)
+293|Basket up (M+)
+294|Motor
+295|Motor M# infeed conveyor
+296|Motor M# outfeed conveyor
+297|Three-phase induction motor
+298|Pump motor
+299|Door motor (two-direction Dahlander)
+300|Memory of dcy (previous cycle)
+301|Storing dcy for the next cycle
+302|Starting level (%)
+303|Number of stations
+304|New
+305|New GRAFCET
+306|New box every … s (# = manual)
+307|New project in a new tab
+308|Number
+310|OpenPLC (ST)
+311|Orientation
+312|Solenoid valve opening
+313|Opening at high speed (direction # HS KM# + star connection KM#) up to the intermediate opening sensor S#, then at low speed (KM#) up to the opening limit switch S#.
+314|Open
+315|Open a .grafcet file
+316|LS and HS at the same time!
+317|Operative part
+318|Not enough inputs/outputs on the {} for: {}.
+319|Step by step
+320|Switch to mode
+321|Go
+322|Switch to Edit mode to delete.
+323|Drilling machine
+324|Low speed
+325|Low speed (stroke/s)
+326|Rotate (R)
+327|Label position
+328|More than # counters: exceeds the Zelio capacity.
+329|More than # timers: exceeds the Zelio capacity.
+330|Junction point
+331|Pump
+332|Pump (filling)
+333|Centrifugal pump
+334|Sliding door
+335|Starting position of the boom
+336|Starting position of the door
+337|Starting position of the carriage
+338|Starting position of the basket
+339|Station / table (decoration)
+340|Starting station
+341|Pressure switch
+342|Pressure switch (contact operated by pressure)
+343|IEC #-# program in structured text, to upload to OpenPLC Runtime (« Programs » page → « Upload Program »).
+344|Generated programs
+345|Protection
+346|Power
+347|When the carriage is at the top left (c#, fch) and the cycle start button (BP Dcy) is pressed, the carriage goes above the degreasing tank (c#).
+348|When unloading is finished, the system returns to its starting position (c#) when the BP RC push button is pressed.
+349|Once the vehicle has passed, after # seconds, the boom goes back down (down KM#) to the bottom limit switch (fcb).
+350|When a vehicle is detected by the ground loop (v), the boom rises (motor M#, up KM#) to the top limit switch (fch).
+351|Connects
+352|Wiring
+353|Connected on the
+354|Discharge (outlet) side
+355|Auxiliary relay
+356|Auxiliary relays M used (#)
+357|Thermal overload relay (F)
+358|Three-pole thermal overload relay (power)
+359|Reset of
+360|Filling a tank
+361|Filling a tank (pump, pipes, levels)
+362|Filling a tank with a pump.
+363|Rod retraction (−)
+364|Drawn according to standard NF EN #. Zelio Logic and Zelio Soft are trademarks of Schneider Electric; GRAFCET DUO is not affiliated with Schneider Electric.
+365|Label
+366|Zelio address
+367|Potential label (L, N, +# V, # V, L#…)
+368|Tighten
+369|Manual tap
+370|Spindle rotation
+371|Receptivity
+372|Receptivities
+373|Shrink the tab
+374|Setting
+375|Settings
+376|Set up the operative part
+377|Set the parameters of the timers and counters (table above).
+378|Three-phase network
+379|Reserve the analog inputs (
+380|Tank (adjustable levels)
+381|Redo (Ctrl+Y)
+382|Role
+383|S# box at the stop
+384|S# presence detector
+385|S# door closed limit switch
+386|S# door open limit switch
+387|S# intermediate closing (slow down)
+388|S# intermediate opening (slow down)
+389|S# cylinder A retracted
+390|S# cylinder A extended
+391|S# cylinder B retracted
+392|S# cylinder B extended
+393|FACTORY EXIT
+394|STOP
+395|Enter the lines of the diagram below
+396|Diagram calculated from the Assignment tab (components and interlocks).
+397|PLC wiring diagram (automatic answer key)
+398|Diagram cleared (Ctrl+Z to undo).
+399|Diagram generated automatically from the assignment (for the teacher)
+400|Ladder diagram (# lines)
+401|Generated ladder diagram
+402|Isolator
+403|Two-pole fuse holder isolator #P
+404|Two-pole fuse holder isolator P + N
+405|Direction
+406|Direction # high speed = closing HS
+407|Direction # high speed = opening HS
+408|Direction # low speed = closing LS
+409|Direction # low speed = opening LS
+410|Intermediate sensor threshold (%)
+411|Simulation
+412|Siren / horn
+413|Bell
+414|Bell / horn
+415|Output
+416|Rod extension
+417|Rod extension (+)
+418|Sensor output
+419|Outputs
+420|Outputs (pre-actuators)
+421|# A relay outputs
+422|# A relay outputs (bottom)
+423|Pumping station
+424|Student exercise saved (without GRAFCET or diagram). On the other PC: « Open » button.
+425|Delete
+426|Delete (Del)
+427|Delete the selected item (Del)
+428|Delete the step
+429|Delete the transition
+430|Symbol
+431|System + GRAFCET answer key
+432|System loaded with a blank GRAFCET (Ctrl+Z to get the previous one back).
+433|Ready-made system
+434|Select / move (V)
+435|Select the item to delete first.
+436|Size
+437|Infeed conveyor
+438|Belt conveyor
+439|Outfeed conveyor
+440|Timer
+441|Timer T# = #s started by step
+442|Timers
+443|Earth
+444|Text
+445|Text (title, instruction)
+446|Label text
+447|Thermostat
+448|Thermostat (contact operated by temperature)
+449|Title
+450|Clear all
+451|Fit to view
+452|Parts transfer
+453|Control transformer (T)
+454|Control transformer (primary at the top)
+455|Transfer the program from the PC to the module (Transfer menu), then switch to mode
+456|Transition
+457|Travel
+458|Carriage travel
+459|Straight pipe
+460|Type
+461|Type A (on-delay), setpoint
+462|Tee (branch)
+463|Download
+464|Download (HTML)
+465|Pressing Stop (ar, normally closed button) stops everything and switches H# off.
+466|A carriage moves along a rail and, by positioning itself above a tank, cleans parts held in a basket by dipping them into a degreasing bath.
+467|Once at the low position (S#), it goes back up at high speed, still with the spindle turning. At the middle position, the carriage keeps going up but at low speed; the drill spindle stops turning.
+468|A transition links to a step, not to another transition.
+469|A variable starting with M or B is an internal bit.
+470|GRAFCET variable (for the animation)
+471|System variables
+472|Interlock
+473|Mechanical interlock (▽)
+474|Speed (px/s)
+475|Conveyor speed (px/s)
+476|Indicator light
+477|Indicator light (H)
+478|Check
+479|Cylinder A
+480|Cylinder B
+481|Double-acting cylinder
+482|Single-acting cylinder
+483|Zelio (generic)
+484|Zelio (text)
+485|Zoom +
+486|Zoom −
+487|upstream
+488|comes from
+490|above
+491|above the tank (c#)
+492|none
+493|no upstream step
+494|no downstream step
+495|no initial step
+496|auto
+497|automatic (on the left if possible)
+498|downstream
+499|degreasing tank
+500|collecting bin full: click on it to empty it
+501|lowered (closed)
+503|bottom
+504|bottom-right
+505|white
+506|blue
+507|coil
+508|« Stop » button (NC)
+509|« BP Dcy » button
+510|« BP RC » button
+511|« Dcy » button
+512|« Cycle start » button
+513|« Start » button
+514|sump
+515|cam
+516|capacitive
+517|sensor
+518|load down: raise it before moving the carriage!
+519|loading
+520|carriage
+521|click to strike
+522|click to open / close it
+523|consistent
+524|count
+525|conditional
+526|setpoint
+527|continuous
+528|star connection at low speed!
+529|in order
+531|previous dcy
+532|lowering only above the tank or a station!
+533|simple drawing
+534|right
+535|right and left at the same time!
+536|right-top
+537|unloading
+538|motion detector
+539|at the bottom
+540|at the bottom (resting on the station or in the tank)
+541|below
+542|at the top
+543|and check the operation with the GRAFCET.
+544|e.g. dcy,
+545|e.g. dcy·a or #s/X#
+548|closed
+549|closed
+550|roller limit switch (NC)
+551|roller limit switch (NO)
+552|falling edge
+553|left
+554|left-bottom
+555|high and low speed at the same time!
+556|high speed without the star connection ({})!
+557|grey
+558|top
+559|top-left
+560|horizontal
+561|inductive
+562|float switch
+563|yellow
+564|step {} does not exist
+565|the door is closing on a person!
+566|the drill goes down without turning!
+567|cylinder B is coming down on the badly placed box!
+568|both directions at the same time!
+569|raised (open)
+570|magnetic (reed switch)
+571|up and down at the same time!
+572|stored at activation
+573|low level
+574|black
+575|step number used twice
+576|orange
+577|or load a system in the « Operative part » tab
+578|open
+579|open
+580|goes to
+581|no interlock
+582|brick photo
+583|through-beam photoelectric
+584|reflex photoelectric
+585|pump
+586|pump running dry: nothing to suck in
+587|middle position
+588|station
+589|loading station (c#)
+590|unloading station (c#)
+591|pressure switch
+592|preset
+593|discharge closed or tank full
+594|reset
+595|tap closed
+596|red
+597|receiver
+598|reflector
+599|reserve
+600|tank
+601|tank full: overflowing!
+602|s# bottom
+603|s# top
+604|s# middle
+605|threshold
+606|timer on a non-existent step X{}
+607|thermostat
+608|electrical + mechanical interlock with
+609|electrical interlock with
+610|green
+611|vertical
+612|indicator light
+613|{}: thermal overload relay tripped. Click its contact to reset it.
+614|{} is both a continuous and a stored action: avoid it (the standard advises against it).
+615|{} auxiliary relays M used: check the capacity of your Zelio (try the « direct » method, which uses fewer).
+616|« Link » creates the transition between the two steps (OR convergence, sequence restart…).
+617|« {} »: cannot be translated directly on Zelio, replaced by « < ».
+618|About
+619|Solenoid valve (controlled)
+620|Drain solenoid valve (optional)
+621|Equations
+622|Step equations
+623|Step
+624|Active steps
+625|Drain / consumption
+626|on the right
+627|on the left
+628|at the activation of
+629|half open
+630|ultrasonic
+631|solenoid valve
+632|emitter
+633|initial step
+634|star
+635|drain
+636|— device
+637|— choose
+638|— draw a readable GRAFCET, simulate it and translate it automatically into a PLC program.
+640|→ Link to this step
+641|↕ Space out the whole GRAFCET
+642|↖ Select
+643|↶ Undo
+644|↷ Redo
+645|↺ Loop back to
+646|↺ Put everything back in place
+647|↺ close HS
+648|↺ close LS
+649|↺ up
+650|↻ Rotate
+651|↻ spindle
+652|↻ down
+653|↻ open HS
+654|↻ open LS
+655|⇋ Mirror
+656|⏸ Pause
+657|⑂ OR divergence (# branches)
+658|▴ Collapse
+659|▶ Simulation
+660|⚙ Set up
+661|✎ Edit
+662|✎ Edit the GRAFCET
+663|✎ Edit
+664|✓ GRAFCET consistent
+665|⟲ Init
+666|⟳ Rotate
+667|⫴ Add upstream (AND)
+668|⫴ AND divergence (# branches)
+669|＋ Action
+670|＋ Place the initial step
+671|＋ Transition
+672|＋ Transition and step below
+673|＋ box
+674|＋ person coming in
+675|＋ person going out
+676|＋ Step below
+677|📄 Operation to program
+678|📄 Exercise
+679|📡 Arduino supervision
+680|📤 Export the student exercise
+681|🔌 Connect the Arduino
+682|🗑 Delete
+683|# steps
+684|# transitions
+685|# inputs
+686|# outputs
+687|# lines
+688|# M relays
+689|Arduino: buttons wired to # V (INPUT_PULLUP)
+690|Tip: drag the label with the mouse to place it where you want.
+691|Sensor #: threshold (%)
+692|Carriage: # round trips
+693|{} — {} — generated by GRAFCET DUO
+694|Targets: Zelio Logic (ladder diagram to enter in Zelio Soft #, with a guided sheet), OpenPLC (IEC #-# structured text), Arduino (sketch with supervision through the serial port).
+695|Click a step, an action or a receptivity to edit it · drag to move · Del = delete · wheel = zoom
+696|Click « ＋ action » to add an action, click an action to edit it · the round ＋ adds the next part (or Enter)
+697|Click a symbol to set it up (label, GRAFCET variable) · drag to move · wheel = zoom
+698|Counting, preset # — reset by RC#
+699|Crouzet Millenium # CD# — # V DC, # inputs (IB to IG: also analog #-# V), # relay outputs # A
+700|Saves the operative part, the operation and the assignment, without the GRAFCET or the diagram: to give to the students (Open on the other PC)
+701|Inputs I#…I#: # V DC
+702|IB…IE: analog or # V DC
+703|Initialisation: activation of the initial step X#
+704|The pump stops when the high level (nh) is reached, or when the Stop button is pressed (ar, normally closed button: ar = # when pressed).
+705|The door stays open (waiting): it only closes again # seconds after nobody is detected any more.
+706|Link a button or a sensor to its input (e.g. dcy), a coil or a contactor contact to its output (e.g. KM#): in simulation, the contact opens or closes as on the real installation.
+707|When the cycle start push button (BP Dcy) is pressed — both cylinders being retracted (S# and S#) — the infeed conveyor (motor M#, contactor KM#) brings a box until it stops against the mechanical sensor S#. The outfeed conveyor (motor M#, KM#) also runs.
+708|Conveyor motor: forward
+709|Method: direct (saves M bits)
+710|Method: stored transitions (rigorous)
+711|Zelio notation: a normally closed (NC) contact is written in lower case (e.g.
+712|New initial step (I): to start a GRAFCET
+713|To go further: switch on an alarm light below the low level (nb), add a second backup pump…
+714|Then at the same time: cylinder B extends (B+) up to S# to turn the box towards the outfeed conveyor, and retracts (B−, with conveyor M#) up to S#; cylinder A retracts (A−) up to S#.
+715|Link (L): click the start item then the end item — step → step creates the transition
+716|Note: the basket is loaded and unloaded by hand. Checking that the basket has been unloaded is therefore confirmed with the BP RC push button.
+717|Simulation: press the input buttons on the right. Active steps are green, enabled transitions orange.
+718|Simulation: contacts linked to a variable open or close, energised coils turn green.
+719|Arduino sketch: open it in the Arduino IDE and upload it. It sends the GRAFCET state over the serial port for supervision.
+720|Draw a wire (W): click the points, finish on a terminal or double-click
+721|Pressing Start (m) puts the installation into service: the pump (KM#) draws water from the sump and fills the tank up to the high level (nh). Light H# shows that the installation is in service.
+722|Pressing the Start button (m) starts the pump (KM#) if the tank is not full: it fills the tank from the reserve and light H# comes on.
+723|Surface treatment: degreasing
+724|Wiring diagram — {}
+725|bin: # box
+726|click: vehicle
+727|person: remove
+728|⚠ The GRAFCET contains errors: the simulation may be incomplete.
+729|rod extension (port A+)
+730|rod retraction (port A−)
+731|or
+732|AND
+733|OR
+734|rod extension (port B+)
+735|rod retraction (port B−)
+736|bin: # boxes
+737|Drag the devices to place them · click to set their variables
+738|Supervision: the actuators follow the outputs of the real PLC
+739|IB…IG: analog or # V DC
+740|SR#B#BD — # V DC, # inputs (IB to IE: also analog #-# V), # relay outputs # A
+741|SR#E#BD — # V DC, # inputs (IB to IG: also analog #-# V), # relay outputs
+742|cylinder A
+743|cylinder B
+744|PDF DUO symbols
+745|Design:
+746|in collaboration with Claude.ai — free software, GNU GPL v3 licence.
+747|Website:
+748|User guide
+749|Contact:
+750|Support the project:
+751|▶ Run
+752|✎ Wire
+753|Wall
+754|Name
+755|Support the project
+756|e.g. {}
+757|⏏ Disconnect

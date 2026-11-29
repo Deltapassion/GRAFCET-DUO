@@ -1,0 +1,747 @@
+0|Sensori # V
+1|# V ∼ diretto
+2|# V ∼ tramite trasformatore # V / # V
+3|# V ⎓ (alimentazione del PLC)
+4|# errore/i
+5|#. Assegnazione degli ingressi / uscite
+6|#. Procedura in Zelio Soft
+7|#. Il GRAFCET
+8|#. Parametri dei blocchi
+9|(analogico usato in tutto o niente)
+10|(contatto C#)
+11|(contatto T#)
+12|(non usato)
+13|(una bobina per riga, al massimo # contatti). Un contatto normalmente chiuso si scrive in minuscolo (i#, m#…).
+14|(una per casella, pulsante « ＋ azione »)
+15|) per i sensori #-# V
+16|) fronte di salita,
+17|), un indirizzo OpenPLC o un pin Arduino secondo il vostro cablaggio.
+18|). Inserite le righe nell'ordine, una bobina per riga.
+19|Ingressi +# V
+20|: # s dopo l'attivazione di
+21|: NON (barra)
+22|: contatore
+23|: sempre vera
+24|: tappa # attiva
+25|= t# + Init +
+26|ARRESTO
+27|ARRESTO DI EMERGENZA
+28|Azione continua
+29|Attuatori comandati da
+30|Azionato dalla parte operativa
+31|Azioni
+32|Azioni (una per riga)
+33|Attivazione di
+34|Assegnazione
+35|Assegnazione delle variabili
+36|Mostrare la parte operativa accanto al GRAFCET
+37|Mostrare il funzionamento da programmare
+38|Ingrandire (schermo intero)
+39|Promemoria
+40|Aggiungi
+41|Alimentazione
+42|Alimentazione # V ∼ / # V ⎓
+43|Accensione
+44|Annulla (Ctrl+Z)
+45|Dopo aver premuto il pulsante di avvio ciclo (S#), il carrello scende in velocità rapida con il mandrino del trapano in rotazione, fino alla posizione intermedia (S#). Poi continua a scendere in velocità lenta.
+46|Dopo questa attesa, il cesto risale (fch).
+48|Arrivato in alto, il carrello va fino all'estremità destra (c#) dove sarà scaricato.
+49|Arresto di emergenza (a fungo)
+50|Arresto di emergenza (NC)
+51|Arresto di emergenza (a fungo, NC)
+52|Lato aspirazione (ingresso)
+53|All'inizio
+54|Nessun funzionamento descritto. Fate clic su « Modifica » per scrivere lo scenario che gli studenti dovranno programmare.
+55|Auto
+56|PLC
+57|PLC dell'assegnazione
+58|Vasca (decorazione)
+59|Sbarra di parcheggio
+60|Sbarra a bilico
+61|Bit interno
+62|Blocco
+63|Bobina di elettrovalvola (cilindro)
+64|Bobina di elettrovalvola / di distributore (Y)
+65|Bobina del contattore KM
+66|Bobina del contattore KM (A# / A#)
+67|Bobina di relè / contattore (KM, KA)
+68|Morsetto
+69|Morsetto singolo (X#)
+70|Morsetti e collegamenti
+71|Morsettiera (X)
+72|Pulsante di arresto rosso (NC)
+73|Pulsante di marcia blu
+74|Pulsante di marcia nero
+75|Pulsante di marcia verde
+76|Pulsante (colore a scelta)
+77|Pulsante NC
+78|Pulsante NO
+79|Pulsante normalmente aperto
+80|Pulsante normalmente chiuso
+81|Pulsanti (comando)
+82|Scatola
+83|Diramazione verso
+84|Collegate l'Arduino programmato con lo sketch generato, poi fate clic su « Connetti » (Chrome o Edge).
+85|Vasca di raccolta / pozzo (riserva illimitata)
+86|C# (presel. #)
+87|Capacità (litri)
+88|Capacità del contenitore di raccolta (scatole)
+89|Sensore (azionato a mano)
+90|Sensore capacitivo
+91|Sensore di livello
+92|Sensore di movimento
+93|Finecorsa a rotella (NC)
+94|Finecorsa a rotella (NO)
+95|Sensore induttivo
+96|Interruttore a galleggiante
+97|Sensore magnetico (reed)
+98|Sensore magnetico reed
+99|Sensore livello basso
+100|Sensore livello alto
+101|Sensore livello intermedio (facoltativo)
+102|Fotocellula a barriera
+103|Fotocellula a riflessione
+104|Sensore di posizione # (vasca)
+105|Sensore di posizione # (carico)
+106|Sensore di posizione # (scarico)
+107|Sensore posizione bassa
+108|Sensore posizione alta
+109|Sensore posizione intermedia
+110|Sensore di stazione
+111|Sensore di stazione # (a sinistra)
+112|Pressostato
+113|Termostato
+114|Sensore stelo rientrato
+115|Sensore stelo uscito
+116|Sensore a ultrasuoni
+117|Sensori
+118|Sensori verso gli ingressi
+119|Caratteristica
+120|Carico
+121|Carico all'inizio
+122|Caricare l'esempio del carrello
+123|Caricare il sistema
+124|Carrello di sgrassaggio
+125|Carrello su rotaia / carroponte (da # a # stazioni)
+126|Scegliete prima un sistema.
+127|Scegliete un simbolo nella libreria a sinistra, cominciate dal PLC.
+128|Scegliete un « Sistema pronto » o aggiungete dispositivi (menu « Aggiungi »).
+129|Fate clic sul ＋ tondo sotto la tappa # (o Invio) per aggiungere la transizione e la tappa successiva.
+130|Fate clic su pulsanti, sensori, « ＋ scatola », persona, veicolo… per agire sul sistema
+131|Comando delle uscite
+132|Selettore
+133|Selettore # /
+134|Selettore / interruttore a ritenuta
+135|Componente (schema)
+136|Conteggio C# (+# a ogni attivazione)
+137|Contatore
+138|Contatori
+139|Ideazione:
+140|Condizioni di superamento
+141|Contatto
+142|Contatto (NC)
+143|Contatto (NO)
+144|Contatto NC di interblocco (#-#)
+145|Contatto NC di interblocco elettrico (#-#)
+146|Contatto NO (#-#)
+147|Contatto di autoritenuta (NO #-#)
+148|Contatto del relè termico (NC #-#)
+149|Contatto temporizzato all'eccitazione (NO)
+150|Contatto normalmente aperto (NO)
+151|Contatto normalmente chiuso (NC)
+152|Contattore tripolare (contatti di potenza)
+153|Contattore unipolare (polo di potenza)
+154|Contattori e relè
+155|Copia impossibile qui: usate « Scarica ».
+156|Copia
+157|Copiato negli appunti.
+158|Correzione automatica
+159|Curva a #°
+160|Colore
+161|Sezionatore portafusibili unipolare
+162|Collegamento a stella (Dahlander velocità rapida)
+163|Corsa del cilindro A (s)
+164|Corsa del cilindro B (s)
+165|Croce (# attacchi)
+166|Creare un nuovo programma, scegliere il modello di modulo (SR# o SR#) e il linguaggio
+167|Create o caricate prima una parte operativa.
+168|Vasca e pompa
+169|Ciclo dettagliato:
+170|Discesa
+171|Discesa del carrello
+172|Discesa del paranco (facoltativa)
+173|Discesa del cesto (M−)
+174|Interruttore automatico
+175|Interruttore automatico bipolare
+176|Interruttore automatico fase + neutro
+177|Interruttore automatico unipolare
+178|Salvamotore tripolare
+179|Duplica
+180|Durata della corsa (s)
+181|Durata della manovra (s)
+182|Durata del percorso completo (s)
+183|Durata salita / discesa (s)
+184|AVVIO CICLO
+185|Portata (litri/s)
+186|Portata della pompa (%/s)
+187|Portata di svuotamento (%/s)
+188|Portata del rubinetto tutto aperto (%/s)
+189|Spostamento a destra
+190|Spostamento a destra (C+)
+191|Spostamento a sinistra
+192|Spostamento a sinistra (C−)
+193|Disattivazione di
+194|Sensore capacitivo (# fili)
+195|Rilevatore di movimento (# fili)
+196|Rilevatore di movimento / presenza (# fili)
+197|Sensore di prossimità capacitivo (# fili)
+198|Sensore di prossimità induttivo (# fili)
+199|Rilevatore inizio nastro (facoltativo)
+200|Rilevatore fine nastro
+201|Sensore induttivo (# fili)
+202|Fotocellula / infrarosso (# fili)
+203|Sensore a ultrasuoni (# fili)
+204|Rilevamento veicolo (spira)
+205|In servizio
+206|In Modifica, trascinate sensori e motori per posizionarli dove volete. I sensori di posizione rilevano dove li mettete (per creare un nuovo esercizio).
+207|Salva
+208|Salva (Ctrl+S)
+209|Ingresso
+210|Ingressi
+211|Ingressi analogici usati in tutto o niente: {}. Possibile a 0/24 V, ma non saranno più liberi per un sensore 0-10 V (spuntate « Riservare gli ingressi analogici » per evitarli).
+212|Spaziatura verticale per « aggiungi il seguito »
+213|Esempio
+214|Esporta SVG
+215|Esportare il disegno come immagine vettoriale
+216|Chiudi
+217|Chiudi questo progetto
+218|Chiudere il progetto « {} »? (Ricordatevi di salvarlo prima con « Salva ».)
+219|Chiusura in velocità rapida (senso # GV KM# + KM#) fino al sensore intermedio di chiusura S#, poi in velocità lenta (KM#) fino al finecorsa di chiusura S#.
+220|Scheda Zelio
+221|Scheda di inserimento Zelio
+222|Scheda di inserimento Zelio Soft
+223|Scheda stampabile per inserire il programma in Zelio Soft
+224|File illeggibile.
+225|Finecorsa basso
+226|Finecorsa alto
+227|Finecorsa basso del paranco
+228|Finecorsa alto del paranco
+229|Finecorsa basso del cesto (nella vasca o appoggiato su una stazione)
+230|Finecorsa alto del cesto
+231|Finecorsa a rotella NC
+232|Finecorsa a rotella NO
+233|Fine dell'inizializzazione (bit messo a # al primo ciclo)
+234|Fronte di salita di dcy
+235|Fronte di salita ↑dcy
+236|Perdita / consumo permanente (%/s)
+237|Fusibile
+240|GRAFCET accanto
+241|Velocità rapida
+242|Velocità rapida (corsa/s)
+243|Velocità rapida solo con il collegamento a stella
+244|Generatore di tensione alternata
+245|Generatore di tensione continua
+246|Stampa / PDF
+247|Init
+248|Inizializzazione (#° ciclo)
+249|Interruttore (comando manuale)
+250|Interruttore a galleggiante
+251|Interruttore a galleggiante (livello)
+252|Interruttore reed (ILS)
+254|Il PLC è già nello schema.
+255|LADDER
+256|Il rilevamento di una persona (rilevatore di presenza S#) provoca l'apertura della porta.
+257|Il trapano
+258|La pompa si ferma al livello alto. Quando il consumo (rubinetto manuale sotto il serbatoio) fa scendere l'acqua sotto il livello intermedio (nm), la pompa riparte.
+259|La porta scorrevole
+260|La recettività di t
+261|La recettività di t{} è sempre falsa.
+262|Ladder (Zelio)
+263|Il contatore {} è confrontato con più valori: Zelio ha una sola preselezione per contatore.
+264|Il ciclo è finito quando i due cilindri sono rientrati.
+265|Il ciclo termina quando il carrello è tornato in posizione alta (S#).
+266|Il motore M# è un motore Dahlander a due velocità e due sensi di rotazione.
+267|Il cesto scende allora in questa vasca (fcb) dove resta # secondi.
+268|Il programma ha {} righe: Zelio Logic è limitato a 120 righe in Ladder.
+269|Il rubinetto manuale sotto la vasca simula il consumo d'acqua.
+270|Si accende la spia « Passare » (H#).
+271|Il cilindro A esce (A+) e spinge la scatola sul piano fino a S#.
+272|I nomi delle variabili devono essere quelli del GRAFCET. I sensori sono allora azionati automaticamente durante la simulazione.
+273|Gli indirizzi sono assegnati automaticamente. Potete imporre un indirizzo Zelio (es.
+274|Sollevamento del cesto
+275|Link
+276|Lunghezza (× #)
+277|M# spostamento della testa
+278|M# rotazione del mandrino
+279|MARCIA
+280|Mantenere (selettore)
+281|Marcia
+282|Marcia indietro (facoltativa)
+283|Marcia senso
+284|Marcia senso # (facoltativa)
+285|Nascondere la parte operativa
+286|Massa
+287|Specchio (M)
+288|Il mio sistema
+289|Monitoraggio
+290|Salita
+291|Salita del carrello
+292|Salita del paranco (facoltativa)
+293|Salita del cesto (M+)
+294|Motore
+295|Motore M# nastro di arrivo
+296|Motore M# nastro di uscita
+297|Motore asincrono trifase
+298|Motore della pompa
+299|Motore della porta (Dahlander due sensi)
+300|Memoria di dcy (ciclo precedente)
+301|Memorizzazione di dcy per il ciclo successivo
+302|Livello iniziale (%)
+303|Numero di stazioni
+304|Nuovo
+305|Nuovo GRAFCET
+306|Nuova scatola ogni … s (# = manuale)
+307|Nuovo progetto in una nuova scheda
+308|Numero
+310|OpenPLC (ST)
+311|Orientamento
+312|Apertura dell'elettrovalvola
+313|Apertura in velocità rapida (senso # GV KM# + collegamento a stella KM#) fino al sensore intermedio di apertura S#, poi in velocità lenta (KM#) fino al finecorsa di apertura S#.
+314|Apri
+315|Aprire un file .grafcet
+316|Velocità lenta e rapida insieme!
+317|Parte operativa
+318|Ingressi/uscite insufficienti sul {} per: {}.
+319|Passo a passo
+320|Passare al modo
+321|Passare
+322|Passate al modo Modifica per eliminare.
+323|Trapano
+324|Velocità lenta
+325|Velocità lenta (corsa/s)
+326|Ruota (R)
+327|Posizione della sigla
+328|Più di # contatori: supera la capacità di Zelio.
+329|Più di # temporizzatori: supera la capacità di Zelio.
+330|Punto di giunzione
+331|Pompa
+332|Pompa (riempimento)
+333|Pompa centrifuga
+334|Porta scorrevole
+335|Posizione iniziale della sbarra
+336|Posizione iniziale della porta
+337|Posizione iniziale del carrello
+338|Posizione iniziale del cesto
+339|Stazione / banco (decorazione)
+340|Stazione di partenza
+341|Pressostato
+342|Pressostato (contatto comandato dalla pressione)
+343|Programma IEC #-# in testo strutturato, da caricare in OpenPLC Runtime (pagina « Programs » → « Upload Program »).
+344|Programmi generati
+345|Protezione
+346|Potenza
+347|Quando il carrello è in alto a sinistra (c#, fch) e si preme il pulsante di avvio ciclo (BP Dcy), il carrello va sopra la vasca di sgrassaggio (c#).
+348|Finito lo scarico, il sistema torna nella posizione di partenza (c#) premendo il pulsante BP RC.
+349|Passato il veicolo, dopo # secondi, la sbarra riscende (discesa KM#) fino al finecorsa basso (fcb).
+350|Quando la spira a terra rileva un veicolo (v), la sbarra si alza (motore M#, salita KM#) fino al finecorsa alto (fch).
+351|Collega
+352|Cablaggio
+353|Collegata dal
+354|Lato mandata (uscita)
+355|Relè ausiliario
+356|Relè ausiliari M usati (#)
+357|Relè termico (F)
+358|Relè termico tripolare (potenza)
+359|Azzeramento di
+360|Riempimento di un serbatoio
+361|Riempimento di un serbatoio (pompa, tubi, livelli)
+362|Riempimento di un serbatoio con una pompa.
+363|Rientro dello stelo (−)
+364|Rappresentazione secondo la norma NF EN #. Zelio Logic e Zelio Soft sono marchi di Schneider Electric; GRAFCET DUO non è affiliato a Schneider Electric.
+365|Sigla
+366|Indirizzo Zelio
+367|Sigla di potenziale (L, N, +# V, # V, L#…)
+368|Compattare
+369|Rubinetto manuale
+370|Rotazione del mandrino
+371|Recettività
+372|Recettività
+373|Ridurre la scheda
+374|Regolazione
+375|Regolazioni
+376|Regolare la parte operativa
+377|Regolare i parametri dei temporizzatori e dei contatori (tabella sopra).
+378|Rete trifase
+379|Riservare gli ingressi analogici (
+380|Serbatoio (livelli regolabili)
+381|Ripeti (Ctrl+Y)
+382|Ruolo
+383|S# scatola in battuta
+384|S# rilevatore di presenza
+385|S# finecorsa porta chiusa
+386|S# finecorsa porta aperta
+387|S# intermedio chiusura (rallentare)
+388|S# intermedio apertura (rallentare)
+389|S# cilindro A rientrato
+390|S# cilindro A uscito
+391|S# cilindro B rientrato
+392|S# cilindro B uscito
+393|USCITA FABBRICA
+394|STOP
+395|Inserire le righe dello schema qui sotto
+396|Schema calcolato dalla scheda Assegnazione (componenti e interblocchi).
+397|Schema di collegamento del PLC (correzione automatica)
+398|Schema cancellato (Ctrl+Z per annullare).
+399|Schema generato automaticamente dall'assegnazione (per il docente)
+400|Schema a contatti (# righe)
+401|Schema a contatti generato
+402|Sezionatore
+403|Sezionatore portafusibili bipolare #P
+404|Sezionatore portafusibili bipolare P + N
+405|Senso
+406|Senso # velocità rapida = chiusura GV
+407|Senso # velocità rapida = apertura GV
+408|Senso # velocità lenta = chiusura PV
+409|Senso # velocità lenta = apertura PV
+410|Soglia del sensore intermedio (%)
+411|Simulazione
+412|Sirena / clacson
+413|Suoneria
+414|Suoneria / clacson
+415|Uscita
+416|Uscita dello stelo
+417|Uscita dello stelo (+)
+418|Uscita del sensore
+419|Uscite
+420|Uscite (preattuatori)
+421|Uscite a relè # A
+422|Uscite a relè # A (in basso)
+423|Stazione di pompaggio
+424|Esercizio studente salvato (senza GRAFCET né schema). Sull'altro PC: pulsante « Apri ».
+425|Elimina
+426|Elimina (Canc)
+427|Eliminare l'elemento selezionato (Canc)
+428|Eliminare la tappa
+429|Eliminare la transizione
+430|Simbolo
+431|Sistema + GRAFCET corretto
+432|Sistema caricato con un GRAFCET vuoto (Ctrl+Z per ritrovare il precedente).
+433|Sistema pronto
+434|Selezione / spostamento (V)
+435|Selezionate prima l'elemento da eliminare.
+436|Dimensione
+437|Nastro di arrivo
+438|Nastro trasportatore
+439|Nastro di uscita
+440|Temporizzatore
+441|Temporizzatore T# = #s avviato dalla tappa
+442|Temporizzatori
+443|Terra
+444|Testo
+445|Testo (titolo, consegna)
+446|Testo dell'etichetta
+447|Termostato
+448|Termostato (contatto comandato dalla temperatura)
+449|Titolo
+450|Cancella tutto
+451|Vedi tutto
+452|Trasferimento di pezzi
+453|Trasformatore di comando (T)
+454|Trasformatore di comando (primario in alto)
+455|Trasferire il programma dal PC al modulo (menu Trasferimento), poi passare al modo
+456|Transizione
+457|Traslazione
+458|Traslazione del carrello
+459|Tubo diritto
+460|Tipo
+461|Tipo A (ritardo all'eccitazione), valore
+462|Raccordo a T (diramazione)
+463|Scarica
+464|Scarica (HTML)
+465|Premere Arresto (ar, pulsante normalmente chiuso) ferma tutto e spegne H#.
+466|Un carrello si sposta su una rotaia e, posizionandosi sopra una vasca, permette di pulire pezzi contenuti in un cesto immergendoli in un bagno di sgrassaggio.
+467|Arrivato in posizione bassa (S#), risale in velocità rapida, sempre con il mandrino in rotazione. Alla posizione intermedia il carrello continua a salire ma in velocità lenta; il mandrino del trapano smette di girare.
+468|Una transizione si collega a una tappa, non a un'altra transizione.
+469|Una variabile che inizia con M o B è un bit interno.
+470|Variabile del GRAFCET (per l'animazione)
+471|Variabili del sistema
+472|Interblocco
+473|Interblocco meccanico (▽)
+474|Velocità (px/s)
+475|Velocità dei nastri (px/s)
+476|Spia
+477|Spia (H)
+478|Verifica
+479|Cilindro A
+480|Cilindro B
+481|Cilindro a doppio effetto
+482|Cilindro a semplice effetto
+483|Zelio (generico)
+484|Zelio (testo)
+485|Zoom +
+486|Zoom −
+487|a monte
+488|arriva da
+490|sopra
+491|sopra la vasca (c#)
+492|nessuna
+493|nessuna tappa a monte
+494|nessuna tappa a valle
+495|nessuna tappa iniziale
+496|auto
+497|automatica (a sinistra se possibile)
+498|a valle
+499|vasca di sgrassaggio
+500|contenitore di raccolta pieno: fate clic per svuotarlo
+501|abbassata (chiusa)
+503|basso
+504|basso-destra
+505|bianco
+506|blu
+507|bobina
+508|pulsante « Arresto » (NC)
+509|pulsante « BP Dcy »
+510|pulsante « BP RC »
+511|pulsante « Dcy »
+512|pulsante « Avvio ciclo »
+513|pulsante « Marcia »
+514|vasca di raccolta
+515|camma
+516|capacitivo
+517|sensore
+518|carico in basso: sollevatelo prima di spostare il carrello!
+519|carico
+520|carrello
+521|clic per colpire
+522|clic per aprirlo / chiuderlo
+523|coerente
+524|contare
+525|condizionale
+526|valore
+527|continua
+528|collegamento a stella in velocità lenta!
+529|nell'ordine
+531|dcy prec.
+532|discesa solo sopra la vasca o una stazione!
+533|disegno semplice
+534|destra
+535|destra e sinistra insieme!
+536|destra-alto
+537|scarico
+538|rilevatore di movimento
+539|in basso
+540|in basso (appoggiato sulla stazione o nella vasca)
+541|sotto
+542|in alto
+543|e verificare il funzionamento con il GRAFCET.
+544|es. dcy,
+545|es. dcy·a o #s/X#
+548|chiuso
+549|chiusa
+550|finecorsa a rotella (NC)
+551|finecorsa a rotella (NO)
+552|fronte di discesa
+553|sinistra
+554|sinistra-basso
+555|velocità rapida e lenta insieme!
+556|velocità rapida senza il collegamento a stella ({})!
+557|grigio
+558|alto
+559|alto-sinistra
+560|orizzontale
+561|induttivo
+562|interruttore a galleggiante
+563|giallo
+564|la tappa {} non esiste
+565|la porta si chiude su una persona!
+566|la punta scende senza girare!
+567|il cilindro B scende sulla scatola mal posizionata!
+568|i due sensi insieme!
+569|alzata (aperta)
+570|magnetico (reed)
+571|salita e discesa insieme!
+572|memorizzate all'attivazione
+573|livello basso
+574|nero
+575|numero di tappa usato due volte
+576|arancione
+577|o caricate un sistema nella scheda « Parte operativa »
+578|aperto
+579|aperta
+580|va verso
+581|nessun interblocco
+582|foto di mattoni
+583|fotocellula a barriera
+584|fotocellula a riflessione
+585|pompa
+586|pompa a secco: niente da aspirare
+587|posizione intermedia
+588|stazione
+589|stazione di carico (c#)
+590|stazione di scarico (c#)
+591|pressostato
+592|preselezione
+593|mandata chiusa o serbatoio pieno
+594|azzeramento
+595|rubinetto chiuso
+596|rosso
+597|ricevitore
+598|catarifrangente
+599|riserva
+600|serbatoio
+601|serbatoio pieno: trabocca!
+602|s# basso
+603|s# alto
+604|s# intermedio
+605|soglia
+606|temporizzatore su una tappa X{} inesistente
+607|termostato
+608|interbl. elettrico + meccanico con
+609|interbl. elettrico con
+610|verde
+611|verticale
+612|spia
+613|{}: relè termico intervenuto. Fate clic sul suo contatto per riarmarlo.
+614|{} è sia un'azione continua sia memorizzata: da evitare (la norma lo sconsiglia).
+615|{} relè ausiliari M usati: verificate la capacità del vostro Zelio (provate il metodo « diretto », più economico).
+616|« Collega » crea la transizione tra le due tappe (convergenza in O, ripresa di sequenza…).
+617|« {} »: non traducibile direttamente su Zelio, sostituito da « < ».
+618|Informazioni
+619|Elettrovalvola (comandata)
+620|Elettrovalvola di svuotamento (facoltativa)
+621|Equazioni
+622|Equazioni delle tappe
+623|Tappa
+624|Tappe attive
+625|Scarico / consumo
+626|a destra
+627|a sinistra
+628|all'attivazione di
+629|a metà
+630|a ultrasuoni
+631|elettrovalvola
+632|emettitore
+633|tappa iniziale
+634|stella
+635|scarico
+636|— dispositivo
+637|— scegliere
+638|— disegnare un GRAFCET leggibile, simularlo e tradurlo automaticamente in programma per PLC.
+640|→ Collega a questa tappa
+641|↕ Distanziare tutto il GRAFCET
+642|↖ Selezione
+643|↶ Annulla
+644|↷ Ripeti
+645|↺ Ritorno a
+646|↺ Rimettere tutto a posto
+647|↺ chius. GV
+648|↺ chius. PV
+649|↺ salita
+650|↻ Ruota
+651|↻ mandrino
+652|↻ discesa
+653|↻ apert. GV
+654|↻ apert. PV
+655|⇋ Specchio
+656|⏸ Pausa
+657|⑂ Divergenza in O (# rami)
+658|▴ Riduci
+659|▶ Simulazione
+660|⚙ Regola
+661|✎ Modifica
+662|✎ Modifica il GRAFCET
+663|✎ Modifica
+664|✓ GRAFCET coerente
+665|⟲ Init
+666|⟳ Ruota
+667|⫴ Aggiungi a monte (E)
+668|⫴ Divergenza in E (# rami)
+669|＋ Azione
+670|＋ Posare la tappa iniziale
+671|＋ Transizione
+672|＋ Transizione e tappa sotto
+673|＋ scatola
+674|＋ persona che entra
+675|＋ persona che esce
+676|＋ Tappa sotto
+677|📄 Funzionamento da programmare
+678|📄 Esercizio
+679|📡 Supervisione Arduino
+680|📤 Esporta l'esercizio studente
+681|🔌 Collega l'Arduino
+682|🗑 Elimina
+683|# tappe
+684|# transizioni
+685|# ingressi
+686|# uscite
+687|# righe
+688|# relè M
+689|Arduino: pulsanti cablati verso # V (INPUT_PULLUP)
+690|Suggerimento: trascinate la sigla con il mouse per posizionarla dove volete.
+691|Sensore #: soglia (%)
+692|Carrello: # andate e ritorni
+693|{} — {} — generato da GRAFCET DUO
+694|Destinazioni: Zelio Logic (schema a contatti da inserire in Zelio Soft #, con scheda guidata), OpenPLC (testo strutturato IEC #-#), Arduino (sketch con supervisione tramite la porta seriale).
+695|Fate clic su una tappa, un'azione o una recettività per modificarla · trascinate per spostare · Canc = cancellare · rotellina = zoom
+696|Fate clic su « ＋ azione » per aggiungere un'azione, su un'azione per modificarla · il ＋ tondo aggiunge il seguito (o Invio)
+697|Fate clic su un simbolo per regolarlo (sigla, variabile del GRAFCET) · trascinate per spostare · rotellina = zoom
+698|Conteggio, preselezione # — azzeramento da RC#
+699|Crouzet Millenium # CD# — # V DC, # ingressi (da IB a IG: anche analogici #-# V), # uscite a relè # A
+700|Salva la parte operativa, il funzionamento e l'assegnazione, senza il GRAFCET né lo schema: da dare agli studenti (Apri sull'altro PC)
+701|Ingressi I#…I#: # V DC
+702|IB…IE: analogico o # V DC
+703|Inizializzazione: attivazione della tappa iniziale X#
+704|La pompa si ferma quando si raggiunge il livello alto (nh), o premendo il pulsante Arresto (ar, pulsante normalmente chiuso: ar = # quando si preme).
+705|La porta resta aperta (attesa): si richiude solo # secondi dopo che nessuno è più rilevato.
+706|Collegate un pulsante o un sensore al suo ingresso (es. dcy), una bobina o un contatto di contattore alla sua uscita (es. KM#): in simulazione il contatto si apre o si chiude come sull'impianto.
+707|Quando si preme il pulsante di avvio ciclo (BP Dcy) — con i due cilindri rientrati (S# e S#) — il nastro di arrivo (motore M#, contattore KM#) porta una scatola fino a battere sul sensore meccanico S#. Anche il nastro di uscita (motore M#, KM#) gira.
+708|Motore del nastro: marcia avanti
+709|Metodo: diretto (risparmia bit M)
+710|Metodo: transizioni memorizzate (rigoroso)
+711|Notazione Zelio: un contatto normalmente chiuso (NC) si scrive in minuscolo (es.
+712|Nuova tappa iniziale (I): per cominciare un GRAFCET
+713|Per andare oltre: accendere una spia di allarme sotto il livello basso (nb), aggiungere una seconda pompa di riserva…
+714|Poi contemporaneamente: il cilindro B esce (B+) fino a S# per riorientare la scatola sul nastro di uscita, e rientra (B−, con il nastro M#) fino a S#; il cilindro A rientra (A−) fino a S#.
+715|Collega (L): fate clic sull'elemento di partenza poi su quello di arrivo — tappa → tappa crea la transizione
+716|Nota: il carico e lo scarico del cesto si fanno a mano. Il fatto che il cesto sia scaricato è quindi confermato dal pulsante BP RC.
+717|Simulazione: premete i pulsanti di ingresso a destra. Le tappe attive sono in verde, le transizioni abilitate in arancione.
+718|Simulazione: i contatti collegati a una variabile si aprono o si chiudono, le bobine alimentate diventano verdi.
+719|Sketch Arduino: apritelo nell'IDE Arduino e caricatelo. Invia lo stato del GRAFCET sulla porta seriale per la supervisione.
+720|Tracciare un filo (W): fate clic sui punti, terminate su un morsetto o con doppio clic
+721|Premere Marcia (m) mette in servizio l'impianto: la pompa (KM#) aspira l'acqua dalla vasca di raccolta e riempie il serbatoio fino al livello alto (nh). La spia H# indica che l'impianto è in servizio.
+722|Premere il pulsante Marcia (m) avvia la pompa (KM#) se la vasca non è piena: la riempie dalla riserva e si accende la spia H#.
+723|Trattamento superficiale: sgrassaggio
+724|Schema di collegamento — {}
+725|contenitore: # scatola
+726|clic: veicolo
+727|persona: togliere
+728|⚠ Il GRAFCET contiene errori: la simulazione può essere incompleta.
+729|uscita dello stelo (attacco A+)
+730|rientro dello stelo (attacco A−)
+731|o
+732|E
+733|O
+734|uscita dello stelo (attacco B+)
+735|rientro dello stelo (attacco B−)
+736|contenitore: # scatole
+737|Trascinate i dispositivi per posizionarli · fate clic per regolarne le variabili
+738|Supervisione: gli attuatori seguono le uscite del PLC reale
+739|IB…IG: analogico o # V DC
+740|SR#B#BD — # V DC, # ingressi (da IB a IE: anche analogici #-# V), # uscite a relè # A
+741|SR#E#BD — # V DC, # ingressi (da IB a IG: anche analogici #-# V), # uscite a relè
+742|cilindro A
+743|cilindro B
+744|simboli PDF DUO
+745|Ideazione:
+746|in collaborazione con Claude.ai — software libero, licenza GNU GPL v3.
+747|Sito:
+748|Manuale
+749|Contatto:
+750|Sostenere il progetto:
+751|▶ Avvia
+752|✎ Filo
+753|Muro
+754|Nome
+755|Sostieni il progetto
+756|es. {}
+757|⏏ Disconnetti

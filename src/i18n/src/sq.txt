@@ -1,0 +1,747 @@
+0|Sensorë # V
+1|# V ∼ drejtpërdrejt
+2|# V ∼ me transformator # V / # V
+3|# V ⎓ (ushqimi i kontrolluesit)
+4|# gabim(e)
+5|#. Caktimi i hyrjeve / daljeve
+6|#. Procedura në Zelio Soft
+7|#. GRAFCET-i
+8|#. Parametrat e blloqeve
+9|(hyrje analoge e përdorur si ndez/fik)
+10|(kontakt C#)
+11|(kontakt T#)
+12|(i papërdorur)
+13|(një bobinë për rresht, të shumtën # kontakte). Kontakti normalisht i mbyllur shkruhet me shkronja të vogla (i#, m#…).
+14|(një për kuti, butoni « ＋ veprim »)
+15|) për sensorët #-# V
+16|) front në rritje,
+17|), një adresë OpenPLC ose një pin Arduino sipas kabllimit tuaj.
+18|). Futni rreshtat me radhë, një bobinë për rresht.
+19|Hyrje +# V
+20|: # s pas aktivizimit të
+21|: JO (vizë)
+22|: numërues
+23|: gjithmonë e vërtetë
+24|: hapi # aktiv
+25|= t# + Init +
+26|NDALIM
+27|NDALIM EMERGJENCE
+28|Veprim i vazhdueshëm
+29|Aktuatorët e komanduar nga
+30|Vihet në punë nga pjesa operative
+31|Veprimet
+32|Veprimet (një për rresht)
+33|Aktivizimi i
+34|Caktimi
+35|Caktimi i variablave
+36|Shfaq pjesën operative pranë GRAFCET-it
+37|Shfaq funksionimin për t'u programuar
+38|Zmadho (ekran i plotë)
+39|Kujtesë
+40|Shto
+41|Ushqimi
+42|Ushqim # V ∼ / # V ⎓
+43|Ndezje
+44|Anulo (Ctrl+Z)
+45|Pasi shtypet butoni i nisjes së ciklit (S#), karroca zbret me shpejtësi të madhe me boshtin e trapanit duke u rrotulluar, deri në pozicionin e mesëm (S#). Pastaj vazhdon të zbresë me shpejtësi të vogël.
+46|Pas kësaj pritjeje, shporta ngjitet përsëri (fch).
+48|Kur arrin lart, karroca shkon deri në skajin e djathtë (c#) ku do të shkarkohet.
+49|Ndalim emergjence (buton kërpudhë)
+50|Ndalim emergjence (NM)
+51|Ndalim emergjence (buton kërpudhë, NM)
+52|Ana e thithjes (hyrja)
+53|Në fillim
+54|Nuk është përshkruar asnjë funksionim. Klikoni « Ndrysho » për të shkruar skenarin që nxënësit do të programojnë.
+55|Auto
+56|Kontrolluesi
+57|Kontrolluesi i caktimit
+58|Vaskë (dekor)
+59|Barrierë parkimi
+60|Barrierë ngritëse
+61|Bit i brendshëm
+62|Bllok
+63|Bobina e elektrovalvulës (cilindër)
+64|Bobina e elektrovalvulës / shpërndarësit (Y)
+65|Bobina e kontaktorit KM
+66|Bobina e kontaktorit KM (A# / A#)
+67|Bobina e stafetës / kontaktorit (KM, KA)
+68|Klemë
+69|Klemë e vetme (X#)
+70|Klemat dhe lidhjet
+71|Morseti i klemave (X)
+72|Buton ndalimi i kuq (NM)
+73|Buton nisjeje blu
+74|Buton nisjeje i zi
+75|Buton nisjeje jeshil
+76|Buton shtypës (ngjyra sipas zgjedhjes)
+77|Buton shtypës NM
+78|Buton shtypës NH
+79|Buton shtypës normalisht i hapur
+80|Buton shtypës normalisht i mbyllur
+81|Butonat (komanda)
+82|Kuti
+83|Degëzim drejt
+84|Lidhni Arduino-n e programuar me sketch-in e krijuar, pastaj klikoni « Lidhu » (Chrome ose Edge).
+85|Rezervuar grumbullimi / pus (rezervë e pakufizuar)
+86|C# (paracaktim #)
+87|Kapaciteti (litra)
+88|Kapaciteti i kontejnerit të marrjes (kuti)
+89|Sensor (i vënë në punë me dorë)
+90|Sensor kapacitiv
+91|Sensor niveli
+92|Detektor lëvizjeje
+93|Ndërprerës fundi me rrotull (NM)
+94|Ndërprerës fundi me rrotull (NH)
+95|Sensor induktiv
+96|Ndërprerës me notues
+97|Sensor magnetik (reed)
+98|Sensor magnetik reed
+99|Sensor i nivelit të ulët
+100|Sensor i nivelit të lartë
+101|Sensor i nivelit të mesëm (opsional)
+102|Sensor fotoelektrik me pengesë
+103|Sensor fotoelektrik refleks
+104|Sensor pozicioni # (vaska)
+105|Sensor pozicioni # (ngarkimi)
+106|Sensor pozicioni # (shkarkimi)
+107|Sensor i pozicionit të poshtëm
+108|Sensor i pozicionit të sipërm
+109|Sensor i pozicionit të mesëm
+110|Sensor stacioni
+111|Sensor stacioni # (majtas)
+112|Presostat
+113|Termostat
+114|Sensor: shufra brenda
+115|Sensor: shufra jashtë
+116|Sensor tejzanor
+117|Sensorët
+118|Sensorët drejt hyrjeve
+119|Karakteristika
+120|Ngarkesa
+121|Ngarkesa në fillim
+122|Ngarko shembullin e karrocës
+123|Ngarko sistemin
+124|Karroca e çyndyrosjes
+125|Karrocë mbi shina / vinç urë (nga # deri në # stacione)
+126|Zgjidhni fillimisht një sistem.
+127|Zgjidhni një simbol në bibliotekën majtas, filloni me kontrolluesin.
+128|Zgjidhni një « Sistem të gatshëm » ose shtoni pajisje (menyja « Shto »).
+129|Klikoni ＋ e rrumbullakët nën hapin # (ose Enter) për të shtuar tranzicionin dhe hapin pasues.
+130|Klikoni butonat, sensorët, « ＋ kuti », personin, automjetin… për të vepruar mbi sistemin
+131|Komanda e daljeve
+132|Çelës zgjedhës
+133|Çelës zgjedhës # /
+134|Çelës me fiksim
+135|Përbërësi (skema)
+136|Numërim C# (+# në çdo aktivizim)
+137|Numërues
+138|Numëruesit
+139|Krijimi:
+140|Kushtet e kalimit
+141|Kontakt
+142|Kontakt (NM)
+143|Kontakt (NH)
+144|Kontakt NM bllokimi (#-#)
+145|Kontakt NM bllokimi elektrik (#-#)
+146|Kontakt NH (#-#)
+147|Kontakt vetëmbajtjeje (NH #-#)
+148|Kontakti i stafetës termike (NM #-#)
+149|Kontakt i vonuar në ndezje (NH)
+150|Kontakt normalisht i hapur (NH)
+151|Kontakt normalisht i mbyllur (NM)
+152|Kontaktor tripolar (kontaktet e fuqisë)
+153|Kontaktor njëpolar (poli i fuqisë)
+154|Kontaktorë dhe stafeta
+155|Kopjimi nuk është i mundur këtu: përdorni « Shkarko ».
+156|Kopjo
+157|U kopjua në kujtesën e fragmenteve.
+158|Zgjidhje automatike
+159|Bërryl #°
+160|Ngjyra
+161|Ndarës me siguresë njëpolar
+162|Lidhje yll (shpejtësi e madhe Dahlander)
+163|Kursi i cilindrit A (s)
+164|Kursi i cilindrit B (s)
+165|Kryq (# lidhje)
+166|Krijoni një program të ri, zgjidhni modelin e modulit (SR# ose SR#) dhe gjuhën
+167|Krijoni ose ngarkoni fillimisht një pjesë operative.
+168|Vaskë dhe pompë
+169|Cikli i hollësishëm:
+170|Zbritje
+171|Zbritja e karrocës
+172|Zbritja e vinçit (opsionale)
+173|Zbritja e shportës (M−)
+174|Ndërprerës automatik
+175|Ndërprerës automatik dypolar
+176|Ndërprerës automatik fazë + neutër
+177|Ndërprerës automatik njëpolar
+178|Ndërprerës mbrojtës motori tripolar
+179|Dyfisho
+180|Kohëzgjatja e kursit (s)
+181|Kohëzgjatja e manovrës (s)
+182|Kohëzgjatja e rrugës së plotë (s)
+183|Kohëzgjatja ngjitje / zbritje (s)
+184|NISJA E CIKLIT
+185|Prurja (litra/s)
+186|Prurja e pompës (%/s)
+187|Prurja e zbrazjes (%/s)
+188|Prurja e rubinetit krejt të hapur (%/s)
+189|Lëvizje djathtas
+190|Lëvizje djathtas (C+)
+191|Lëvizje majtas
+192|Lëvizje majtas (C−)
+193|Çaktivizimi i
+194|Detektor kapacitiv (# tela)
+195|Detektor lëvizjeje (# tela)
+196|Detektor lëvizjeje / pranie (# tela)
+197|Detektor afërsie kapacitiv (# tela)
+198|Detektor afërsie induktiv (# tela)
+199|Detektor i fillimit të shiritit (opsional)
+200|Detektor i fundit të shiritit
+201|Detektor induktiv (# tela)
+202|Detektor fotoelektrik / infra i kuq (# tela)
+203|Detektor tejzanor (# tela)
+204|Zbulimi i automjetit (lak)
+205|Në punë
+206|Në Redaktim, tërhiqni sensorët dhe motorët për t'i vendosur ku të doni. Sensorët e pozicionit zbulojnë aty ku i vendosni (për të krijuar një ushtrim të ri).
+207|Ruaj
+208|Ruaj (Ctrl+S)
+209|Hyrje
+210|Hyrjet
+211|Hyrje analoge të përdorura si ndez/fik: {}. E mundur në 0/24 V, por nuk do të jenë më të lira për një sensor 0-10 V (shënoni « Rezervo hyrjet analoge » për t'i shmangur).
+212|Hapësira vertikale për « shto vazhdimin »
+213|Shembull
+214|Eksporto SVG
+215|Eksporto vizatimin si imazh vektorial
+216|Mbyll
+217|Mbyll këtë projekt
+218|Të mbyllet projekti « {} »? (Mos harroni ta ruani më parë me « Ruaj ».)
+219|Mbyllje me shpejtësi të madhe (drejtimi # GV KM# + KM#) deri te sensori i ndërmjetëm i mbylljes S#, pastaj me shpejtësi të vogël (KM#) deri te ndërprerësi i fundit të mbylljes S#.
+220|Fleta Zelio
+221|Fleta e futjes Zelio
+222|Fleta e futjes Zelio Soft
+223|Fletë e printueshme për të futur programin në Zelio Soft
+224|Skedar i palexueshëm.
+225|Ndërprerës fundi poshtë
+226|Ndërprerës fundi lart
+227|Ndërprerës fundi i vinçit poshtë
+228|Ndërprerës fundi i vinçit lart
+229|Ndërprerës fundi i shportës poshtë (në vaskë ose e vendosur në stacion)
+230|Ndërprerës fundi i shportës lart
+231|Ndërprerës fundi me rrotull NM
+232|Ndërprerës fundi me rrotull NH
+233|Fundi i inicializimit (biti vendoset në # në ciklin e parë)
+234|Fronti në rritje i dcy
+235|Front në rritje ↑dcy
+236|Rrjedhje / konsum i përhershëm (%/s)
+237|Siguresë
+240|GRAFCET-i pranë
+241|Shpejtësi e madhe
+242|Shpejtësi e madhe (kurs/s)
+243|Shpejtësia e madhe vetëm me lidhjen yll
+244|Burim tensioni alternativ
+245|Burim tensioni të vazhduar
+246|Printo / PDF
+247|Init
+248|Inicializimi (cikli i #)
+249|Çelës (komandë manuale)
+250|Ndërprerës me notues
+251|Ndërprerës me notues (nivel)
+252|Ndërprerës reed (ILS)
+254|Kontrolluesi është tashmë në skemë.
+255|LADDER
+256|Zbulimi i një personi (detektori i pranisë S#) shkakton hapjen e derës.
+257|Trapani
+258|Pompa ndalon në nivelin e lartë. Kur konsumi (rubineti manual nën rezervuar) e ul ujin nën nivelin e mesëm (nm), pompa niset përsëri.
+259|Dera rrëshqitëse
+260|Kushti i kalimit të t
+261|Kushti i kalimit të t{} është gjithmonë i rremë.
+262|Ladder (Zelio)
+263|Numëruesi {} krahasohet me disa vlera: Zelio ka vetëm një paracaktim për numërues.
+264|Cikli mbaron kur të dy cilindrat janë brenda.
+265|Cikli mbaron kur karroca është kthyer në pozicionin e sipërm (S#).
+266|Motori M# është motor Dahlander me dy shpejtësi dhe dy drejtime rrotullimi.
+267|Shporta zbret atëherë në këtë vaskë (fcb) ku lihet # sekonda.
+268|Programi ka {} rreshta: Zelio Logic kufizohet në 120 rreshta në Ladder.
+269|Rubineti manual nën vaskë simulon konsumin e ujit.
+270|Ndizet llamba « Kaloni » (H#).
+271|Cilindri A del (A+) dhe e shtyn kutinë mbi platformë deri te S#.
+272|Emrat e variablave duhet të jenë ata të GRAFCET-it. Kështu sensorët vihen në punë automatikisht gjatë simulimit.
+273|Adresat caktohen automatikisht. Mund të vendosni një adresë Zelio (p.sh.
+274|Ngritja e shportës
+275|Lidhje
+276|Gjatësia (× #)
+277|M# lëvizja e kokës
+278|M# rrotullimi i boshtit
+279|NISJE
+280|Mbaj (çelës)
+281|Nisje
+282|Prapa (opsionale)
+283|Punë në drejtimin
+284|Punë në drejtimin # (opsionale)
+285|Fshih pjesën operative
+286|Masa
+287|Pasqyrë (M)
+288|Sistemi im
+289|Monitorimi
+290|Ngjitje
+291|Ngjitja e karrocës
+292|Ngjitja e vinçit (opsionale)
+293|Ngjitja e shportës (M+)
+294|Motor
+295|Motori M# shiriti i hyrjes
+296|Motori M# shiriti i daljes
+297|Motor asinkron trefazor
+298|Motori i pompës
+299|Motori i derës (Dahlander me dy drejtime)
+300|Kujtesa e dcy (cikli i mëparshëm)
+301|Ruajtja e dcy për ciklin pasues
+302|Niveli fillestar (%)
+303|Numri i stacioneve
+304|I ri
+305|GRAFCET i ri
+306|Kuti e re çdo … s (# = me dorë)
+307|Projekt i ri në një skedë të re
+308|Numri
+310|OpenPLC (ST)
+311|Orientimi
+312|Hapja e elektrovalvulës
+313|Hapje me shpejtësi të madhe (drejtimi # GV KM# + lidhje yll KM#) deri te sensori i ndërmjetëm i hapjes S#, pastaj me shpejtësi të vogël (KM#) deri te ndërprerësi i fundit të hapjes S#.
+314|Hap
+315|Hap një skedar .grafcet
+316|Shpejtësia e vogël dhe e madhe njëkohësisht!
+317|Pjesa operative
+318|Hyrje/dalje të pamjaftueshme në {} për: {}.
+319|Hap pas hapi
+320|Kalo në modalitetin
+321|Kaloni
+322|Kaloni në modalitetin Redaktim për të fshirë.
+323|Trapan
+324|Shpejtësi e vogël
+325|Shpejtësi e vogël (kurs/s)
+326|Rrotullo (R)
+327|Vendi i shenjës
+328|Më shumë se # numërues: tejkalon kapacitetin e Zelio-s.
+329|Më shumë se # kohëmatës: tejkalon kapacitetin e Zelio-s.
+330|Pikë bashkimi
+331|Pompë
+332|Pompë (mbushje)
+333|Pompë centrifugale
+334|Derë rrëshqitëse
+335|Pozicioni fillestar i shufrës së barrierës
+336|Pozicioni fillestar i derës
+337|Pozicioni fillestar i karrocës
+338|Pozicioni fillestar i shportës
+339|Stacion / tavolinë (dekor)
+340|Stacioni i nisjes
+341|Presostat
+342|Presostat (kontakt i komanduar nga presioni)
+343|Program IEC #-# në tekst të strukturuar, për ta ngarkuar në OpenPLC Runtime (faqja « Programs » → « Upload Program »).
+344|Programet e krijuara
+345|Mbrojtja
+346|Fuqia
+347|Kur karroca është lart majtas (c#, fch) dhe shtypet butoni i nisjes së ciklit (BP Dcy), karroca shkon mbi vaskën e çyndyrosjes (c#).
+348|Kur mbaron shkarkimi, sistemi kthehet në pozicionin fillestar (c#) duke shtypur butonin BP RC.
+349|Pasi kalon automjeti, pas # sekondash, shufra zbret (zbritja KM#) deri te ndërprerësi i fundit poshtë (fcb).
+350|Kur laku në tokë zbulon një automjet (v), shufra ngrihet (motori M#, ngjitja KM#) deri te ndërprerësi i fundit lart (fch).
+351|Lidh
+352|Kabllimi
+353|E lidhur nga
+354|Ana e shtytjes (dalja)
+355|Stafetë ndihmëse
+356|Stafetat ndihmëse M të përdorura (#)
+357|Stafetë termike (F)
+358|Stafetë termike tripolare (fuqi)
+359|Rivendosja në zero e
+360|Mbushja e një rezervuari
+361|Mbushja e një rezervuari (pompë, tuba, nivele)
+362|Mbushja e një rezervuari me pompë.
+363|Hyrja e shufrës (−)
+364|Paraqitje sipas standardit NF EN #. Zelio Logic dhe Zelio Soft janë marka të Schneider Electric; GRAFCET DUO nuk është i lidhur me Schneider Electric.
+365|Shenja
+366|Adresa Zelio
+367|Shenjë potenciali (L, N, +# V, # V, L#…)
+368|Ngjesh
+369|Rubinet manual
+370|Rrotullimi i boshtit
+371|Kushti i kalimit
+372|Kushtet e kalimit
+373|Zvogëlo skedën
+374|Rregullim
+375|Rregullimet
+376|Rregullo pjesën operative
+377|Rregulloni parametrat e kohëmatësve dhe numëruesve (tabela më sipër).
+378|Rrjet trefazor
+379|Rezervo hyrjet analoge (
+380|Rezervuar (nivele të rregullueshme)
+381|Ribëj (Ctrl+Y)
+382|Roli
+383|S# kutia në ndalesë
+384|S# detektor pranie
+385|S# ndërprerës fundi: dera e mbyllur
+386|S# ndërprerës fundi: dera e hapur
+387|S# i ndërmjetëm i mbylljes (ngadalëso)
+388|S# i ndërmjetëm i hapjes (ngadalëso)
+389|S# cilindri A brenda
+390|S# cilindri A jashtë
+391|S# cilindri B brenda
+392|S# cilindri B jashtë
+393|DALJA E FABRIKËS
+394|STOP
+395|Futni rreshtat e skemës më poshtë
+396|Skemë e llogaritur nga skeda Caktimi (përbërës dhe bllokime).
+397|Skema e lidhjes së kontrolluesit (zgjidhje automatike)
+398|Skema u fshi (Ctrl+Z për ta anuluar).
+399|Skemë e krijuar automatikisht nga caktimi (për mësuesin)
+400|Skemë me kontakte (# rreshta)
+401|Skema me kontakte e krijuar
+402|Ndarës
+403|Ndarës me siguresa dypolar #P
+404|Ndarës me siguresa dypolar P + N
+405|Drejtimi
+406|Drejtimi # shpejtësi e madhe = mbyllje GV
+407|Drejtimi # shpejtësi e madhe = hapje GV
+408|Drejtimi # shpejtësi e vogël = mbyllje PV
+409|Drejtimi # shpejtësi e vogël = hapje PV
+410|Pragu i sensorit të mesëm (%)
+411|Simulimi
+412|Sirenë / bori
+413|Zile
+414|Zile / bori
+415|Dalje
+416|Dalja e shufrës
+417|Dalja e shufrës (+)
+418|Dalja e sensorit
+419|Daljet
+420|Daljet (paraaktuatorët)
+421|Dalje me stafetë # A
+422|Dalje me stafetë # A (poshtë)
+423|Stacion pompimi
+424|Ushtrimi i nxënësit u ruajt (pa GRAFCET dhe pa skemë). Në kompjuterin tjetër: butoni « Hap ».
+425|Fshi
+426|Fshi (Del)
+427|Fshi elementin e zgjedhur (Del)
+428|Fshi hapin
+429|Fshi tranzicionin
+430|Simbol
+431|Sistemi + GRAFCET i korrigjuar
+432|Sistemi u ngarkua me një GRAFCET bosh (Ctrl+Z për të rikthyer të mëparshmin).
+433|Sistem i gatshëm
+434|Zgjedhje / zhvendosje (V)
+435|Zgjidhni fillimisht elementin që do të fshihet.
+436|Madhësia
+437|Shiriti i hyrjes
+438|Shirit transportues
+439|Shiriti i daljes
+440|Kohëmatës
+441|Kohëmatësi T# = # s i nisur nga hapi
+442|Kohëmatësit
+443|Tokëzim
+444|Tekst
+445|Tekst (titull, udhëzim)
+446|Teksti i etiketës
+447|Termostat
+448|Termostat (kontakt i komanduar nga temperatura)
+449|Titulli
+450|Fshi të gjitha
+451|Shiko të gjitha
+452|Transferimi i pjesëve
+453|Transformator komande (T)
+454|Transformator komande (primari lart)
+455|Transferoni programin nga kompjuteri te moduli (menyja Transferim), pastaj kaloni në modalitetin
+456|Tranzicion
+457|Zhvendosje
+458|Zhvendosja e karrocës
+459|Tub i drejtë
+460|Lloji
+461|Lloji A (vonesë në ndezje), vlera
+462|Rakord T (degëzim)
+463|Shkarko
+464|Shkarko (HTML)
+465|Shtypja e Ndalimit (ar, buton normalisht i mbyllur) ndal gjithçka dhe fik H#.
+466|Një karrocë lëviz mbi një shinë dhe, duke u vendosur mbi një vaskë, pastron pjesë të vendosura në një shportë duke i zhytur në një banjë çyndyrosjeje.
+467|Në pozicionin e poshtëm (S#), ngjitet përsëri me shpejtësi të madhe, gjithmonë me boshtin duke u rrotulluar. Në pozicionin e mesëm, karroca vazhdon të ngjitet por me shpejtësi të vogël; boshti i trapanit ndalon së rrotulluari.
+468|Një tranzicion lidhet me një hap, jo me një tranzicion tjetër.
+469|Një variabël që fillon me M ose B është bit i brendshëm.
+470|Variabli i GRAFCET-it (për animacionin)
+471|Variablat e sistemit
+472|Bllokimi
+473|Bllokim mekanik (▽)
+474|Shpejtësia (px/s)
+475|Shpejtësia e shiritave (px/s)
+476|Llambë sinjalizuese
+477|Llambë sinjalizuese (H)
+478|Kontrolli
+479|Cilindri A
+480|Cilindri B
+481|Cilindër me veprim të dyfishtë
+482|Cilindër me veprim të thjeshtë
+483|Zelio (i përgjithshëm)
+484|Zelio (tekst)
+485|Zmadho +
+486|Zvogëlo −
+487|para
+488|vjen nga
+490|sipër
+491|mbi vaskë (c#)
+492|asnjë
+493|asnjë hap para
+494|asnjë hap pas
+495|asnjë hap fillestar
+496|auto
+497|automatike (majtas nëse është e mundur)
+498|pas
+499|vaska e çyndyrosjes
+500|kontejneri i marrjes është plot: klikoni mbi të për ta zbrazur
+501|e ulur (e mbyllur)
+503|poshtë
+504|poshtë-djathtas
+505|e bardhë
+506|blu
+507|bobinë
+508|butoni « Ndalim » (NM)
+509|butoni « BP Dcy »
+510|butoni « BP RC »
+511|butoni « Dcy »
+512|butoni « Nisja e ciklit »
+513|butoni « Nisje »
+514|rezervuar grumbullimi
+515|kamë
+516|kapacitiv
+517|sensor
+518|ngarkesa poshtë: ngrijeni para se të lëvizni karrocën!
+519|ngarkimi
+520|karroca
+521|klikoni për të goditur
+522|klikoni për ta hapur / mbyllur
+523|në rregull
+524|numëro
+525|me kusht
+526|vlera
+527|i vazhdueshëm
+528|lidhje yll në shpejtësi të vogël!
+529|me radhë
+531|dcy i mëparshëm
+532|zbritje vetëm mbi vaskë ose mbi një stacion!
+533|vizatim i thjeshtë
+534|djathtas
+535|djathtas dhe majtas njëkohësisht!
+536|djathtas-lart
+537|shkarkimi
+538|detektor lëvizjeje
+539|poshtë
+540|poshtë (e vendosur në stacion ose në vaskë)
+541|nën
+542|lart
+543|dhe kontrolloni funksionimin me GRAFCET-in.
+544|p.sh. dcy,
+545|p.sh. dcy·a ose #s/X#
+548|i mbyllur
+549|e mbyllur
+550|ndërprerës fundi me rrotull (NM)
+551|ndërprerës fundi me rrotull (NH)
+552|front në rënie
+553|majtas
+554|majtas-poshtë
+555|shpejtësia e madhe dhe e vogël njëkohësisht!
+556|shpejtësi e madhe pa lidhjen yll ({})!
+557|gri
+558|lart
+559|lart-majtas
+560|horizontal
+561|induktiv
+562|ndërprerës me notues
+563|e verdhë
+564|hapi {} nuk ekziston
+565|dera po mbyllet mbi një person!
+566|turjela zbret pa u rrotulluar!
+567|cilindri B zbret mbi kutinë e vendosur keq!
+568|të dy drejtimet njëkohësisht!
+569|e ngritur (e hapur)
+570|magnetik (reed)
+571|ngjitje dhe zbritje njëkohësisht!
+572|të ruajtura në aktivizim
+573|nivel i ulët
+574|e zezë
+575|numri i hapit përdoret dy herë
+576|portokalli
+577|ose ngarkoni një sistem në skedën « Pjesa operative »
+578|i hapur
+579|e hapur
+580|shkon drejt
+581|pa bllokim
+582|foto me tulla
+583|fotoelektrik me pengesë
+584|fotoelektrik refleks
+585|pompë
+586|pompa punon thatë: s'ka çfarë të thithë
+587|pozicioni i mesëm
+588|stacion
+589|stacioni i ngarkimit (c#)
+590|stacioni i shkarkimit (c#)
+591|presostat
+592|paracaktim
+593|shtytja e mbyllur ose rezervuari plot
+594|rivendosje në zero
+595|rubineti i mbyllur
+596|e kuqe
+597|marrës
+598|reflektor
+599|rezervë
+600|rezervuar
+601|rezervuari plot: po derdhet!
+602|s# poshtë
+603|s# lart
+604|s# mes
+605|pragu
+606|kohëmatës mbi një hap X{} që nuk ekziston
+607|termostat
+608|bllok. elektrik + mekanik me
+609|bllok. elektrik me
+610|jeshile
+611|vertikal
+612|llambë sinjalizuese
+613|{}: stafeta termike u shkëput. Klikoni kontaktin e saj për ta rivendosur.
+614|{} është njëkohësisht veprim i vazhdueshëm dhe i ruajtur: shmangeni (standardi nuk e këshillon).
+615|{} stafeta ndihmëse M të përdorura: kontrolloni kapacitetin e Zelio-s suaj (provoni metodën « të drejtpërdrejtë », më ekonomike).
+616|« Lidh » krijon tranzicionin midis dy hapave (konvergjencë OSE, rifillim sekuence…).
+617|« {} »: nuk përkthehet drejtpërdrejt në Zelio, u zëvendësua me « < ».
+618|Rreth
+619|Elektrovalvulë (e komanduar)
+620|Elektrovalvulë zbrazjeje (opsionale)
+621|Ekuacionet
+622|Ekuacionet e hapave
+623|Hap
+624|Hapat aktivë
+625|Shkarkim / konsum
+626|djathtas
+627|majtas
+628|në aktivizimin e
+629|gjysmë e hapur
+630|tejzanor
+631|elektrovalvulë
+632|emetues
+633|hap fillestar
+634|yll
+635|shkarkim
+636|— pajisje
+637|— zgjidh
+638|— vizatoni një GRAFCET të lexueshëm, simulojeni dhe përktheni automatikisht në program kontrolluesi.
+640|→ Lidh me këtë hap
+641|↕ Hap hapësirë në gjithë GRAFCET-in
+642|↖ Zgjedhje
+643|↶ Anulo
+644|↷ Ribëj
+645|↺ Kthim te
+646|↺ Ktheji të gjitha në vend
+647|↺ mbyll. GV
+648|↺ mbyll. PV
+649|↺ ngjitje
+650|↻ Rrotullo
+651|↻ boshti
+652|↻ zbritje
+653|↻ hap. GV
+654|↻ hap. PV
+655|⇋ Pasqyrë
+656|⏸ Pauzë
+657|⑂ Degëzim OSE (# degë)
+658|▴ Palos
+659|▶ Simulimi
+660|⚙ Rregullo
+661|✎ Ndrysho
+662|✎ Ndrysho GRAFCET-in
+663|✎ Redaktim
+664|✓ GRAFCET në rregull
+665|⟲ Init
+666|⟳ Rrotullo
+667|⫴ Shto para (DHE)
+668|⫴ Degëzim DHE (# degë)
+669|＋ Veprim
+670|＋ Vendos hapin fillestar
+671|＋ Tranzicion
+672|＋ Tranzicion dhe hap poshtë
+673|＋ kuti
+674|＋ person që hyn
+675|＋ person që del
+676|＋ Hap poshtë
+677|📄 Funksionimi për t'u programuar
+678|📄 Ushtrimi
+679|📡 Mbikëqyrja Arduino
+680|📤 Eksporto ushtrimin e nxënësit
+681|🔌 Lidh Arduino-n
+682|🗑 Fshi
+683|# hapa
+684|# tranzicione
+685|# hyrje
+686|# dalje
+687|# rreshta
+688|# stafeta M
+689|Arduino: butonat të lidhur me # V (INPUT_PULLUP)
+690|Këshillë: tërhiqeni shenjën me miun për ta vendosur ku të doni.
+691|Sensori #: pragu (%)
+692|Karroca: # vajtje-ardhje
+693|{} — {} — krijuar me GRAFCET DUO
+694|Objektivat: Zelio Logic (skemë me kontakte për t'u futur në Zelio Soft #, me fletë udhëzuese), OpenPLC (tekst i strukturuar IEC #-#), Arduino (sketch me mbikëqyrje përmes portës seriale).
+695|Klikoni një hap, një veprim ose një kusht kalimi për ta ndryshuar · tërhiqni për ta zhvendosur · Del = fshi · rrota = zmadhim
+696|Klikoni « ＋ veprim » për të shtuar një veprim, një veprim për ta ndryshuar · ＋ e rrumbullakët shton vazhdimin (ose Enter)
+697|Klikoni një simbol për ta rregulluar (shenja, variabli i GRAFCET-it) · tërhiqni për ta zhvendosur · rrota = zmadhim
+698|Numërim, paracaktim # — rivendosje nga RC#
+699|Crouzet Millenium # CD# — # V DC, # hyrje (IB deri IG: edhe analoge #-# V), # dalje me stafetë # A
+700|Ruan pjesën operative, funksionimin dhe caktimin, pa GRAFCET dhe pa skemë: për t'ua dhënë nxënësve (Hap në kompjuterin tjetër)
+701|Hyrjet I#…I#: # V DC
+702|IB…IE: analoge ose # V DC
+703|Inicializimi: aktivizimi i hapit fillestar X#
+704|Pompa ndalon kur arrihet niveli i lartë (nh), ose duke shtypur butonin Ndalim (ar, buton normalisht i mbyllur: ar = # kur shtypet).
+705|Dera mbetet e hapur (pritje): mbyllet vetëm # sekonda pasi nuk zbulohet më askush.
+706|Lidhni një buton ose sensor me hyrjen e tij (p.sh. dcy), një bobinë ose kontakt kontaktori me daljen e tij (p.sh. KM#): në simulim kontakti hapet ose mbyllet si në instalim.
+707|Kur shtypet butoni i nisjes së ciklit (BP Dcy) — me të dy cilindrat brenda (S# dhe S#) — shiriti i hyrjes (motori M#, kontaktori KM#) sjell një kuti derisa ajo ndalon te sensori mekanik S#. Edhe shiriti i daljes (motori M#, KM#) rrotullohet.
+708|Motori i shiritit: përpara
+709|Metoda: e drejtpërdrejtë (kursen bitet M)
+710|Metoda: tranzicione të ruajtura (e rreptë)
+711|Shënimi Zelio: kontakti normalisht i mbyllur (NM) shkruhet me shkronja të vogla (p.sh.
+712|Hap i ri fillestar (I): për të filluar një GRAFCET
+713|Për të shkuar më tej: ndizni një llambë alarmi nën nivelin e ulët (nb), shtoni një pompë të dytë rezervë…
+714|Pastaj njëkohësisht: cilindri B del (B+) deri te S# për ta kthyer kutinë drejt shiritit të daljes, dhe hyn (B−, me shiritin M#) deri te S#; cilindri A hyn (A−) deri te S#.
+715|Lidh (L): klikoni elementin e nisjes pastaj atë të mbërritjes — hap → hap krijon tranzicionin
+716|Vërejtje: ngarkimi dhe shkarkimi i shportës bëhen me dorë. Prandaj fakti që shporta është shkarkuar konfirmohet me butonin BP RC.
+717|Simulimi: shtypni butonat e hyrjeve djathtas. Hapat aktivë janë jeshilë, tranzicionet e mundshme portokalli.
+718|Simulimi: kontaktet e lidhura me një variabël hapen ose mbyllen, bobinat e ushqyera bëhen jeshile.
+719|Sketch Arduino: hapeni në Arduino IDE dhe ngarkojeni. Dërgon gjendjen e GRAFCET-it në portën seriale për mbikëqyrje.
+720|Vizato një tel (W): klikoni pikat, përfundoni në një klemë ose me klikim të dyfishtë
+721|Shtypja e Nisjes (m) e vë instalimin në punë: pompa (KM#) thith ujin nga rezervuari i grumbullimit dhe mbush rezervuarin deri në nivelin e lartë (nh). Llamba H# tregon që instalimi është në punë.
+722|Shtypja e butonit Nisje (m) ndez pompën (KM#) nëse vaska nuk është plot: e mbush vaskën nga rezerva dhe ndizet llamba H#.
+723|Trajtimi i sipërfaqes: çyndyrosja
+724|Skema e lidhjes — {}
+725|kontejneri: # kuti
+726|klikoni: automjet
+727|person: hiq
+728|⚠ GRAFCET-i ka gabime: simulimi mund të jetë i paplotë.
+729|dalja e shufrës (porta A+)
+730|hyrja e shufrës (porta A−)
+731|ose
+732|DHE
+733|OSE
+734|dalja e shufrës (porta B+)
+735|hyrja e shufrës (porta B−)
+736|kontejneri: # kuti
+737|Tërhiqni pajisjet për t'i vendosur · klikoni për të rregulluar variablat e tyre
+738|Mbikëqyrja: aktuatorët ndjekin daljet e kontrolluesit real
+739|IB…IG: analoge ose # V DC
+740|SR#B#BD — # V DC, # hyrje (IB deri IE: edhe analoge #-# V), # dalje me stafetë # A
+741|SR#E#BD — # V DC, # hyrje (IB deri IG: edhe analoge #-# V), # dalje me stafetë
+742|cilindri A
+743|cilindri B
+744|simbolet PDF DUO
+745|Krijimi:
+746|në bashkëpunim me Claude.ai — softuer i lirë, licenca GNU GPL v3.
+747|Faqja:
+748|Udhëzuesi
+749|Kontakti:
+750|Mbështetni projektin:
+751|▶ Nis
+752|✎ Tel
+753|Mur
+754|Emri
+755|Mbështet projektin
+756|p.sh. {}
+757|⏏ Shkëput

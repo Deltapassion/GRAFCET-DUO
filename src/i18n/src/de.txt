@@ -1,0 +1,747 @@
+0|Sensoren # V
+1|# V ∼ direkt
+2|# V ∼ über Transformator # V / # V
+3|# V ⎓ (SPS-Versorgung)
+4|# Fehler
+5|#. Zuordnung der Ein- / Ausgänge
+6|#. Vorgehen in Zelio Soft
+7|#. Der GRAFCET
+8|#. Parameter der Bausteine
+9|(Analogeingang als binär genutzt)
+10|(Kontakt C#)
+11|(Kontakt T#)
+12|(nicht benutzt)
+13|(eine Spule pro Zeile, höchstens # Kontakte). Ein Öffner wird kleingeschrieben (i#, m#…).
+14|(eines pro Feld, Schaltfläche « ＋ Aktion »)
+15|) für Sensoren #-# V
+16|) steigende Flanke,
+17|), eine OpenPLC-Adresse oder einen Arduino-Pin passend zu Ihrer Verdrahtung.
+18|). Geben Sie die Zeilen der Reihe nach ein, eine Spule pro Zeile.
+19|Eingänge +# V
+20|: # s nach der Aktivierung von
+21|: NICHT (Strich)
+22|: Zähler
+23|: immer wahr
+24|: Schritt # aktiv
+25|= t# + Init +
+26|AUS
+27|NOT-HALT
+28|Kontinuierliche Aktion
+29|Aktoren angesteuert durch
+30|Vom Prozess betätigt
+31|Aktionen
+32|Aktionen (eine pro Zeile)
+33|Aktivierung von
+34|Zuordnung
+35|Zuordnung der Variablen
+36|Prozess neben dem GRAFCET anzeigen
+37|Zu programmierende Funktion anzeigen
+38|Maximieren (Vollbild)
+39|Gedächtnisstütze
+40|Hinzufügen
+41|Versorgung
+42|Versorgung # V ∼ / # V ⎓
+43|Einschalten
+44|Rückgängig (Strg+Z)
+45|Nach Drücken des Taster Zyklusstart (S#) fährt der Schlitten im Eilgang mit drehender Bohrspindel bis zur Mittelstellung (S#) nach unten. Danach fährt er im Schleichgang weiter nach unten.
+46|Nach dieser Wartezeit fährt der Korb wieder hoch (fch).
+48|Oben angekommen fährt der Wagen ganz nach rechts (c#), wo er entladen wird.
+49|Not-Halt (Pilztaster)
+50|Not-Halt (Öffner)
+51|Not-Halt (Pilztaster, Öffner)
+52|Saugseite (Eingang)
+53|Zu Beginn
+54|Keine Funktion beschrieben. Klicken Sie auf « Ändern », um das Szenario zu schreiben, das die Lernenden programmieren sollen.
+55|Auto
+56|SPS
+57|SPS der Zuordnung
+58|Becken (Dekoration)
+59|Parkplatzschranke
+60|Schrankenanlage
+61|Merker
+62|Baustein
+63|Magnetventilspule (Zylinder)
+64|Magnetventil- / Wegeventilspule (Y)
+65|Schützspule KM
+66|Schützspule KM (A# / A#)
+67|Relais- / Schützspule (KM, KA)
+68|Klemme
+69|Einzelklemme (X#)
+70|Klemmen und Verbindungen
+71|Klemmleiste (X)
+72|Roter Aus-Taster (Öffner)
+73|Blauer Ein-Taster
+74|Schwarzer Ein-Taster
+75|Grüner Ein-Taster
+76|Taster (Farbe wählbar)
+77|Taster Öffner
+78|Taster Schließer
+79|Taster Schließer
+80|Taster Öffner
+81|Taster (Bedienung)
+82|Karton
+83|Abzweig in Richtung
+84|Schließen Sie den mit dem erzeugten Sketch programmierten Arduino an und klicken Sie auf « Verbinden » (Chrome oder Edge).
+85|Sammelbecken / Brunnen (unbegrenzter Vorrat)
+86|C# (Vorwahl #)
+87|Fassungsvermögen (Liter)
+88|Fassungsvermögen des Auffangbehälters (Kartons)
+89|Sensor (von Hand betätigt)
+90|Kapazitiver Sensor
+91|Füllstandssensor
+92|Bewegungsmelder
+93|Rollenendschalter (Öffner)
+94|Rollenendschalter (Schließer)
+95|Induktiver Sensor
+96|Schwimmerschalter
+97|Magnetischer Sensor (Reedkontakt)
+98|Reedkontakt-Sensor
+99|Sensor Füllstand niedrig
+100|Sensor Füllstand hoch
+101|Sensor Füllstand mittel (optional)
+102|Einweg-Lichtschranke
+103|Reflexions-Lichtschranke
+104|Positionssensor # (Becken)
+105|Positionssensor # (Beladen)
+106|Positionssensor # (Entladen)
+107|Sensor untere Stellung
+108|Sensor obere Stellung
+109|Sensor Mittelstellung
+110|Stationssensor
+111|Stationssensor # (links)
+112|Druckschalter
+113|Thermostat
+114|Sensor Kolbenstange eingefahren
+115|Sensor Kolbenstange ausgefahren
+116|Ultraschallsensor
+117|Sensoren
+118|Sensoren zu den Eingängen
+119|Kennwert
+120|Last
+121|Last zu Beginn
+122|Beispiel Wagen laden
+123|System laden
+124|Entfettungswagen
+125|Schienenwagen / Laufkran (# bis # Stationen)
+126|Wählen Sie zuerst ein System.
+127|Wählen Sie ein Symbol in der Bibliothek links, beginnen Sie mit der SPS.
+128|Wählen Sie ein « Fertiges System » oder fügen Sie Geräte hinzu (Menü « Hinzufügen »).
+129|Klicken Sie auf das runde ＋ unter Schritt # (oder Eingabe), um die Transition und den nächsten Schritt hinzuzufügen.
+130|Klicken Sie auf Taster, Sensoren, « ＋ Karton », Person, Fahrzeug…, um auf das System einzuwirken
+131|Ansteuerung der Ausgänge
+132|Wahlschalter
+133|Wahlschalter # /
+134|Rastschalter
+135|Bauteil (Schaltplan)
+136|Zählen C# (+# bei jeder Aktivierung)
+137|Zähler
+138|Zähler
+139|Entwicklung:
+140|Schaltbedingungen
+141|Kontakt
+142|Kontakt (Öffner)
+143|Kontakt (Schließer)
+144|Verriegelungsöffner (#-#)
+145|Elektrischer Verriegelungsöffner (#-#)
+146|Schließer (#-#)
+147|Selbsthaltekontakt (Schließer #-#)
+148|Kontakt des Motorschutzrelais (Öffner #-#)
+149|Ansprechverzögerter Kontakt (Schließer)
+150|Schließer (NO)
+151|Öffner (NC)
+152|Dreipoliges Schütz (Hauptkontakte)
+153|Einpoliges Schütz (Hauptpol)
+154|Schütze und Relais
+155|Kopieren hier nicht möglich: « Herunterladen » verwenden.
+156|Kopieren
+157|In die Zwischenablage kopiert.
+158|Automatische Lösung
+159|Winkel #°
+160|Farbe
+161|Einpoliger Sicherungstrenner
+162|Sternschaltung (Dahlander-Eilgang)
+163|Hub Zylinder A (s)
+164|Hub Zylinder B (s)
+165|Kreuzstück (# Anschlüsse)
+166|Neues Programm anlegen, Modultyp (SR# oder SR#) und Sprache wählen
+167|Legen Sie zuerst einen Prozess an oder laden Sie einen.
+168|Behälter und Pumpe
+169|Ausführlicher Ablauf:
+170|Ab
+171|Wagen ab
+172|Hebezeug ab (optional)
+173|Korb ab (M−)
+174|Leitungsschutzschalter
+175|Zweipoliger Leitungsschutzschalter
+176|Leitungsschutzschalter Phase + Neutralleiter
+177|Einpoliger Leitungsschutzschalter
+178|Dreipoliger Motorschutzschalter
+179|Duplizieren
+180|Hubzeit (s)
+181|Stellzeit (s)
+182|Dauer der ganzen Fahrt (s)
+183|Dauer Heben / Senken (s)
+184|ZYKLUSSTART
+185|Durchfluss (Liter/s)
+186|Pumpenleistung (%/s)
+187|Entleerungsleistung (%/s)
+188|Durchfluss des ganz offenen Hahns (%/s)
+189|Fahrt nach rechts
+190|Fahrt nach rechts (C+)
+191|Fahrt nach links
+192|Fahrt nach links (C−)
+193|Deaktivierung von
+194|Kapazitiver Näherungsschalter (# Leiter)
+195|Bewegungsmelder (# Leiter)
+196|Bewegungs- / Präsenzmelder (# Leiter)
+197|Kapazitiver Näherungsschalter (# Leiter)
+198|Induktiver Näherungsschalter (# Leiter)
+199|Sensor Bandanfang (optional)
+200|Sensor Bandende
+201|Induktiver Sensor (# Leiter)
+202|Lichtschranke / Infrarot (# Leiter)
+203|Ultraschallsensor (# Leiter)
+204|Fahrzeugerkennung (Induktionsschleife)
+205|In Betrieb
+206|Ziehen Sie im Bearbeitungsmodus Sensoren und Motoren an die gewünschte Stelle. Positionssensoren erfassen dort, wo Sie sie platzieren (für eine neue Aufgabe).
+207|Speichern
+208|Speichern (Strg+S)
+209|Eingang
+210|Eingänge
+211|Analogeingänge binär genutzt: {}. Bei 0/24 V möglich, aber sie sind dann nicht mehr für einen Sensor 0-10 V frei (« Analogeingänge reservieren » ankreuzen, um sie zu vermeiden).
+212|Senkrechter Abstand für « nächsten hinzufügen »
+213|Beispiel
+214|SVG exportieren
+215|Zeichnung als Vektorgrafik exportieren
+216|Schließen
+217|Dieses Projekt schließen
+218|Projekt « {} » schließen? (Vorher mit « Speichern » sichern.)
+219|Schließen im Eilgang (Richtung # Eilgang KM# + KM#) bis zum Zwischensensor Schließen S#, dann im Schleichgang (KM#) bis zum Endschalter geschlossen S#.
+220|Zelio-Blatt
+221|Zelio-Eingabeblatt
+222|Zelio-Soft-Eingabeblatt
+223|Druckbares Blatt zur Eingabe des Programms in Zelio Soft
+224|Datei nicht lesbar.
+225|Endschalter unten
+226|Endschalter oben
+227|Endschalter Hebezeug unten
+228|Endschalter Hebezeug oben
+229|Endschalter Korb unten (im Becken oder auf einer Station abgesetzt)
+230|Endschalter Korb oben
+231|Rollenendschalter Öffner
+232|Rollenendschalter Schließer
+233|Ende der Initialisierung (Merker im ersten Zyklus auf # gesetzt)
+234|Steigende Flanke von dcy
+235|Steigende Flanke ↑dcy
+236|Leck / Dauerverbrauch (%/s)
+237|Sicherung
+240|GRAFCET daneben
+241|Eilgang
+242|Eilgang (Hub/s)
+243|Eilgang nur mit Sternschaltung
+244|Wechselspannungsquelle
+245|Gleichspannungsquelle
+246|Drucken / PDF
+247|Init
+248|Initialisierung (#. Zyklus)
+249|Schalter (Handbetätigung)
+250|Schwimmerschalter
+251|Schwimmerschalter (Füllstand)
+252|Reedkontakt (ILS)
+254|Die SPS ist bereits im Schaltplan.
+255|LADDER
+256|Das Erkennen einer Person (Präsenzmelder S#) öffnet die Tür.
+257|Die Bohrmaschine
+258|Die Pumpe stoppt beim hohen Füllstand. Wenn der Verbrauch (Handhahn unter dem Behälter) das Wasser unter den mittleren Füllstand (nm) senkt, läuft die Pumpe wieder an.
+259|Die Schiebetür
+260|Die Weiterschaltbedingung von t
+261|Die Weiterschaltbedingung von t{} ist immer falsch.
+262|Ladder (Zelio)
+263|Zähler {} wird mit mehreren Werten verglichen: Zelio hat nur einen Vorwahlwert pro Zähler.
+264|Der Zyklus ist beendet, wenn beide Zylinder eingefahren sind.
+265|Der Zyklus endet, wenn der Schlitten wieder in der oberen Stellung (S#) ist.
+266|Der Motor M# ist ein Dahlander-Motor mit zwei Drehzahlen und zwei Drehrichtungen.
+267|Der Korb fährt dann in dieses Becken (fcb), wo er # Sekunden bleibt.
+268|Das Programm hat {} Zeilen: Zelio Logic ist in Ladder auf 120 Zeilen begrenzt.
+269|Der Handhahn unter dem Behälter simuliert den Wasserverbrauch.
+270|Die Leuchte « Durchfahrt » (H#) geht an.
+271|Zylinder A fährt aus (A+) und schiebt den Karton auf den Tisch bis S#.
+272|Die Variablennamen müssen die des GRAFCET sein. Dann werden die Sensoren während der Simulation automatisch betätigt.
+273|Die Adressen werden automatisch vergeben. Sie können eine Zelio-Adresse vorgeben (z. B.
+274|Heben des Korbs
+275|Links
+276|Länge (× #)
+277|M# Verfahren des Kopfes
+278|M# Drehung der Spindel
+279|EIN
+280|Halten (Schalter)
+281|Ein
+282|Rückwärts (optional)
+283|Lauf Richtung
+284|Lauf Richtung # (optional)
+285|Prozess ausblenden
+286|Masse
+287|Spiegeln (M)
+288|Mein System
+289|Beobachtung
+290|Auf
+291|Wagen auf
+292|Hebezeug auf (optional)
+293|Korb auf (M+)
+294|Motor
+295|Motor M# Zuführband
+296|Motor M# Abführband
+297|Drehstrom-Asynchronmotor
+298|Pumpenmotor
+299|Türmotor (Dahlander, zwei Richtungen)
+300|Speicher von dcy (vorheriger Zyklus)
+301|Speichern von dcy für den nächsten Zyklus
+302|Anfangsfüllstand (%)
+303|Anzahl der Stationen
+304|Neu
+305|Neuer GRAFCET
+306|Neuer Karton alle … s (# = von Hand)
+307|Neues Projekt in neuem Tab
+308|Nummer
+310|OpenPLC (ST)
+311|Ausrichtung
+312|Öffnen des Magnetventils
+313|Öffnen im Eilgang (Richtung # Eilgang KM# + Sternschaltung KM#) bis zum Zwischensensor Öffnen S#, dann im Schleichgang (KM#) bis zum Endschalter offen S#.
+314|Öffnen
+315|Eine .grafcet-Datei öffnen
+316|Schleich- und Eilgang gleichzeitig!
+317|Prozess
+318|Nicht genug Ein-/Ausgänge an der {} für: {}.
+319|Schrittbetrieb
+320|Wechseln in den Modus
+321|Durchfahrt
+322|Zum Löschen in den Bearbeitungsmodus wechseln.
+323|Bohrmaschine
+324|Schleichgang
+325|Schleichgang (Hub/s)
+326|Drehen (R)
+327|Position des Kennzeichens
+328|Mehr als # Zähler: übersteigt die Zelio-Kapazität.
+329|Mehr als # Zeitglieder: übersteigt die Zelio-Kapazität.
+330|Verbindungspunkt
+331|Pumpe
+332|Pumpe (Befüllen)
+333|Kreiselpumpe
+334|Schiebetür
+335|Anfangsstellung des Schlagbaums
+336|Anfangsstellung der Tür
+337|Anfangsstellung des Wagens
+338|Anfangsstellung des Korbs
+339|Station / Tisch (Dekoration)
+340|Startstation
+341|Druckschalter
+342|Druckschalter (druckbetätigter Kontakt)
+343|Programm nach IEC #-# in strukturiertem Text, in OpenPLC Runtime hochzuladen (Seite « Programs » → « Upload Program »).
+344|Erzeugte Programme
+345|Schutz
+346|Leistung
+347|Wenn der Wagen oben links steht (c#, fch) und der Taster Zyklusstart (BP Dcy) gedrückt wird, fährt der Wagen über das Entfettungsbecken (c#).
+348|Nach dem Entladen fährt das System durch Drücken des Tasters BP RC in seine Ausgangsstellung (c#) zurück.
+349|Wenn das Fahrzeug durchgefahren ist, senkt sich der Schlagbaum nach # Sekunden (Senken KM#) bis zum unteren Endschalter (fcb).
+350|Wenn die Bodenschleife ein Fahrzeug erkennt (v), hebt sich der Schlagbaum (Motor M#, Heben KM#) bis zum oberen Endschalter (fch).
+351|Verbindet
+352|Verdrahtung
+353|Angeschlossen über
+354|Druckseite (Ausgang)
+355|Hilfsrelais
+356|Benutzte Hilfsmerker M (#)
+357|Motorschutzrelais (F)
+358|Dreipoliges Motorschutzrelais (Leistung)
+359|Rücksetzen von
+360|Befüllen eines Behälters
+361|Befüllen eines Behälters (Pumpe, Rohre, Füllstände)
+362|Befüllen eines Behälters mit einer Pumpe.
+363|Einfahren der Kolbenstange (−)
+364|Darstellung nach Norm NF EN #. Zelio Logic und Zelio Soft sind Marken von Schneider Electric; GRAFCET DUO ist nicht mit Schneider Electric verbunden.
+365|Kennzeichen
+366|Zelio-Adresse
+367|Potenzialkennzeichen (L, N, +# V, # V, L#…)
+368|Zusammenschieben
+369|Handhahn
+370|Drehung der Spindel
+371|Weiterschaltbedingung
+372|Weiterschaltbedingungen
+373|Tab verkleinern
+374|Einstellung
+375|Einstellungen
+376|Prozess einstellen
+377|Parameter der Zeitglieder und Zähler einstellen (Tabelle oben).
+378|Drehstromnetz
+379|Analogeingänge reservieren (
+380|Behälter (einstellbare Füllstände)
+381|Wiederholen (Strg+Y)
+382|Funktion
+383|S# Karton am Anschlag
+384|S# Präsenzmelder
+385|S# Endschalter Tür geschlossen
+386|S# Endschalter Tür offen
+387|S# Zwischenstellung Schließen (verlangsamen)
+388|S# Zwischenstellung Öffnen (verlangsamen)
+389|S# Zylinder A eingefahren
+390|S# Zylinder A ausgefahren
+391|S# Zylinder B eingefahren
+392|S# Zylinder B ausgefahren
+393|WERKSAUSGANG
+394|STOP
+395|Zeilen des unten stehenden Schaltplans eingeben
+396|Schaltplan aus dem Tab Zuordnung berechnet (Bauteile und Verriegelungen).
+397|Anschlussplan der SPS (automatische Lösung)
+398|Schaltplan gelöscht (Strg+Z zum Rückgängigmachen).
+399|Schaltplan automatisch aus der Zuordnung erzeugt (für die Lehrkraft)
+400|Kontaktplan (# Zeilen)
+401|Erzeugter Kontaktplan
+402|Trennschalter
+403|Zweipoliger Sicherungstrenner #P
+404|Zweipoliger Sicherungstrenner P + N
+405|Richtung
+406|Richtung # Eilgang = Schließen Eilgang
+407|Richtung # Eilgang = Öffnen Eilgang
+408|Richtung # Schleichgang = Schließen Schleichgang
+409|Richtung # Schleichgang = Öffnen Schleichgang
+410|Schwelle des mittleren Sensors (%)
+411|Simulation
+412|Sirene / Hupe
+413|Klingel
+414|Klingel / Hupe
+415|Ausgang
+416|Ausfahren der Kolbenstange
+417|Ausfahren der Kolbenstange (+)
+418|Sensorausgang
+419|Ausgänge
+420|Ausgänge (Stellglieder)
+421|Relaisausgänge # A
+422|Relaisausgänge # A (unten)
+423|Pumpstation
+424|Schüleraufgabe gespeichert (ohne GRAFCET und Schaltplan). Am anderen PC: Schaltfläche « Öffnen ».
+425|Löschen
+426|Löschen (Entf)
+427|Ausgewähltes Element löschen (Entf)
+428|Schritt löschen
+429|Transition löschen
+430|Symbol
+431|System + GRAFCET-Lösung
+432|System mit leerem GRAFCET geladen (Strg+Z holt den vorherigen zurück).
+433|Fertiges System
+434|Auswählen / verschieben (V)
+435|Wählen Sie zuerst das zu löschende Element aus.
+436|Größe
+437|Zuführband
+438|Förderband
+439|Abführband
+440|Zeitglied
+441|Zeitglied T# = #s gestartet durch Schritt
+442|Zeitglieder
+443|Erde
+444|Text
+445|Text (Titel, Anweisung)
+446|Text der Beschriftung
+447|Thermostat
+448|Thermostat (temperaturbetätigter Kontakt)
+449|Titel
+450|Alles löschen
+451|Alles anzeigen
+452|Werkstücktransfer
+453|Steuertransformator (T)
+454|Steuertransformator (Primärseite oben)
+455|Programm vom PC auf das Modul übertragen (Menü Übertragung), dann wechseln in den Modus
+456|Transition
+457|Fahrt
+458|Fahrt des Wagens
+459|Gerades Rohr
+460|Typ
+461|Typ A (Anzugsverzögerung), Sollwert
+462|T-Stück (Abzweig)
+463|Herunterladen
+464|Herunterladen (HTML)
+465|Drücken von Aus (ar, Öffner-Taster) stoppt alles und schaltet H# aus.
+466|Ein Wagen fährt auf einer Schiene und reinigt, indem er sich über ein Becken stellt, Teile in einem Korb, die er in ein Entfettungsbad taucht.
+467|In der unteren Stellung (S#) angekommen, fährt er im Eilgang wieder hoch, weiterhin mit drehender Spindel. In der Mittelstellung fährt der Schlitten im Schleichgang weiter hoch; die Bohrspindel hört auf zu drehen.
+468|Eine Transition wird mit einem Schritt verbunden, nicht mit einer anderen Transition.
+469|Eine Variable, die mit M oder B beginnt, ist ein Merker.
+470|GRAFCET-Variable (für die Animation)
+471|Variablen des Systems
+472|Verriegelung
+473|Mechanische Verriegelung (▽)
+474|Geschwindigkeit (px/s)
+475|Bandgeschwindigkeit (px/s)
+476|Leuchtmelder
+477|Leuchtmelder (H)
+478|Prüfung
+479|Zylinder A
+480|Zylinder B
+481|Doppeltwirkender Zylinder
+482|Einfachwirkender Zylinder
+483|Zelio (allgemein)
+484|Zelio (Text)
+485|Zoom +
+486|Zoom −
+487|vorher
+488|kommt von
+490|darüber
+491|über dem Becken (c#)
+492|keine
+493|kein vorheriger Schritt
+494|kein nachfolgender Schritt
+495|kein Anfangsschritt
+496|auto
+497|automatisch (links, wenn möglich)
+498|nachher
+499|Entfettungsbecken
+500|Auffangbehälter voll: zum Leeren anklicken
+501|gesenkt (geschlossen)
+503|unten
+504|unten-rechts
+505|weiß
+506|blau
+507|Spule
+508|Taster « Aus » (Öffner)
+509|Taster « BP Dcy »
+510|Taster « BP RC »
+511|Taster « Dcy »
+512|Taster « Zyklusstart »
+513|Taster « Ein »
+514|Sammelbecken
+515|Nocken
+516|kapazitiv
+517|Sensor
+518|Last unten: vor dem Verfahren des Wagens anheben!
+519|Beladen
+520|Wagen
+521|zum Schlagen klicken
+522|zum Öffnen / Schließen klicken
+523|fehlerfrei
+524|zählen
+525|bedingt
+526|Sollwert
+527|kontinuierlich
+528|Sternschaltung im Schleichgang!
+529|der Reihe nach
+531|dcy vorher
+532|Senken nur über dem Becken oder einer Station!
+533|einfache Zeichnung
+534|rechts
+535|rechts und links gleichzeitig!
+536|rechts-oben
+537|Entladen
+538|Bewegungsmelder
+539|unten
+540|unten (auf der Station oder im Becken abgesetzt)
+541|darunter
+542|oben
+543|und die Funktion mit dem GRAFCET prüfen.
+544|z. B. dcy,
+545|z. B. dcy·a oder #s/X#
+548|geschlossen
+549|geschlossen
+550|Rollenendschalter (Öffner)
+551|Rollenendschalter (Schließer)
+552|fallende Flanke
+553|links
+554|links-unten
+555|Eil- und Schleichgang gleichzeitig!
+556|Eilgang ohne Sternschaltung ({})!
+557|grau
+558|oben
+559|oben-links
+560|waagerecht
+561|induktiv
+562|Schwimmerschalter
+563|gelb
+564|Schritt {} existiert nicht
+565|die Tür schließt sich auf eine Person!
+566|der Bohrer fährt ohne Drehung nach unten!
+567|Zylinder B fährt auf den falsch liegenden Karton!
+568|beide Richtungen gleichzeitig!
+569|gehoben (offen)
+570|magnetisch (Reedkontakt)
+571|Heben und Senken gleichzeitig!
+572|gespeichert bei Aktivierung
+573|niedriger Füllstand
+574|schwarz
+575|Schrittnummer doppelt vergeben
+576|orange
+577|oder laden Sie ein System im Tab « Prozess »
+578|offen
+579|offen
+580|geht zu
+581|keine Verriegelung
+582|Ziegelfoto
+583|Einweg-Lichtschranke
+584|Reflexions-Lichtschranke
+585|Pumpe
+586|Pumpe läuft trocken: nichts anzusaugen
+587|Mittelstellung
+588|Station
+589|Beladestation (c#)
+590|Entladestation (c#)
+591|Druckschalter
+592|Vorwahl
+593|Druckseite geschlossen oder Behälter voll
+594|Rücksetzen
+595|Hahn geschlossen
+596|rot
+597|Empfänger
+598|Reflektor
+599|Vorrat
+600|Behälter
+601|Behälter voll: Überlauf!
+602|s# unten
+603|s# oben
+604|s# Mitte
+605|Schwelle
+606|Zeitglied auf nicht vorhandenem Schritt X{}
+607|Thermostat
+608|el. + mech. Verriegelung mit
+609|el. Verriegelung mit
+610|grün
+611|senkrecht
+612|Leuchtmelder
+613|{}: Motorschutzrelais ausgelöst. Klicken Sie auf seinen Kontakt, um es zurückzusetzen.
+614|{} ist zugleich kontinuierliche und gespeicherte Aktion: vermeiden (die Norm rät davon ab).
+615|{} Hilfsmerker M benutzt: Kapazität Ihrer Zelio prüfen (die sparsamere « direkte » Methode versuchen).
+616|« Verbinden » erzeugt die Transition zwischen den beiden Schritten (ODER-Zusammenführung, Wiederaufnahme der Folge…).
+617|« {} »: auf Zelio nicht direkt übersetzbar, ersetzt durch « < ».
+618|Über
+619|Magnetventil (angesteuert)
+620|Entleerungsmagnetventil (optional)
+621|Gleichungen
+622|Schrittgleichungen
+623|Schritt
+624|Aktive Schritte
+625|Abfluss / Verbrauch
+626|rechts
+627|links
+628|bei Aktivierung von
+629|halb
+630|Ultraschall
+631|Magnetventil
+632|Sender
+633|Anfangsschritt
+634|Stern
+635|Abfluss
+636|— Gerät
+637|— wählen
+638|— einen lesbaren GRAFCET zeichnen, simulieren und automatisch in ein SPS-Programm übersetzen.
+640|→ Mit diesem Schritt verbinden
+641|↕ Ganzen GRAFCET auflockern
+642|↖ Auswahl
+643|↶ Rückgängig
+644|↷ Wiederholen
+645|↺ Rücksprung zu
+646|↺ Alles zurück an seinen Platz
+647|↺ Schließen Eilg.
+648|↺ Schließen Schleichg.
+649|↺ Heben
+650|↻ Drehen
+651|↻ Spindel
+652|↻ Senken
+653|↻ Öffnen Eilg.
+654|↻ Öffnen Schleichg.
+655|⇋ Spiegeln
+656|⏸ Pause
+657|⑂ ODER-Verzweigung (# Zweige)
+658|▴ Einklappen
+659|▶ Simulation
+660|⚙ Einstellen
+661|✎ Ändern
+662|✎ GRAFCET ändern
+663|✎ Bearbeiten
+664|✓ GRAFCET fehlerfrei
+665|⟲ Init
+666|⟳ Drehen
+667|⫴ Davor hinzufügen (UND)
+668|⫴ UND-Verzweigung (# Zweige)
+669|＋ Aktion
+670|＋ Anfangsschritt setzen
+671|＋ Transition
+672|＋ Transition und Schritt darunter
+673|＋ Karton
+674|＋ eintretende Person
+675|＋ austretende Person
+676|＋ Schritt darunter
+677|📄 Zu programmierende Funktion
+678|📄 Aufgabe
+679|📡 Arduino-Überwachung
+680|📤 Schüleraufgabe exportieren
+681|🔌 Arduino verbinden
+682|🗑 Löschen
+683|# Schritte
+684|# Transitionen
+685|# Eingänge
+686|# Ausgänge
+687|# Zeilen
+688|# M-Merker
+689|Arduino: Taster gegen # V verdrahtet (INPUT_PULLUP)
+690|Tipp: Ziehen Sie das Kennzeichen mit der Maus an die gewünschte Stelle.
+691|Sensor #: Schwelle (%)
+692|Wagen: # Hin- und Rückfahrten
+693|{} — {} — erzeugt mit GRAFCET DUO
+694|Ziele: Zelio Logic (Kontaktplan zur Eingabe in Zelio Soft #, mit Anleitungsblatt), OpenPLC (strukturierter Text IEC #-#), Arduino (Sketch mit Überwachung über die serielle Schnittstelle).
+695|Klicken Sie auf einen Schritt, eine Aktion oder eine Weiterschaltbedingung, um sie zu ändern · ziehen zum Verschieben · Entf = löschen · Mausrad = Zoom
+696|Klicken Sie auf « ＋ Aktion », um eine Aktion hinzuzufügen, auf eine Aktion, um sie zu ändern · das runde ＋ fügt das Nächste hinzu (oder Eingabe)
+697|Klicken Sie auf ein Symbol, um es einzustellen (Kennzeichen, GRAFCET-Variable) · ziehen zum Verschieben · Mausrad = Zoom
+698|Zählen, Vorwahl # — Rücksetzen durch RC#
+699|Crouzet Millenium # CD# — # V DC, # Eingänge (IB bis IG: auch analog #-# V), # Relaisausgänge # A
+700|Speichert den Prozess, die Funktion und die Zuordnung, ohne GRAFCET und Schaltplan: für die Lernenden (am anderen PC öffnen)
+701|Eingänge I#…I#: # V DC
+702|IB…IE: analog oder # V DC
+703|Initialisierung: Aktivierung des Anfangsschritts X#
+704|Die Pumpe stoppt beim Erreichen des hohen Füllstands (nh) oder durch Drücken des Tasters Aus (ar, Öffner: ar = # beim Drücken).
+705|Die Tür bleibt offen (Warten): sie schließt sich erst # Sekunden, nachdem niemand mehr erkannt wird.
+706|Verbinden Sie einen Taster oder Sensor mit seinem Eingang (z. B. dcy), eine Spule oder einen Schützkontakt mit seinem Ausgang (z. B. KM#): in der Simulation öffnet oder schließt der Kontakt wie in der Anlage.
+707|Wenn der Taster Zyklusstart (BP Dcy) gedrückt wird — beide Zylinder eingefahren (S# und S#) — bringt das Zuführband (Motor M#, Schütz KM#) einen Karton, bis er am mechanischen Sensor S# anschlägt. Das Abführband (Motor M#, KM#) läuft ebenfalls.
+708|Bandmotor: vorwärts
+709|Methode: direkt (spart M-Merker)
+710|Methode: gespeicherte Transitionen (streng)
+711|Zelio-Schreibweise: ein Öffner (NC) wird kleingeschrieben (z. B.
+712|Neuer Anfangsschritt (I): um einen GRAFCET zu beginnen
+713|Weiterführend: eine Alarmleuchte unter dem niedrigen Füllstand (nb) einschalten, eine zweite Reservepumpe hinzufügen…
+714|Dann gleichzeitig: Zylinder B fährt aus (B+) bis S#, um den Karton zum Abführband zu drehen, und fährt ein (B−, mit dem Band M#) bis S#; Zylinder A fährt ein (A−) bis S#.
+715|Verbinden (L): Startelement und dann Zielelement anklicken — Schritt → Schritt erzeugt die Transition
+716|Hinweis: Das Be- und Entladen des Korbs erfolgt von Hand. Dass der Korb entladen ist, wird deshalb mit dem Taster BP RC bestätigt.
+717|Simulation: Drücken Sie die Eingangstaster rechts. Aktive Schritte sind grün, freigegebene Transitionen orange.
+718|Simulation: mit einer Variable verbundene Kontakte öffnen oder schließen, angesteuerte Spulen werden grün.
+719|Arduino-Sketch: in der Arduino-IDE öffnen und hochladen. Er sendet den GRAFCET-Zustand zur Überwachung über die serielle Schnittstelle.
+720|Leitung zeichnen (W): Punkte anklicken, an einer Klemme oder mit Doppelklick beenden
+721|Drücken von Ein (m) nimmt die Anlage in Betrieb: die Pumpe (KM#) saugt das Wasser aus dem Sammelbecken und füllt den Behälter bis zum hohen Füllstand (nh). Die Leuchte H# zeigt an, dass die Anlage in Betrieb ist.
+722|Drücken des Tasters Ein (m) startet die Pumpe (KM#), wenn der Behälter nicht voll ist: sie füllt ihn aus dem Vorrat, und die Leuchte H# geht an.
+723|Oberflächenbehandlung: Entfetten
+724|Anschlussplan — {}
+725|Behälter: # Karton
+726|klicken: Fahrzeug
+727|Person: entfernen
+728|⚠ Der GRAFCET enthält Fehler: die Simulation kann unvollständig sein.
+729|Ausfahren der Kolbenstange (Anschluss A+)
+730|Einfahren der Kolbenstange (Anschluss A−)
+731|oder
+732|UND
+733|ODER
+734|Ausfahren der Kolbenstange (Anschluss B+)
+735|Einfahren der Kolbenstange (Anschluss B−)
+736|Behälter: # Kartons
+737|Geräte zum Platzieren ziehen · anklicken, um ihre Variablen einzustellen
+738|Überwachung: die Aktoren folgen den Ausgängen der echten SPS
+739|IB…IG: analog oder # V DC
+740|SR#B#BD — # V DC, # Eingänge (IB bis IE: auch analog #-# V), # Relaisausgänge # A
+741|SR#E#BD — # V DC, # Eingänge (IB bis IG: auch analog #-# V), # Relaisausgänge
+742|Zylinder A
+743|Zylinder B
+744|PDF-DUO-Symbole
+745|Entwicklung:
+746|in Zusammenarbeit mit Claude.ai — freie Software, Lizenz GNU GPL v3.
+747|Website:
+748|Anleitung
+749|Kontakt:
+750|Projekt unterstützen:
+751|▶ Start
+752|✎ Leitung
+753|Wand
+754|Name
+755|Projekt unterstützen
+756|z. B. {}
+757|⏏ Trennen

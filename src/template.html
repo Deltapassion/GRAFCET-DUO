@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E %3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='#1f6feb'/%3E%3Cstop offset='1' stop-color='#0d2a5c'/%3E%3C/linearGradient%3E%3C/defs%3E %3Crect x='16' y='16' width='480' height='480' rx='96' fill='url%28#g%29'/%3E %3Cg stroke='#fff' stroke-width='16' fill='none' stroke-linejoin='round'%3E %3Crect x='186' y='56' width='140' height='120' rx='6'/%3E %3Crect x='208' y='78' width='96' height='76' rx='4'/%3E %3Cline x1='256' y1='176' x2='256' y2='336'/%3E %3C/g%3E %3Cline x1='176' y1='256' x2='336' y2='256' stroke='#ff9f1c' stroke-width='28' stroke-linecap='round'/%3E %3Crect x='186' y='336' width='140' height='120' rx='6' fill='#22c55e' stroke='#fff' stroke-width='16'/%3E %3Ccircle cx='256' cy='430' r='13' fill='#fff'/%3E %3C/svg%3E">
+<title>GRAFCET DUO</title>
+<style>
+:root{--bg:#eef1f5;--panel:#fff;--ink:#1f2937;--mut:#64748b;--line:#d8dee8;--pri:#1d4ed8;--pri2:#dbeafe;--ok:#15803d;--warn:#b45309;--err:#dc2626;--font:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:var(--font);color:var(--ink);background:var(--bg);font-size:14px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 10px;cursor:pointer;white-space:nowrap}
+button:hover{border-color:#9db2d6;background:#f7faff}
+button.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+button.pri:hover{background:#1e40af}
+button.danger{color:var(--err);border-color:#f3c4c4}
+button:disabled{opacity:.55;cursor:default}
+kbd{font-size:11px;border:1px solid #ffffff80;border-radius:4px;padding:0 4px;margin-left:4px;opacity:.85}
+#app{display:grid;grid-template-rows:auto auto auto 1fr auto;height:100vh}
+body.maxi #app{grid-template-rows:0 auto auto 1fr auto}
+header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#0f172a;color:#e2e8f0}
+header .logo{font-weight:800;letter-spacing:.5px;font-size:17px;color:#fff}
+header .logo span{color:#60a5fa}
+header #ver{font-size:11px;color:#94a3b8;margin-right:6px}
+header #docTitle{color:#cbd5e1;font-size:13px;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header .sp{flex:1}
+header button{background:#1e293b;border-color:#334155;color:#e2e8f0;padding:5px 9px}
+header button:hover{background:#273449;border-color:#475569}
+nav{display:flex;align-items:center;gap:4px;padding:6px 12px 0;background:#fff;border-bottom:1px solid var(--line)}
+nav .tab{border:none;border-bottom:3px solid transparent;border-radius:0;padding:8px 14px;background:none;color:var(--mut);font-weight:600}
+nav .tab.on{color:var(--pri);border-bottom-color:var(--pri)}
+nav .sp{flex:1}
+.modes{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:5px}
+.modes .mode{border:none;border-radius:0;padding:6px 12px;background:#fff}
+.modes .mode+.mode{border-left:1px solid var(--line)}
+.modes .mode.on{background:var(--pri);color:#fff}
+main{display:grid;grid-template-columns:54px 1fr 330px;min-height:0}
+body:not([data-tab="grafcet"]) main,body:not([data-mode="edit"]) main{grid-template-columns:1fr 330px}
+body:not([data-tab="grafcet"]) #tools,body:not([data-mode="edit"]) #tools{display:none}
+#tools{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0}
+#tools .tool,#tools .ic{width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:9px}
+#tools .tool.on{background:var(--pri2);border-color:var(--pri)}
+#tools hr{width:30px;border:none;border-top:1px solid var(--line);margin:4px 0}
+#tools svg{width:24px;height:24px}
+.center{position:relative;min-width:0;min-height:0;overflow:hidden;background:#fff}
+#canvas{width:100%;height:100%;display:block;touch-action:none;background-color:#fff;background-image:radial-gradient(#d5dbe5 1px,transparent 1px);background-size:20px 20px;user-select:none}
+#startBox{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);display:none;flex-direction:column;align-items:center;gap:10px;text-align:center}
+#startBtn{font-size:17px;padding:14px 22px}
+#resumeBtn{font-size:14px;padding:9px 16px}
+#vGraf{display:none}
+body[data-tab="grafcet"] #vGraf{display:flex !important}
+#grafWrap{position:relative;flex:1;min-width:0;height:100%}
+#poPane{display:none;width:42%;min-width:300px;border-right:2px solid var(--line);flex-direction:column;background:#fff}
+body.withpo #poPane{display:flex}
+#poPane svg{flex:1;min-height:0;width:100%;user-select:none;touch-action:none}
+.pane-h{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--line);background:#f8fafc}
+.pane-h span{flex:1;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.5px;text-transform:uppercase}
+.pane-h button{padding:3px 8px;font-size:12px}
+body.withpo[data-mode="edit"][data-tab="grafcet"] main{grid-template-columns:1fr 54px 330px}
+body.withpo[data-tab="grafcet"] #tools{order:2;border-right:none;border-left:1px solid var(--line)}
+body.withpo[data-tab="grafcet"] .center{order:1}
+body.withpo[data-tab="grafcet"] aside{order:3}
+#tools .ic.on{background:var(--pri2);border-color:var(--pri)}
+#inline{position:absolute;display:none;z-index:5;background:#fff;border:2px solid var(--pri);border-radius:9px;box-shadow:0 8px 24px #0f172a33;padding:8px}
+#inline input,#inline textarea{font:15px Consolas,Menlo,monospace;border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;display:block}
+#inline .il-h{font-size:12px;color:var(--mut);margin:0 0 5px;display:flex;gap:6px;align-items:center}
+#inline .il-h input{width:60px;font-family:inherit;padding:2px 5px}
+#inline .il-prev{font-size:15px;margin-top:6px;min-height:20px}
+#inline .il-row{display:flex;gap:8px;align-items:center;margin-top:6px}
+#inline .il-row button{padding:3px 8px;font-size:12px}
+#inline .il-k{font-size:11px;color:var(--mut);margin-top:4px}
+#hint{position:absolute;left:12px;bottom:10px;background:#0f172acc;color:#fff;padding:5px 10px;border-radius:6px;font-size:12px;pointer-events:none;max-width:70%}
+.view{display:none;height:100%;overflow:auto;padding:16px 20px}
+body[data-tab="ladder"] #vLad,body[data-tab="prog"] #vProg,body[data-tab="map"] #vMap,body[data-tab="rac"] #vRac,body[data-tab="po"] #vPO{display:block}
+#vGraf{padding:0}
+.vhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.vhead h2{margin:0;font-size:17px}
+.vhead .sp{flex:1}
+#vPO{padding:0}
+#vRac{padding:0}
+#racWrap{display:flex;flex-direction:column;height:100%}
+.schhead{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line);background:#f8fafc}
+.schhead .sep{width:1px;height:24px;background:var(--line)}
+.schhead .sp{flex:1}
+.stool.on{background:var(--pri2);border-color:var(--pri);color:var(--pri)}
+.schbody{flex:1;display:flex;min-height:0}
+.schpal{width:230px;overflow:auto;border-right:1px solid var(--line);background:#fff;padding:6px}
+.schpal summary{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--mut);padding:6px 2px;cursor:pointer}
+.palgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:6px}
+.palb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;font-size:10px;line-height:1.15;white-space:normal;text-align:center;border-radius:6px}
+.palb.on{background:var(--pri2);border-color:var(--pri)}
+.schcanvas{flex:1;position:relative;min-width:0;background:#fff}
+.schcanvas svg{width:100%;height:100%;display:block;touch-action:none;user-select:none}
+#schHint{position:absolute;left:12px;bottom:10px;background:#0f172acc;color:#fff;padding:5px 10px;border-radius:6px;font-size:12px;pointer-events:none;max-width:80%}
+.schcorr{display:none;flex:1;overflow:auto;padding:12px 16px}
+.schbody.corr .schpal,.schbody.corr .schcanvas{display:none}
+.schbody.corr .schcorr{display:block}
+.chk2{display:flex;align-items:center;gap:5px;font-size:13px}
+#poWrap{display:flex;flex-direction:column;height:100%}
+.posujet{padding:8px 14px;border-bottom:1px solid var(--line);background:#fffbeb;max-height:34vh;overflow:auto}
+.suj-h{display:flex;align-items:center;gap:6px;font-size:13px;color:#78350f}
+.suj-h .sp{flex:1}.suj-h button{padding:3px 9px;font-size:12px}
+.suj-b{font-size:13.5px;line-height:1.45;color:#1f2937}.suj-b p{margin:4px 0}.suj-b ul{margin:4px 0;padding-left:22px}
+.posujet textarea{width:100%;margin-top:6px;font:13px/1.4 inherit;padding:6px;border:1px solid var(--line);border-radius:6px;resize:vertical}
+#poPane{position:relative}
+#paneSujet{display:none;position:absolute;left:8px;right:8px;top:40px;max-height:70%;overflow:auto;background:#fffbeb;border:1px solid #f59e0b;border-radius:8px;padding:8px 12px;box-shadow:0 6px 20px rgba(0,0,0,.15);z-index:5}
+#paneSujet.on{display:block}
+#projbar{display:flex;align-items:flex-end;gap:2px;padding:4px 10px 0;background:#1e293b;overflow-x:auto}
+.ptab3{display:flex;align-items:center;gap:4px;max-width:260px;padding:5px 6px 5px 12px;border-radius:7px 7px 0 0;background:#334155;color:#cbd5e1;font-size:12.5px;cursor:pointer;white-space:nowrap;user-select:none}
+.ptab3 .pt-name{overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.ptab3.on{background:#fff;color:#0f172a;font-weight:600}
+.ptab3.min .pt-name{max-width:26px}
+.ptab3 .pt-b{border:none;background:transparent;color:inherit;padding:0 5px;font-size:13px;line-height:18px;border-radius:4px;opacity:.75}
+.ptab3 .pt-b:hover{opacity:1;background:rgba(148,163,184,.35)}
+.ptab3 .pt-b.x:hover{background:#ef4444;color:#fff}
+#projAdd{background:transparent;border:none;color:#cbd5e1;font-size:17px;padding:2px 10px}
+#projAdd:hover{color:#fff}
+body.maxi header{display:none}
+nav .edb{padding:5px 10px;font-size:13px}
+#langSel{padding:5px 6px;border-radius:6px;font-size:13px;background:#1e293b;color:#fff;border:1px solid #475569}
+body.rtl aside,body.rtl .posujet,body.rtl #paneSujet,body.rtl #flash{direction:rtl;text-align:right}
+nav .edb:disabled{opacity:.4}
+.pohead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--line);background:#f8fafc}
+.pohead select{padding:5px;border:1px solid var(--line);border-radius:6px;margin-left:4px;max-width:260px}
+.pohead .sep{width:1px;height:24px;background:var(--line)}
+.pohead .sp{flex:1}
+.posplit{flex:1;display:flex;min-height:0}
+.poscene{flex:1;position:relative;min-width:0;background:#fff}
+.poscene svg{width:100%;height:100%;display:block;user-select:none;touch-action:none}
+#poHint{position:absolute;left:12px;bottom:10px;background:#0f172acc;color:#fff;padding:5px 10px;border-radius:6px;font-size:12px;pointer-events:none}
+.pograf{width:34%;border-left:1px solid var(--line);background:#fff;padding:6px;display:flex;flex-direction:column}
+.pograf svg{width:100%;flex:1;min-height:0;cursor:pointer}
+.pograf-h{display:flex;align-items:center;gap:8px;padding:2px 4px 6px;border-bottom:1px solid var(--line)}
+.pograf-h span{flex:1;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.5px}
+.pograf-h button{padding:4px 9px;font-size:12px}
+.bp.po{background:#f1f5f9;color:#475569;cursor:default}
+.bp.po.on{background:#16a34a;color:#fff}
+.bp small{font-size:9px;font-weight:600;opacity:.8}
+#racView svg{background:#fff;border:1px solid var(--line);border-radius:8px;max-width:none}
+#ladderView svg{background:#fff;border:1px solid var(--line);border-radius:8px}
+#ladInfo{color:var(--mut);font-size:12px}
+.warn{color:var(--warn)}
+.ptab{border-radius:7px}
+.ptab.on{background:var(--pri2);border-color:var(--pri);color:var(--pri)}
+pre.code{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:8px;font:13px/1.5 Consolas,"Cascadia Mono",Menlo,monospace;overflow:auto;white-space:pre}
+.note{color:var(--mut);margin:6px 0 10px}
+.eqs .eq{font-size:16px;margin:6px 0}
+.eqs h4{margin:16px 0 6px;color:var(--pri)}
+.ov{text-decoration:overline}
+.errbox{background:#fef2f2;border:1px solid #fecaca;color:var(--err);border-radius:8px;padding:8px 12px;margin-bottom:12px}
+table.map{border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+table.map th,table.map td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.map th{background:#f8fafc;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+table.map input{width:80px;padding:3px 6px;border:1px solid var(--line);border-radius:5px}
+table.map select{padding:3px 4px;border:1px solid var(--line);border-radius:5px}
+.mlist{display:flex;flex-wrap:wrap;gap:6px}
+.mlist span{background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-size:12px}
+aside{background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding:12px 14px}
+aside h3{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin:16px 0 8px}
+aside h3:first-child{margin-top:2px}
+aside h3.nm{text-transform:none;letter-spacing:0;font-size:16px;color:var(--ink)}
+aside label{display:block;margin:8px 0;font-size:13px;color:#334155}
+aside label input:not([type]),aside label input[type=number],aside textarea,aside select{display:block;width:100%;margin-top:4px;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:#fff}
+aside textarea{font-family:Consolas,Menlo,monospace;resize:vertical}
+aside label.sm{width:110px}
+aside label.chk{display:flex;align-items:center;gap:6px;margin-top:26px}
+aside input[type=range]{width:100%}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.col{display:flex;flex-direction:column;gap:6px}
+.col .row{margin:0}
+.col .row select{flex:1;padding:6px;border:1px solid var(--line);border-radius:7px}
+.ins{display:flex;flex-wrap:wrap;gap:4px}
+.ins button{padding:3px 9px;font-weight:700;min-width:34px}
+.preview{margin:8px 0;padding:8px 10px;background:#f8fafc;border:1px dashed var(--line);border-radius:7px;min-height:34px;font-size:16px}
+.err,.errt{color:var(--err)}
+.err{margin:4px 0;font-size:13px}
+.ok,.okt{color:var(--ok)}
+.links{font-size:13px;line-height:1.8}
+.links a{color:var(--err);cursor:pointer;margin-left:4px}
+.help{font-size:12.5px;line-height:1.65;color:#334155}
+.help code{background:#f1f5f9;padding:0 4px;border-radius:4px}
+.simbar{display:flex;gap:6px;flex-wrap:wrap}
+.simbar select{padding:5px;border:1px solid var(--line);border-radius:7px;width:auto!important;display:inline-block!important;margin:0!important}
+.ios{display:flex;flex-direction:column;gap:5px}
+.io{display:flex;align-items:center;gap:8px}
+.io .addr{color:var(--mut);font-size:12px;margin-left:auto;font-family:Consolas,Menlo,monospace}
+.bp{min-width:92px;text-align:left;font-weight:700;border-width:2px;user-select:none;touch-action:none}
+.bp.on{background:#16a34a;border-color:#15803d;color:#fff}
+.lock{display:flex !important;align-items:center;margin:0 !important;font-size:12px;gap:2px}
+.lamp{width:18px;height:18px;border-radius:50%;background:#e2e8f0;border:2px solid #cbd5e1;display:inline-block}
+.lamp.sm{width:13px;height:13px}
+.lamp.on{background:#22c55e;border-color:#15803d;box-shadow:0 0 8px #22c55e}
+.tim{display:grid;grid-template-columns:1fr 90px 46px;align-items:center;gap:6px;font-size:13px;margin:4px 0}
+.bar{height:8px;background:#e2e8f0;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:#f59e0b}
+.bar i.done{background:#16a34a}
+.cnt{font-weight:700;font-size:16px}
+.small{font-size:12px;color:var(--mut)}
+footer{display:flex;gap:14px;align-items:center;padding:5px 14px;background:#fff;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+footer .sp{flex:1}
+#flash{position:fixed;left:50%;top:64px;transform:translateX(-50%) translateY(-20px);background:#0f172a;color:#fff;padding:8px 14px;border-radius:8px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+#flash.on{opacity:1;transform:translateX(-50%)}
+.modal{position:fixed;inset:0;background:#0f172a99;display:none;z-index:40;padding:30px}
+.modal.on{display:flex;justify-content:center;align-items:flex-start}
+.modal .box{background:#fff;border-radius:12px;max-width:1000px;width:100%;max-height:100%;display:flex;flex-direction:column;overflow:hidden}
+.modal .bar2{display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.modal .bar2 b{flex:1}
+.modal .content{overflow:auto;padding:10px 24px 24px}
+#aboutModal .box{max-width:520px}
+#aboutModal .content{line-height:1.6}
+@media print{
+  body *{visibility:hidden}
+  #ficheModal.on,#ficheModal.on *{visibility:visible}
+  #ficheModal.on{position:absolute;inset:0;padding:0;background:#fff;display:block}
+  #ficheModal .box{max-height:none;border-radius:0}
+  #ficheModal .bar2{display:none}
+  #ficheModal .content{overflow:visible;padding:0}
+}
+</style>
+</head>
+<body data-mode="edit" data-tab="grafcet">
+<div id="app">
+  <header>
+    <div class="logo">GRAFCET <span>DUO</span></div><div id="ver"></div>
+    <div id="docTitle"></div>
+    <div class="sp"></div>
+    <button id="bNew" title="Nouveau GRAFCET">Nouveau</button>
+    <button id="bOpen" title="Ouvrir un fichier .grafcet">Ouvrir</button>
+    <button id="bSave" title="Enregistrer (Ctrl+S)">Enregistrer</button>
+    <button id="bEx" title="Charger l'exemple du chariot">Exemple</button>
+    <button id="bSvg" title="Exporter le dessin en image vectorielle">Exporter SVG</button>
+    <button id="bFiche" title="Fiche imprimable pour saisir le programme dans Zelio Soft 2">Fiche Zelio</button>
+    <button id="bAbout">À propos</button>
+    <select id="langSel" class="notr" title="Langue / Language" aria-label="Langue / Language"></select>
+  </header>
+  <div id="projbar"></div>
+  <nav>
+    <button class="tab" data-tab="grafcet">GRAFCET</button>
+    <button class="tab" data-tab="ladder">Ladder (Zelio)</button>
+    <button class="tab" data-tab="prog">Programmes générés</button>
+    <button class="tab" data-tab="po">Partie opérative</button>
+    <button class="tab" data-tab="map">Affectation</button>
+    <button class="tab" data-tab="rac">Raccordement</button>
+    <div class="sp"></div>
+    <button class="edb" id="gUndo" title="Annuler (Ctrl+Z)">↶ Annuler</button>
+    <button class="edb" id="gRedo" title="Rétablir (Ctrl+Y)">↷ Rétablir</button>
+    <button class="edb" id="gDel" title="Supprimer l'élément sélectionné (Suppr)">🗑 Supprimer</button>
+    <div class="modes">
+      <button class="mode" data-mode="edit">✎ Édition</button>
+      <button class="mode" data-mode="sim">▶ Simulation</button>
+      <button class="mode" data-mode="live">📡 Supervision Arduino</button>
+    </div>
+  </nav>
+  <main>
+    <div id="tools">
+      <button class="tool" data-tool="select" title="Sélection / déplacement (V)"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z" fill="#1f2937"/></svg></button>
+      <button class="tool" data-tool="init" title="Nouvelle étape initiale (I) : pour commencer un GRAFCET"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" fill="none" stroke="#1f2937" stroke-width="1.8"/><rect x="6.5" y="6.5" width="11" height="11" fill="none" stroke="#1f2937" stroke-width="1.5"/></svg></button>
+      <button class="tool" data-tool="link" title="Relier (L) : cliquer l'élément de départ puis celui d'arrivée — étape → étape crée la transition"><svg viewBox="0 0 24 24"><path d="M6 3v8h12v10" fill="none" stroke="#1f2937" stroke-width="1.8"/><circle cx="6" cy="3.5" r="2" fill="#1d4ed8"/><circle cx="18" cy="20.5" r="2" fill="#1d4ed8"/></svg></button>
+      <hr>
+      <button class="ic" id="bUndo" title="Annuler (Ctrl+Z)">↶</button>
+      <button class="ic" id="bRedo" title="Rétablir (Ctrl+Y)">↷</button>
+      <hr>
+      <button class="ic" id="bZin" title="Zoom +">＋</button>
+      <button class="ic" id="bZout" title="Zoom −">−</button>
+      <button class="ic" id="bFit" title="Tout voir">⤢</button>
+      <hr>
+      <button class="ic" id="bPoPane" title="Afficher la partie opérative à côté du GRAFCET">◧</button>
+    </div>
+    <div class="center">
+      <div class="view" id="vGraf">
+        <div id="poPane"><div class="pane-h"><span>Partie opérative</span><button id="poPaneSuj" title="Afficher le fonctionnement à programmer">📄 Sujet</button><button id="poPaneTab" title="Régler la partie opérative">⚙ Régler</button><button id="poPaneHide" title="Masquer la partie opérative">✕</button></div><div id="paneSujet"></div><svg id="poSvg2" xmlns="http://www.w3.org/2000/svg"></svg></div>
+        <div id="grafWrap">
+          <svg id="canvas" xmlns="http://www.w3.org/2000/svg" font-family='"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'><g id="scene"></g></svg>
+          <div id="hint"></div>
+          <div id="inline"></div>
+          <div id="startBox"><button id="startBtn" class="pri">＋ Poser l'étape initiale</button><button id="resumeBtn"></button><div class="small">ou chargez un système dans l'onglet « Partie opérative »</div></div>
+        </div>
+      </div>
+      <div class="view" id="vLad">
+        <div class="vhead"><h2>Schéma à contacts généré</h2>
+          <select id="methodSel"><option value="mem">Méthode : transitions mémorisées (rigoureuse)</option><option value="direct">Méthode : directe (économe en bits M)</option></select>
+          <span id="ladInfo"></span><div class="sp"></div><button id="bFiche2">Fiche de saisie Zelio</button></div>
+        <div id="ladderView"></div>
+      </div>
+      <div class="view" id="vProg">
+        <div class="vhead"><h2>Programmes générés</h2>
+          <button class="ptab" data-p="eq">Équations</button>
+          <button class="ptab" data-p="zelio">Zelio (texte)</button>
+          <button class="ptab" data-p="st">OpenPLC (ST)</button>
+          <button class="ptab" data-p="ino">Arduino</button>
+          <div class="sp"></div><button id="bCopy">Copier</button><button id="bDl" class="pri">Télécharger</button></div>
+        <div id="progView"></div>
+      </div>
+      <div class="view" id="vRac"><div id="racWrap"></div></div>
+      <div class="view" id="vPO"><div id="poWrap"></div></div>
+      <div class="view" id="vMap">
+        <div class="vhead"><h2>Affectation des variables</h2><div class="sp"></div>
+          <label>Automate <select id="zModel"></select></label>
+          <label id="resLab"><input type="checkbox" id="reserveAn"> Réserver les entrées analogiques (<span id="anList"></span>) aux capteurs 0-10 V</label>
+          <label><input type="checkbox" id="pullup"> Arduino : boutons câblés vers le 0 V (INPUT_PULLUP)</label></div>
+        <p class="note">Les repères sont attribués automatiquement. Vous pouvez imposer un repère Zelio (ex. <b>I5</b>, <b>Q3</b>), une adresse OpenPLC ou une broche Arduino pour coller à votre câblage.</p>
+        <div id="mapView"></div>
+      </div>
+    </div>
+    <aside id="panel"></aside>
+  </main>
+  <footer><span id="status"></span><div class="sp"></div><span>GRAFCET DUO — Jacques Branas</span></footer>
+</div>
+<div id="flash"></div>
+<div class="modal" id="ficheModal"><div class="box"><div class="bar2"><b>Fiche de saisie Zelio Soft 2</b><button id="ficheDl">Télécharger (HTML)</button><button id="fichePrint" class="pri">Imprimer / PDF</button><button id="ficheClose">Fermer</button></div><div class="content" id="ficheBody"></div></div></div>
+<div class="modal" id="aboutModal"><div class="box"><div class="bar2"><b>À propos</b><button id="aboutClose">Fermer</button></div><div class="content">
+<p><b>GRAFCET DUO</b> — dessiner un GRAFCET lisible, le simuler, et le traduire automatiquement en programme d'automate.</p>
+<p>Conception : <b>Jacques Branas</b>, en collaboration avec Claude.ai — logiciel libre, licence GNU GPL v3.</p>
+<p>Site : <a class="notr" href="https://deltapassion.github.io/GRAFCET-DUO/" target="_blank" rel="noopener">deltapassion.github.io/GRAFCET-DUO</a> · <a href="https://deltapassion.github.io/GRAFCET-DUO/notice/" target="_blank" rel="noopener">Notice</a> · <a class="notr" href="https://deltapassion.github.io/PDF-DUO/" target="_blank" rel="noopener">PDF DUO</a></p>
+<p class="small">Contact : <span class="notr">deltapassion@gmx.com</span> · Soutenir le projet : <a class="notr" href="https://ko-fi.com/djlatinjazz" target="_blank" rel="noopener">ko-fi.com/djlatinjazz</a></p>
+<p>Cibles : Zelio Logic (schéma à contacts à saisir dans Zelio Soft 2, avec fiche guidée), OpenPLC (texte structuré IEC 61131-3), Arduino (sketch avec supervision par le port série).</p>
+<p class="small">Représentation selon la norme NF EN 60848. Zelio Logic et Zelio Soft sont des marques de Schneider Electric ; GRAFCET DUO n'est pas affilié à Schneider Electric.</p>
+</div></div></div>
+<script>
+/*SYMS*/
+</script>
+<script>
+/*CORE*/
+</script>
+<script>
+/*RAC*/
+</script>
+<script>
+/*SCH*/
+</script>
+<script>
+/*PO*/
+</script>
+<script>
+/*UI*/
+</script>
+</body>
+</html>
