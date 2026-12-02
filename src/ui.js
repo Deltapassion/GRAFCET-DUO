@@ -3,7 +3,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  const VERSION = '1.0.0';
+  const VERSION = '1.1.0';
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const esc = GC.esc;
@@ -42,13 +42,17 @@
     };
   }
   const uid = (p) => p + Math.random().toString(36).slice(2, 9);
+  // projet GRAFCET ou projet programmé directement en ladder
+  const isLd = () => LD.isOn(App.model);
+  function compileM() { return isLd() ? LD.compile(App.model) : GC.compile(App.model); }
+  function newSim() { return App.comp && App.comp.lang === 'ladder' ? new LD.Sim(App.comp) : new GC.Sim(App.comp); }
   const snap = (v) => Math.round(v / 10) * 10;
   const stepById = (id) => App.model.steps.find((s) => s.id === id);
   const trById = (id) => App.model.transitions.find((t) => t.id === id);
 
   // ------------------------------------------------------------------ projets ouverts (onglets)
   // chaque projet garde son modèle, son historique d'annulation et sa vue ; tous sont sauvegardés localement
-  const isEmptyModel = (m) => !m.steps.length && !(m.po && m.po.devices.length) && !(m.schema && m.schema.items && m.schema.items.length);
+  const isEmptyModel = (m) => !m.steps.length && !(LD.isOn(m) && m.ld && m.ld.rows.some((r) => r.coil || r.c.some(Boolean))) && !(m.po && m.po.devices.length) && !(m.schema && m.schema.items && m.schema.items.length);
   function syncCur() { const P = App.projects[App.cur]; if (!P) return; P.model = App.model; P.undo = App.undo; P.redo = App.redo; P.view = App.view; }
   function save() {
     try {
@@ -140,6 +144,7 @@
     if (App.mode !== 'edit') { flash('Passez en mode Édition pour supprimer.'); return; }
     if (App.sel.type === 'dev') { pushUndo(); App.model.po.devices = App.model.po.devices.filter((d) => d.id !== App.sel.id); App.sel = null; changed(); return; }
     if (App.sel.type === 'sch') { Schema.key({ key: 'Delete', preventDefault() {} }); return; }
+    if (App.sel.type === 'ld') { LDUI.key({ key: 'Delete', preventDefault() {} }); return; }
     if (App.sel.type === 'step' || App.sel.type === 'trans') { closeInline(true); delSel(); }
   }
   function fixModel(m) {
@@ -148,6 +153,7 @@
     m.mapping = Object.assign(emptyModel().mapping, m.mapping || {});
     m.po = m.po || { devices: [], showGraf: true };
     m.schema = m.schema || { items: [], wires: [] };
+    if (m.lang === 'ladder') m.ld = LD.fix(m.ld);
     m.steps.forEach((s) => { s.actions = s.actions || []; });
     m.transitions.forEach((t) => { t.up = t.up || []; t.down = t.down || []; t.rec = t.rec || ''; });
     return m;
@@ -156,11 +162,11 @@
   function doUndo() { closeInline(true); if (!App.undo.length) return; App.redo.push(JSON.stringify(App.model)); App.model = JSON.parse(App.undo.pop()); changed(); }
   function doRedo() { if (!App.redo.length) return; App.undo.push(JSON.stringify(App.model)); App.model = JSON.parse(App.redo.pop()); changed(); }
   function changed(keepPanel) {
-    App.comp = GC.compile(App.model);
+    App.comp = compileM();
     save();
     // en simulation ou en supervision, l'automate simulé repart du nouveau GRAFCET
-    if (App.mode === 'sim') { App.sim = new GC.Sim(App.comp); App.locks = {}; PO.resetRT(); PO.step(0, App.sim, true); App.sim.cycle(0); keepPanel = false; }
-    else if (App.mode === 'live' && App.live) { App.live.sim = new GC.Sim(App.comp); keepPanel = false; }
+    if (App.mode === 'sim') { App.sim = newSim(); App.locks = {}; PO.resetRT(); PO.step(0, App.sim, true); App.sim.cycle(0); keepPanel = false; }
+    else if (App.mode === 'live' && App.live) { App.live.sim = newSim(); keepPanel = false; }
     render();
     if (!keepPanel) renderPanel();
     renderStatus();
@@ -236,8 +242,16 @@
       const d = e.fx === e.tx ? 'M' + e.fx + ' ' + e.fy + 'V' + e.ty : 'M' + e.fx + ' ' + e.fy + 'V' + hy + 'H' + e.tx + 'V' + e.ty;
       P.push('<path d="' + d + '" ' + lw + '/>');
     });
-    back.forEach((e, i) => {
-      const drop = 14 + i * 10, xs = minX - 34 - i * 16, hy = e.ty - 14;
+    // GRAFCET indépendants côte à côte : chacun ses remontées, à sa gauche
+    const grp = {}; steps.forEach((s) => (grp[s.id] = s.id));
+    const gf = (a) => (grp[a] === a ? a : (grp[a] = gf(grp[a])));
+    trs.forEach((t) => { const ids = t.up.concat(t.down).filter((id) => sb[id]); ids.forEach((id) => { grp[gf(id)] = gf(ids[0]); }); });
+    const gMin = {}, gIdx = {};
+    steps.forEach((s) => { const g = gf(s.id); gMin[g] = Math.min(gMin[g] === undefined ? Infinity : gMin[g], s.x - S); });
+    trs.forEach((t) => { const id = t.up.concat(t.down).find((x) => sb[x]); if (id) { const g = gf(id); gMin[g] = Math.min(gMin[g], t.x - 16); } });
+    back.forEach((e) => {
+      const g = gf(e.s.id), i = (gIdx[g] = (gIdx[g] === undefined ? -1 : gIdx[g]) + 1);
+      const drop = 14 + i * 10, xs = (isFinite(gMin[g]) ? gMin[g] : minX) - 34 - i * 16, hy = e.ty - 14;
       P.push('<path d="M' + e.fx + ' ' + e.fy + 'V' + (e.fy + drop) + 'H' + xs + 'V' + hy + 'H' + e.tx + 'V' + e.ty + '" ' + lw + '/>');
       const my = (e.fy + drop + hy) / 2;
       P.push('<path d="M' + (xs - 5) + ' ' + (my + 6) + 'L' + xs + ' ' + (my - 4) + 'L' + (xs + 5) + ' ' + (my + 6) + 'Z" fill="' + COL.line + '"/>');
@@ -421,6 +435,7 @@
     const probe = currentProbe();
     document.body.dataset.mode = App.mode;
     document.body.dataset.tab = App.tab;
+    document.body.classList.toggle('ldproj', isLd());
     document.body.classList.toggle('withpo', App.tab === 'grafcet' && showPoPane());
     $('#bPoPane').style.display = PO.hasDevices() ? '' : 'none';
     $('#bPoPane').classList.toggle('on', showPoPane());
@@ -452,7 +467,7 @@
   }
   function showPoPane() { return PO.hasDevices() && App.model.po.paneInGraf !== false; }
   function hintText() {
-    if (App.mode !== 'edit') return App.mode === 'sim' ? 'Simulation : appuyez sur les boutons d\'entrée à droite. Les étapes actives sont en vert, les transitions validées en orange.' : 'Supervision : l\'état vient de l\'Arduino en temps réel.';
+    if (App.mode !== 'edit') return App.mode === 'sim' ? 'Simulation : appuyez sur les boutons d\'entrée à droite. Les étapes actives sont en vert, les transitions validées en orange.' : 'Transfert et supervision : l\'état vient de la carte (Arduino, Pico ou Raspberry Pi) en temps réel.';
     switch (App.tool) {
       case 'init': return 'Cliquez à l\'endroit où poser l\'étape initiale.';
       case 'link': return App.linkFrom ? 'Outil Relier : cliquez maintenant sur l\'élément d\'arrivée (étape → étape crée la transition). Échap pour annuler.' : 'Outil Relier : cliquez sur l\'élément de départ. Pour modifier un élément, reprenez la flèche (Sélection) en haut à gauche.';
@@ -462,10 +477,30 @@
   let ladCache = null;
   function ladder() {
     const key = JSON.stringify(App.model);
-    if (!ladCache || ladCache.key !== key) ladCache = { key, lad: GC.genLadder(App.comp, App.model.mapping, { method: App.model.mapping.method }) };
+    if (!ladCache || ladCache.key !== key) ladCache = { key, lad: isLd() ? ldLadder() : GC.genLadder(App.comp, App.model.mapping, { method: App.model.mapping.method }) };
     return ladCache.lad;
   }
+  // projet ladder : affectation des repères (un nom qui est déjà un repère de l'automate le garde : I1, Q2, M3…)
+  function ldLadder() {
+    const c = App.comp, mp = App.model.mapping;
+    const model = GC.ZELIO_MODELS[mp.zelioModel] || GC.ZELIO_MODELS.generic;
+    const ovr = Object.assign({}, mp.zelio || {});
+    const used = new Set(Object.values(ovr));
+    const take = (n, ok) => { const u = n.toUpperCase(); if (!ovr[n] && ok && !used.has(u)) { ovr[n] = u; used.add(u); } };
+    c.inputs.forEach((n) => take(n, model.in ? model.in.includes(n.toUpperCase()) : /^I[1-9A-G]$/i.test(n)));
+    c.outputs.forEach((n) => take(n, model.out ? model.out.includes(n.toUpperCase()) : /^[QO][1-9A-G]$/i.test(n)));
+    c.internals.forEach((n) => take(n, /^M[1-9A-V]$/i.test(n)));
+    const al = GC.allocate(Object.assign({}, c, { counters: [] }), Object.assign({}, mp, { zelio: ovr }), 'direct');
+    al.mList = al.mList.filter((m) => m.m !== al.init); al.init = null;
+    al.ld = LD.addresses(c, al, model);
+    c.counters.forEach((n) => (al.counter[n] = { n: al.ld[n].slice(1), preset: (c.ld.C[n] || {}).preset || 0 }));
+    const warn = al.limits && al.limits.length ? ['Pas assez de bornes sur ce modèle pour : ' + al.limits.join(', ')] : [];
+    return { rungs: [], al, warn, lines: c.ld.rows.filter((r) => r.coil || r.c.some(Boolean)).length, ld: true };
+  }
+  const ldAddr = () => (isLd() ? ladder().al.ld : null);
   function renderLadderTab(probe) {
+    $('#vLad').classList.toggle('ldmode', isLd());
+    if (isLd()) { LDUI.render(probe); const lad = ladder(); $('#ldInfo').innerHTML = lad.lines + ' lignes · ' + App.comp.inputs.length + ' entrées · ' + App.comp.outputs.length + ' sorties' + (lad.warn.length ? ' · <span class="warn">' + lad.warn.map(esc).join(' · ') + '</span>' : ''); return; }
     const lad = ladder();
     const d = drawLadder(lad, probe);
     $('#ladderView').innerHTML = d.svg;
@@ -477,16 +512,64 @@
     const c = App.comp;
     let html = '';
     if (c.errors.length) html += '<div class="errbox">' + c.errors.map((e) => '<div>⚠ ' + esc(e.where) + ' : ' + esc(e.msg) + '</div>').join('') + '</div>';
+    if (isLd()) {
+      const A = ladder().al.ld;
+      if (App.prog === 'eq') html += '<div class="eqs">' + LD.equations(c) + '</div>';
+      else if (App.prog === 'zelio') html += '<p class="note">Programme ladder avec les repères de l\'automate. Un contact à ouverture (NF) s\'écrit en minuscule (ex. i1). │ = liaison verticale.</p><pre class="code">' + esc(LD.gridText(c, A)) + '</pre>';
+      else if (App.prog === 'st') html += '<p class="note">Programme IEC 61131-3 en texte structuré, à téléverser dans OpenPLC Runtime (page « Programs » → « Upload Program »).</p><pre class="code">' + esc(LD.genST(c, App.model.mapping, App.model.title)) + '</pre>';
+      else if (App.prog === 'ino') html += XFER_NOTE('arduino') + '<pre class="code">' + esc(LD.genArduino(c, App.model.mapping, App.model.title)) + '</pre>';
+      else if (App.prog === 'py' || App.prog === 'pico') html += XFER_NOTE(App.prog === 'py' ? 'pi' : 'pico') + '<pre class="code">' + esc(PY.generate(c, App.model.mapping, App.prog === 'py' ? 'pi' : 'pico', App.model.title).code) + '</pre>';
+      else if (App.prog === 'rx') html += rxProgHTML(c);
+      $('#progView').innerHTML = html;
+      return;
+    }
     if (App.prog === 'eq') html += '<div class="eqs">' + GC.equations(c) + '</div>';
     else if (App.prog === 'zelio') {
       const lad = ladder();
       html += '<p class="note">Notation Zelio : un contact à ouverture (NF) s\'écrit en minuscule (ex. <b>i1</b>). Saisissez les lignes dans l\'ordre, une bobine par ligne.</p><pre class="code">' + esc(lad.rungs.map((r, i) => '(' + String(i + 1).padStart(3, '0') + ') ' + r.com + '\n' + GC.zelioText(r)).join('\n\n')) + '</pre>';
     } else if (App.prog === 'st') html += '<p class="note">Programme IEC 61131-3 en texte structuré, à téléverser dans OpenPLC Runtime (page « Programs » → « Upload Program »).</p><pre class="code">' + esc(GC.genST(c, App.model.mapping, App.model.title)) + '</pre>';
-    else if (App.prog === 'ino') html += '<p class="note">Sketch Arduino : ouvrez-le dans l\'IDE Arduino et téléversez-le. Il envoie l\'état du GRAFCET sur le port série pour la supervision.</p><pre class="code">' + esc(GC.genArduino(c, App.model.mapping, App.model.title)) + '</pre>';
+    else if (App.prog === 'ino') html += XFER_NOTE('arduino') + '<pre class="code">' + esc(GC.genArduino(c, App.model.mapping, App.model.title)) + '</pre>';
+    else if (App.prog === 'py' || App.prog === 'pico') html += XFER_NOTE(App.prog === 'py' ? 'pi' : 'pico') + '<pre class="code">' + esc(PY.generate(c, App.model.mapping, App.prog === 'py' ? 'pi' : 'pico', App.model.title).code) + '</pre>';
+    else if (App.prog === 'rx') html += rxProgHTML(c);
     $('#progView').innerHTML = html;
+  }
+  // automate RX03T : boucles de commandes, fichier .mrx et transfert USB
+  const rxRes = (c) => RX.compile(c || App.comp, App.model.mapping, App.model.title);
+  function rxProgHTML(c) {
+    const r = rxRes(c);
+    const mp = App.model.mapping;
+    let h = XFER_NOTE('rx');
+    if (r.errors.length) h += '<div class="errbox">' + r.errors.map((e) => '<div><span>⚠ </span>' + esc(e) + '</div>').join('') + '</div>';
+    if (r.warnings.length) h += '<div class="note">' + r.warnings.map((e) => '<div><span>⚠ </span>' + esc(e) + '</div>').join('') + '</div>';
+    h += '<div class="xnote"><button class="rxMrx"' + (r.errors.length ? ' disabled' : '') + '>💾 Enregistrer le fichier .mrx</button><span>' + esc('Fichier à ouvrir dans le logiciel du constructeur (Controller Editor) pour le vérifier, le modifier ou le transférer avec son outil (RXSPC downloader).') + '</span></div>';
+    if (mp.zelioModel !== 'RX03T') h += '<p class="note">' + esc('Pour choisir vous-même les repères (X00 à X07, Y00 à Y06), sélectionnez le modèle « Automate RX03T » dans l\'onglet Affectation, puis saisissez les repères dans la colonne Automate. Sinon ils sont attribués dans l\'ordre.') + '</p>';
+    return h + (r.errors.length ? '' : '<pre class="code">' + esc(RX.listing(r, c)) + '</pre>');
+  }
+  function rxSaveMrx() {
+    const r = rxRes();
+    if (r.errors.length) { flash('⚠ ' + r.errors[0]); return; }
+    download(fileBase() + '.mrx', RX.mrx(r, 'GD' + VERSION), 'application/octet-stream');
+  }
+  // note au-dessus du programme : le bouton « Transférer » évite tout logiciel extérieur
+  function XFER_NOTE(t) {
+    const txt = {
+      arduino: 'Inutile de passer par le logiciel Arduino : le bouton « Transférer » traduit ce programme et l\'envoie directement dans l\'Arduino Uno ou Nano par le câble USB, puis la supervision démarre. Le sketch ci-dessous reste disponible pour étudier le code ou le modifier dans l\'IDE Arduino.',
+      pico: 'Programme MicroPython pour le Raspberry Pi Pico (MicroPython doit être installé une fois sur le Pico : fichier .uf2 de micropython.org glissé sur le lecteur RPI-RP2). Le bouton « Transférer » l\'enregistre dans le Pico sous le nom main.py, par le câble USB ; il démarre ensuite tout seul à chaque mise sous tension.',
+      pi: 'Programme Python pour le Raspberry Pi (bibliothèque gpiozero, déjà installée sur Raspberry Pi OS). Avec GRAFCET DUO installé sur le Raspberry Pi, le bouton « Transférer » l\'enregistre et le lance directement, avec la supervision.',
+      rx: 'Programme pour l\'automate RX03T, traduit en boucles de commandes (Loop_01, Loop_02…). Le bouton « Transférer » l\'envoie directement par le câble USB, 24 V coupé : pendant le transfert, l\'automate est alimenté par l\'USB. Ensuite, débranchez le câble USB puis mettez le 24 V : le programme démarre (l\'automate ne fonctionne pas tant que l\'USB est branché).',
+    }[t];
+    return '<div class="xnote"><button class="pri xferGo" data-t="' + t + '">⬇ Transférer</button><span>' + esc(txt) + '</span></div>';
   }
   function progText() {
     const c = App.comp;
+    if (App.prog === 'py' || App.prog === 'pico') return PY.generate(c, App.model.mapping, App.prog === 'py' ? 'pi' : 'pico', App.model.title).code;
+    if (App.prog === 'rx') return RX.listing(rxRes(c), c);
+    if (isLd()) {
+      if (App.prog === 'zelio') return LD.gridText(c, ladder().al.ld);
+      if (App.prog === 'st') return LD.genST(c, App.model.mapping, App.model.title);
+      if (App.prog === 'ino') return LD.genArduino(c, App.model.mapping, App.model.title);
+      return $('#progView').innerText;
+    }
     if (App.prog === 'zelio') return ladder().rungs.map((r, i) => '(' + String(i + 1).padStart(3, '0') + ') ' + r.com + '\n' + GC.zelioText(r)).join('\n\n');
     if (App.prog === 'st') return GC.genST(c, App.model.mapping, App.model.title);
     if (App.prog === 'ino') return GC.genArduino(c, App.model.mapping, App.model.title);
@@ -494,8 +577,9 @@
   }
   function renderMapTab() {
     const c = App.comp, mp = App.model.mapping, lad = ladder(), al = lad.al;
-    const pins = GC.arduinoPins(c, mp);
-    const row = (sym, role, z, zEdit, op, ard, extra, cmp, lck) => '<tr><td><b>' + esc(sym) + '</b></td><td>' + role + '</td><td>' + (zEdit ? '<input class="mz" data-n="' + esc(sym) + '" value="' + esc(z) + '">' : esc(z)) + '</td><td>' + (op !== null ? '<input class="mo" data-n="' + esc(sym) + '" value="' + esc(op) + '">' : '—') + '</td><td>' + (ard !== null ? '<input class="ma" data-n="' + esc(sym) + '" value="' + esc(ard) + '">' : '—') + '</td><td>' + (extra || '') + '</td><td>' + (cmp || '') + '</td><td>' + (lck || '') + '</td></tr>';
+    const pins = GC.arduinoPins(c, mp), rpiP = PY.pins(c, mp, 'pi'), picoP = PY.pins(c, mp, 'pico');
+    const row = (sym, role, z, zEdit, op, ard, extra, cmp, lck) => '<tr><td><b>' + esc(sym) + '</b></td><td>' + role + '</td><td>' + (zEdit ? '<input class="mz" data-n="' + esc(sym) + '" value="' + esc(z) + '">' : esc(z)) + '</td><td>' + (op !== null ? '<input class="mo" data-n="' + esc(sym) + '" value="' + esc(op) + '">' : '—') + '</td><td>' + (ard !== null ? '<input class="ma" data-n="' + esc(sym) + '" value="' + esc(ard) + '">' : '—') + '</td>' +
+      '<td>' + (ard !== null ? '<input class="mr" data-n="' + esc(sym) + '" value="' + esc(rpiP[sym]) + '">' : '—') + '</td><td>' + (ard !== null ? '<input class="mq" data-n="' + esc(sym) + '" value="' + esc(picoP[sym]) + '">' : '—') + '</td><td>' + (extra || '') + '</td><td>' + (cmp || '') + '</td><td>' + (lck || '') + '</td></tr>';
     const typeSel = (n) => '<select class="mt" data-n="' + esc(n) + '"><option value="output"' + (c.outputs.includes(n) ? ' selected' : '') + '>Sortie</option><option value="internal"' + (c.internals.includes(n) ? ' selected' : '') + '>Bit interne</option></select>';
     const compSel = (n, isIn) => '<select class="mc" data-n="' + esc(n) + '">' + (isIn ? Raccord.IN_COMPS : Raccord.OUT_COMPS).map(([k, l]) => '<option value="' + k + '"' + (Raccord.compOf(mp, n, isIn) === k ? ' selected' : '') + '>' + esc(l) + '</option>').join('') + '</select>';
     const lockSel = (n) => {
@@ -503,25 +587,28 @@
       const others = c.outputs.filter((x) => x !== n);
       return '<select class="ml" data-n="' + esc(n) + '"><option value="">pas de verrouillage</option>' + others.map((o) => ['em', 'e'].map((k) => '<option value="' + k + ':' + esc(o) + '"' + (cur && cur.with === o && (k === 'em') === !!cur.meca ? ' selected' : '') + '>' + (k === 'em' ? 'verr. électrique + mécanique avec ' : 'verr. électrique avec ') + esc(o) + '</option>').join('')).join('') + '</select>';
     };
-    let h = '<table class="map"><thead><tr><th>Symbole</th><th>Rôle</th><th>Automate</th><th>OpenPLC</th><th>Arduino</th><th>Type</th><th>Composant (schéma)</th><th>Verrouillage</th></tr></thead><tbody>';
+    let h = '<table class="map"><thead><tr><th>Symbole</th><th>Rôle</th><th>Automate</th><th>OpenPLC</th><th>Arduino</th><th title="Numéro GPIO (BCM) du Raspberry Pi">Raspberry Pi</th><th title="Numéro GP du Raspberry Pi Pico">Pico</th><th>Type</th><th>Composant (schéma)</th><th>Verrouillage</th></tr></thead><tbody>';
     c.inputs.forEach((n, i) => (h += row(n, al.model && al.model.analog && al.model.analog.includes(al.in[n]) ? 'Entrée <span class="warn">(analogique utilisée en TOR)</span>' : 'Entrée', al.in[n], true, (mp.openplc || {})[n] || '%IX' + Math.floor(i / 8) + '.' + (i % 8), pins[n], '', compSel(n, true))));
     c.outputs.forEach((n, i) => (h += row(n, 'Sortie', al.out[n], true, (mp.openplc || {})[n] || '%QX' + Math.floor(i / 8) + '.' + (i % 8), pins[n], typeSel(n), compSel(n, false), lockSel(n))));
     c.internals.forEach((n) => (h += row(n, 'Bit interne', al.internal[n], false, null, null, typeSel(n))));
+    if (isLd()) (c.ldTimers || []).forEach((n) => { const d = c.ld.T[n] || {}; h += row(n, 'Temporisation', al.ld[n], false, null, null, 'type ' + (d.type || 'A') + ' · ' + GC.fmtMs(+d.ms || 0)); });
     c.timers.forEach((t) => { const z = al.timer[t.key]; h += row(GC.fmtMs(t.ms) + '/X' + t.step, 'Temporisation', 'TT' + z.n + ' / T' + z.n, false, null, null, 'consigne ' + GC.fmtMs(t.ms)); });
-    c.counters.forEach((n) => { const z = al.counter[n]; h += row(n, 'Compteur', 'CC' + z.n + ' / C' + z.n, false, null, null, 'présélection ' + (z.preset || 0)); });
+    c.counters.forEach((n) => { const z = al.counter[n]; h += row(n, 'Compteur', isLd() ? al.ld[n] : 'CC' + z.n + ' / C' + z.n, false, null, null, 'présélection ' + (z.preset || 0)); });
     h += '</tbody></table>';
-    h += '<h4>Relais auxiliaires M utilisés (' + al.mList.length + ')</h4><div class="mlist">' + al.mList.map((m) => '<span><b>' + m.m + '</b> ' + esc(m.what) + '</span>').join('') + '</div>';
+    if (!isLd() || al.mList.length) h += '<h4>Relais auxiliaires M utilisés (' + al.mList.length + ')</h4><div class="mlist">' + al.mList.map((m) => '<span><b>' + m.m + '</b> ' + esc(m.what) + '</span>').join('') + '</div>';
     $('#mapView').innerHTML = h;
     $('#pullup').checked = !!mp.pullup;
     $('#reserveAn').checked = !!mp.reserveAnalog;
     const zm = GC.ZELIO_MODELS[mp.zelioModel || 'generic'];
     $('#resLab').style.display = zm.analog ? '' : 'none';
-    if (zm.analog) $('#anList').textContent = zm.analog[0] + ' à ' + zm.analog[zm.analog.length - 1];
+    if (zm.analog) $('#anList').textContent = zm.analog.join(', ');
     $('#zModel').innerHTML = Object.keys(GC.ZELIO_MODELS).map((k) => '<option value="' + k + '"' + ((mp.zelioModel || 'generic') === k ? ' selected' : '') + '>' + esc(GC.ZELIO_MODELS[k].label) + '</option>').join('');
     if (lad.warn.length) $('#mapView').insertAdjacentHTML('afterbegin', '<div class="errbox">' + lad.warn.map(esc).join('<br>') + '</div>');
     $$('#mapView input.mz').forEach((el) => el.addEventListener('change', () => { pushUndo(); setMap('zelio', el.dataset.n, el.value.trim().toUpperCase()); }));
     $$('#mapView input.mo').forEach((el) => el.addEventListener('change', () => { pushUndo(); setMap('openplc', el.dataset.n, el.value.trim()); }));
     $$('#mapView input.ma').forEach((el) => el.addEventListener('change', () => { pushUndo(); setMap('arduino', el.dataset.n, el.value.trim()); }));
+    $$('#mapView input.mr').forEach((el) => el.addEventListener('change', () => { pushUndo(); setMap('rpi', el.dataset.n, el.value.trim().replace(/^GPIO/i, '')); }));
+    $$('#mapView input.mq').forEach((el) => el.addEventListener('change', () => { pushUndo(); setMap('pico', el.dataset.n, el.value.trim().replace(/^GP/i, '')); }));
     $$('#mapView select.mc').forEach((el) => el.addEventListener('change', () => { pushUndo(); setMap('comp', el.dataset.n, el.value); }));
     $$('#mapView select.ml').forEach((el) => el.addEventListener('change', () => { pushUndo(); setLock(el.dataset.n, el.value); }));
     $$('#mapView select.mt').forEach((el) => el.addEventListener('change', () => { pushUndo(); setMap('types', el.dataset.n, el.value); }));
@@ -568,6 +655,7 @@
     if (App.mode !== 'edit') { p.innerHTML = monitorPanel(); bindMonitor(); return; }
     const sel = App.sel;
     if (sel && sel.type === 'dev') { const h = PO.panelHTML(sel.id); if (h) { p.innerHTML = h; PO.bindPanel(sel.id); return; } }
+    if (sel && sel.type === 'ld' && App.tab === 'ladder' && isLd()) { const h = LDUI.panelHTML(); if (h) { p.innerHTML = h; LDUI.bindPanel(); return; } }
     if (sel && sel.type === 'sch') { const h = Schema.panelHTML(sel.id); if (h) { p.innerHTML = h; Schema.bindPanel(sel.id); return; } }
     if (sel && sel.type === 'step' && stepById(sel.id)) { p.innerHTML = stepPanel(stepById(sel.id)); bindStep(stepById(sel.id)); return; }
     if (sel && sel.type === 'trans' && trById(sel.id)) { p.innerHTML = transPanel(trById(sel.id)); bindTrans(trById(sel.id)); return; }
@@ -579,6 +667,19 @@
     return c.errors.map((e) => '<div class="err">⚠ ' + esc(e.where) + ' : ' + esc(e.msg) + '</div>').join('') + c.warnings.map((w) => '<div class="warn">• ' + esc(w) + '</div>').join('');
   }
   function docPanel() {
+    if (isLd()) {
+      const c = App.comp, iss = c.errors.map((e) => '<div class="err">⚠ ' + esc(e.where) + ' : ' + esc(e.msg) + '</div>').join('') + c.warnings.map((w) => '<div class="warn"><span>•</span> ' + esc(w.where) + ' : ' + esc(w.msg) + '</div>').join('');
+      return '<h3 class="nm">Programme ladder</h3><label>Titre<input id="pTitle" value="' + esc(App.model.title) + '"></label>' +
+        '<p class="small">Ce projet est programmé directement en langage à contacts, comme dans Zelio Soft, Crouzet Soft ou LOGO! Soft Comfort.</p>' +
+        '<div class="row"><button id="bToGraf">↩ Revenir au GRAFCET</button></div>' + PO.nomenclatureHTML() +
+        '<h3>Vérification</h3>' + (iss || '<div class="ok">✓ Programme cohérent</div>') +
+        '<h3>Aide-mémoire</h3><div class="help"><b>Contacts</b> : <code>┤ ├</code> à fermeture (NO), <code>┤/├</code> à ouverture (NF, écrit en minuscule sur le Zelio).<br>' +
+        '<b>Liaisons</b> : horizontale pour relier les cases ; verticale pour mettre en parallèle (OU) avec la ligne du dessous.<br>' +
+        '<b>Bobines</b> : <code>( )</code> contacteur, <code>(S)</code> / <code>(R)</code> mise à 1 / à 0, <code>(↑)</code> télérupteur.<br>' +
+        '<b>Temporisation</b> : bobine <code>TT</code> (commande) et contact <code>T1</code> du même nom.<br><b>Compteur</b> : <code>CC</code> compte, <code>RC</code> remet à zéro, contact <code>C1</code> = présélection atteinte.<br>' +
+        '<b>Variables</b> : un nom utilisé seulement en contact est une entrée ; une bobine est une sortie (M1, B1… = bit interne). Vous pouvez écrire directement les repères de l\'automate (I1, Q1, M1).<br>' +
+        'L\'automate exécute les lignes de haut en bas à chaque cycle.</div>';
+    }
     return '<h3 class="nm">GRAFCET</h3>' +
       '<label>Titre<input id="pTitle" value="' + esc(App.model.title) + '"></label>' +
       '<label>Espacement vertical pour « ajouter la suite » <span id="pitchV">' + App.model.pitch + '</span> px<input id="pPitch" type="range" min="50" max="160" step="10" value="' + App.model.pitch + '"></label>' +
@@ -595,6 +696,8 @@
       'Une variable commençant par M ou B est un bit interne.</div>';
   }
   function bindDoc() {
+    const tg = $('#bToGraf'); if (tg) tg.addEventListener('click', () => setLang('grafcet'));
+    if (isLd()) { $('#pTitle').addEventListener('change', (e) => { pushUndo(); App.model.title = e.target.value || 'Ladder'; changed(); }); PO.bindNomenclature && PO.bindNomenclature(); return; }
     $('#pTitle').addEventListener('change', (e) => { pushUndo(); App.model.title = e.target.value || 'GRAFCET'; changed(); });
     $('#pPitch').addEventListener('input', (e) => { App.model.pitch = +e.target.value; $('#pitchV').textContent = e.target.value; save(); });
     $('#bSpread').addEventListener('click', () => scaleY(1.25));
@@ -702,28 +805,50 @@
     const pr = currentProbe();
     const lad = ladder();
     const al = lad.al;
+    const ardP = livePinLabels(c);
     let h = '';
     if (App.mode === 'sim') {
       h += '<div class="simbar"><button id="mRun" class="pri">' + (App.running ? '⏸ Pause' : '▶ Lancer') + '</button><button id="mStep">Pas à pas</button><button id="mReset">⟲ Init</button>' +
         '<select id="mSpeed">' + [0.25, 0.5, 1, 2, 5].map((v) => '<option value="' + v + '"' + (v === App.speed ? ' selected' : '') + '>×' + String(v).replace('.', ',') + '</option>').join('') + '</select></div>';
     } else {
-      h += '<div class="simbar"><button id="mConn" class="pri">' + (App.live && App.live.port ? '⏏ Déconnecter' : '🔌 Connecter l\'Arduino') + '</button></div><div class="small" id="liveInfo">' + esc((App.live && App.live.info) || 'Branchez l\'Arduino programmé avec le sketch généré, puis cliquez sur « Connecter » (Chrome ou Edge).') + '</div>';
+      const busy = App.live && App.live.busy, tg = liveTarget(), L = App.live || {};
+      const piOK = DESK && DESK.isPi;
+      h += '<div class="simbar"><label class="small">Carte <select id="mTarget"' + (busy || L.port || L.piRun ? ' disabled' : '') + '>' +
+        [['arduino', 'Arduino Uno / Nano'], ['pico', 'Raspberry Pi Pico'], ['pi', 'Raspberry Pi (celui-ci)'], ['rx', 'Automate RX03T']].map(([k, l]) => '<option value="' + k + '"' + (k === tg ? ' selected' : '') + (k === 'pi' && !piOK ? ' disabled' : '') + '>' + l + '</option>').join('') + '</select></label></div>';
+      h += '<div class="simbar"><button id="mXfer" class="pri"' + (busy ? ' disabled' : '') + ' title="Traduit ce programme pour la carte choisie et l\'envoie directement, sans autre logiciel">⬇ Transférer</button>' +
+        (tg === 'rx' ? '<button class="rxMrx">💾 Fichier .mrx</button></div>' : tg === 'pi' ? (L.piRun ? '<button id="mStop">⏹ Arrêter le programme</button>' : '') + '</div><div class="simbar"><label class="small"><input type="checkbox" id="mAuto"' + (piAuto() ? ' checked' : '') + '> Relancer ce programme à chaque démarrage du Raspberry Pi (même sans GRAFCET DUO)</label>' : '<button id="mConn"' + (busy ? ' disabled' : '') + '>' + (L.port ? '⏏ Déconnecter' : '🔌 Connecter') + '</button>') + '</div>' +
+        (busy ? '<div class="xfer"><i style="width:' + Math.round((L.pct || 0) * 100) + '%"></i></div>' : '') +
+        '<div class="small" id="liveInfo">' + esc(L.info || ({
+          arduino: 'Branchez l\'Arduino (Uno ou Nano) par USB, puis cliquez sur « Transférer » : le programme est traduit et envoyé directement, la supervision démarre ensuite toute seule. « Connecter » suffit si le programme est déjà dans l\'Arduino (Chrome ou Edge).',
+          pico: 'Branchez le Raspberry Pi Pico (avec MicroPython) par USB, puis cliquez sur « Transférer » : le programme est traduit en MicroPython, enregistré dans le Pico (main.py) et la supervision démarre. « Connecter » suffit si le programme est déjà dans le Pico.',
+          pi: piOK ? 'Cliquez sur « Transférer » : le programme est traduit en Python et lancé sur ce Raspberry Pi (broches GPIO), avec la supervision.' : 'Le Raspberry Pi se programme depuis GRAFCET DUO installé sur le Raspberry Pi lui-même (version Linux ARM 64 bits).',
+          rx: 'Automate RX03T : coupez le 24 V, branchez le câble USB (l\'automate est alors alimenté par l\'USB), cliquez sur « Transférer » (Chrome, Edge ou version installée) et choisissez « Rx-PLC ». Ensuite : débranchez l\'USB et mettez le 24 V pour lancer le programme. Pas de supervision : le RX03T ne transmet pas l\'état de ses entrées et sorties.',
+        })[tg]) + '</div>';
     }
     if (c.errors.length) h += '<div class="err">⚠ Le GRAFCET contient des erreurs : la simulation peut être incomplète.</div>';
     h += '<h3>Entrées</h3><div class="ios">';
     const drv = PO.driven();
     c.inputs.forEach((n) => {
       const v = pr && pr.inputs[n];
-      h += '<div class="io"><button class="bp' + (v ? ' on' : '') + (drv.has(n) ? ' po' : '') + '" data-in="' + esc(n) + '"' + (App.mode === 'live' || drv.has(n) ? ' disabled' : '') + (drv.has(n) ? ' title="Actionné par la partie opérative"' : '') + '>' + esc(n) + (drv.has(n) ? ' <small>PO</small>' : '') + '</button><span class="addr">' + esc(al.in[n] || '') + '</span>' +
+      h += '<div class="io"><button class="bp' + (v ? ' on' : '') + (drv.has(n) ? ' po' : '') + '" data-in="' + esc(n) + '"' + (App.mode === 'live' || drv.has(n) ? ' disabled' : '') + (drv.has(n) ? ' title="Actionné par la partie opérative"' : '') + '>' + esc(n) + (drv.has(n) ? ' <small>PO</small>' : '') + '</button><span class="addr">' + esc(App.mode === 'live' ? ardP[n] : al.in[n] || '') + '</span>' +
         (App.mode === 'sim' && !drv.has(n) ? '<label class="lock" title="Maintenir (commutateur)"><input type="checkbox" data-lock="' + esc(n) + '"' + (App.locks && App.locks[n] ? ' checked' : '') + '>🔒</label>' : '') + '</div>';
     });
     if (!c.inputs.length) h += '<i>aucune</i>';
     h += '</div><h3>Sorties</h3><div class="ios">';
-    c.outputs.forEach((n) => { const v = pr && pr.vals[n]; h += '<div class="io"><span class="lamp' + (v ? ' on' : '') + '"></span><b>' + esc(n) + '</b><span class="addr">' + esc(al.out[n] || '') + '</span></div>'; });
+    c.outputs.forEach((n) => { const v = pr && pr.vals[n]; h += '<div class="io"><span class="lamp' + (v ? ' on' : '') + '"></span><b>' + esc(n) + '</b><span class="addr">' + esc(App.mode === 'live' ? ardP[n] : al.out[n] || '') + '</span></div>'; });
     if (!c.outputs.length) h += '<i>aucune</i>';
     h += '</div>';
     if (c.internals.length) { h += '<h3>Bits internes</h3><div class="ios">'; c.internals.forEach((n) => { const v = pr && pr.vals[n]; h += '<div class="io"><span class="lamp sm' + (v ? ' on' : '') + '"></span>' + esc(n) + '<span class="addr">' + esc(al.internal[n] || '') + '</span></div>'; }); h += '</div>'; }
-    if (c.timers.length) {
+    if (c.ldTimers && c.ldTimers.length) {
+      h += '<h3>Temporisations</h3>';
+      c.ldTimers.forEach((n) => {
+        const d = c.ld.T[n] || {}, t = pr && pr.tm && pr.tm[n] ? pr.tm[n] : { el: 0, q: 0 }, ms = +d.ms || 0;
+        const pct = ms ? Math.min(100, (t.el / ms) * 100) : (t.q ? 100 : 0);
+        h += '<div class="tim"><span>' + esc(n) + ' (' + (d.type || 'A') + ' ' + GC.fmtMs(ms) + ')</span><div class="bar"><i style="width:' + (t.q && (d.type || 'A') === 'A' ? 100 : pct) + '%"' + (t.q ? ' class="done"' : '') + '></i></div><span class="small">' + (t.el / 1000).toFixed(1).replace('.', ',') + ' s</span></div>';
+      });
+    }
+    const rxLive = App.mode === 'live' && liveTarget() === 'rx';
+    if (c.timers.length && !rxLive) {
       h += '<h3>Temporisations</h3>';
       c.timers.forEach((t) => {
         const el = pr ? pr.timerElapsed(t.step) : 0;
@@ -731,16 +856,20 @@
         h += '<div class="tim"><span>T' + al.timer[t.key].n + ' ' + GC.fmtMs(t.ms) + '/X' + t.step + '</span><div class="bar"><i style="width:' + pct + '%"' + (pct >= 100 ? ' class="done"' : '') + '></i></div><span class="small">' + (el / 1000).toFixed(1).replace('.', ',') + ' s</span></div>';
       });
     }
-    if (c.counters.length) { h += '<h3>Compteurs</h3>'; c.counters.forEach((n) => { h += '<div class="io"><b>' + esc(n) + '</b> = <span class="cnt">' + (pr ? pr.cnt[n] || 0 : 0) + '</span><span class="addr">C' + al.counter[n].n + ' (présél. ' + (al.counter[n].preset || 0) + ')</span></div>'; }); }
-    h += '<h3>Étapes actives</h3><div class="small">' + (pr ? c.steps.filter((s) => pr.X.has(s.id)).map((s) => 'X' + s.num).join(', ') || '—' : '—') + '</div>';
+    if (c.counters.length && !rxLive) { h += '<h3>Compteurs</h3>'; c.counters.forEach((n) => { h += '<div class="io"><b>' + esc(n) + '</b> = <span class="cnt">' + (pr ? pr.cnt[n] || 0 : 0) + '</span><span class="addr">C' + al.counter[n].n + ' (présél. ' + (al.counter[n].preset || 0) + ')</span></div>'; }); }
+    if (!isLd() && !rxLive) h += '<h3>Étapes actives</h3><div class="small">' + (pr ? c.steps.filter((s) => pr.X.has(s.id)).map((s) => 'X' + s.num).join(', ') || '—' : '—') + '</div>';
     return h;
   }
   function bindMonitor() {
     const r = $('#mRun'); if (r) r.addEventListener('click', () => { App.running = !App.running; renderPanel(); });
     const st = $('#mStep'); if (st) st.addEventListener('click', () => { App.running = false; simAdvance(100); refresh(); });
-    const rs = $('#mReset'); if (rs) rs.addEventListener('click', () => { App.sim = new GC.Sim(App.comp); App.locks = {}; PO.resetRT(); PO.step(0, App.sim, true); App.sim.cycle(0); refresh(); });
+    const rs = $('#mReset'); if (rs) rs.addEventListener('click', () => { App.sim = newSim(); App.locks = {}; PO.resetRT(); PO.step(0, App.sim, true); App.sim.cycle(0); refresh(); });
     const sp = $('#mSpeed'); if (sp) sp.addEventListener('change', (e) => { App.speed = +e.target.value; });
     const cn = $('#mConn'); if (cn) cn.addEventListener('click', () => (App.live && App.live.port ? disconnectSerial() : connectSerial()));
+    const xf = $('#mXfer'); if (xf) xf.addEventListener('click', () => transferTo(liveTarget()));
+    const mt = $('#mTarget'); if (mt) mt.addEventListener('change', () => { App.model.mapping.target = mt.value; if (mt.value === 'rx') rxModel(); App.live.info = ''; App.live.hash = null; save(); renderPanel(); });
+    const ms = $('#mStop'); if (ms) ms.addEventListener('click', () => piStop());
+    const ma = $('#mAuto'); if (ma) ma.addEventListener('change', async () => { const r = DESK && await DESK.pyAutostart(ma.checked); try { localStorage.setItem('grafcetduo.piauto', ma.checked ? '1' : ''); } catch (e) { /* rien */ } flash(r && r.ok ? (ma.checked ? 'Le programme se lancera au démarrage du Raspberry Pi.' : 'Démarrage automatique désactivé.') : 'Réglage impossible : ' + ((r && r.err) || '')); });
     $$('.bp').forEach((b) => {
       const n = b.dataset.in;
       const set = (v) => { if (!App.sim) return; App.sim.inputs[n] = v ? 1 : 0; App.sim.cycle(0); refresh(); };
@@ -861,7 +990,7 @@
       const inp = $('#ilRec'); inp.value = t.rec;
       const before = JSON.stringify(App.model);
       const prev = () => { let h; try { h = GC.exprHTML(GC.parseExpr(inp.value)); } catch (e) { h = '<span class="errt">' + esc(e.message) + '</span>'; } $('#inline .il-prev').innerHTML = h; };
-      inp.addEventListener('input', () => { t.rec = inp.value; App.comp = GC.compile(App.model); render(); prev(); });
+      inp.addEventListener('input', () => { t.rec = inp.value; App.comp = compileM(); render(); prev(); });
       inp.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           e.preventDefault(); e.stopPropagation(); closeInline(true);
@@ -879,7 +1008,7 @@
       const num = $('#ilNum'), ini = $('#ilInit'), ta = $('#ilActs');
       num.value = s.num; ini.checked = !!s.initial; ta.value = (s.actions || []).join('\n');
       const before = JSON.stringify(App.model);
-      const upd = () => { s.num = Math.max(0, parseInt(num.value, 10) || 0); s.initial = ini.checked; s.actions = ta.value.split('\n'); App.comp = GC.compile(App.model); render(); };
+      const upd = () => { s.num = Math.max(0, parseInt(num.value, 10) || 0); s.initial = ini.checked; s.actions = ta.value.split('\n'); App.comp = compileM(); render(); };
       [num, ini, ta].forEach((el) => el.addEventListener('input', upd));
       ini.addEventListener('change', upd);
       const kd = (e) => {
@@ -920,7 +1049,7 @@
       const v = inp.value.trim();
       if (idx >= 0 && v) s.actions[idx] = v;
       else if (idx < 0 && v) { s.actions.push(v); idx = s.actions.length - 1; App.editAct = { id: stepId, i: idx }; }
-      App.comp = GC.compile(App.model); render();
+      App.comp = compileM(); render();
     });
     inp.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeInline(true); }
@@ -1015,6 +1144,19 @@
       render();
     }, { passive: false });
   }
+  // passage GRAFCET ⇄ programmation directe en ladder (le GRAFCET et le ladder sont tous deux conservés)
+  function setLang(l) {
+    if (App.mode !== 'edit') setMode('edit');
+    pushUndo();
+    if (l === 'ladder') {
+      App.model.lang = 'ladder';
+      App.model.ld = LD.fix(App.model.ld);
+      if (!App.model.steps.length && (!App.model.title || App.model.title === 'Nouveau GRAFCET')) App.model.title = 'Programme ladder';
+      App.tab = 'ladder'; App.sel = null; LDUI.ed.sel = { r: 0, k: 0 }; LDUI.ed.tool = 'no';
+      flash('Programmation directe en ladder : choisissez un contact puis cliquez dans la grille.');
+    } else { App.model.lang = 'grafcet'; App.tab = 'grafcet'; App.sel = null; App.needFit = true; }
+    changed();
+  }
   function fitView() {
     const r = $('#canvas').getBoundingClientRect();
     if (!App.model.steps.length) { App.view = { k: 1, x: 0, y: 0 }; render(); return; }
@@ -1031,6 +1173,7 @@
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveFile(); return; }
       if (inField) { if (e.key === 'Escape') document.activeElement.blur(); return; }
       if (App.tab === 'rac' && Schema.key(e)) return;
+      if (App.tab === 'ladder' && LDUI.key(e)) return;
       if (App.tab === 'po' && App.mode === 'edit' && App.sel && App.sel.type === 'dev' && e.key.toLowerCase() === 'r' && !e.ctrlKey && !e.metaKey) { if (PO.rotate(App.sel.id)) { e.preventDefault(); return; } }
       if (App.tab === 'po' && App.mode === 'edit' && App.sel && App.sel.type === 'dev' && (e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); pushUndo(); App.model.po.devices = App.model.po.devices.filter((d) => d.id !== App.sel.id); App.sel = null; changed(); return; }
       if (App.tab !== 'grafcet' || App.mode !== 'edit') return;
@@ -1067,16 +1210,118 @@
     if (App.mode === 'live' && m !== 'live') disconnectSerial();
     App.mode = m;
     App.linkFrom = null;
-    if (m === 'sim') { App.comp = GC.compile(App.model); App.sim = new GC.Sim(App.comp); App.running = true; App.locks = {}; PO.resetRT(); PO.step(0, App.sim, true); App.sim.cycle(0); }
+    if (m === 'sim') { App.comp = compileM(); App.sim = newSim(); App.running = true; App.locks = {}; PO.resetRT(); PO.step(0, App.sim, true); App.sim.cycle(0); }
     else { App.running = false; }
-    if (m === 'live') { App.comp = GC.compile(App.model); App.live = { sim: new GC.Sim(App.comp), info: '' }; }
+    if (m === 'live') { App.comp = compileM(); App.live = { sim: newSim(), info: '' }; }
     render(); renderPanel(); renderStatus();
   }
-  async function connectSerial() {
-    if (!('serial' in navigator)) { App.live.info = 'Ce navigateur ne gère pas le port série (Web Serial). Ouvrez GRAFCET DUO dans Chrome ou Edge, depuis le fichier sur votre ordinateur.'; renderPanel(); return; }
+  // carte choisie pour le transfert et la supervision (mémorisée dans le projet)
+  const DESK = typeof window !== 'undefined' && window.gdDesktop ? window.gdDesktop : null;
+  function liveTarget() { const t = (App.model.mapping || {}).target || 'arduino'; return t === 'pi' && !(DESK && DESK.isPi) ? 'arduino' : t; }
+  function livePinLabels(c) {
+    const t = liveTarget();
+    if (t === 'arduino') { const p = GC.arduinoPins(c, App.model.mapping), r = {}; Object.keys(p).forEach((k) => (r[k] = 'broche ' + p[k])); return r; }
+    if (t === 'rx') { try { const al = RX.addresses(c, App.model.mapping); return Object.assign({}, al.in, al.out); } catch (e) { return {}; } }
+    const p = PY.pins(c, App.model.mapping, t), r = {}; Object.keys(p).forEach((k) => (r[k] = (t === 'pico' ? 'GP' : 'GPIO') + p[k])); return r;
+  }
+  // empreinte du programme attendu dans la carte (comparée au champ H des trames)
+  function liveHash() {
     try {
-      const port = await navigator.serial.requestPort();
+      const t = liveTarget();
+      if (t === 'arduino') { const P = RT.build(App.comp, App.model.mapping); return P.errors.length ? null : P.hash; }
+      if (t === 'rx') return null;
+      return PY.generate(App.comp, App.model.mapping, t, App.model.title).hash;
+    } catch (e) { return null; }
+  }
+  function xferError(m, board) {
+    return /^OPEN/.test(m) ? 'Le port est déjà utilisé par un autre programme : fermez le moniteur série (IDE Arduino, Thonny…) et tout autre onglet GRAFCET DUO connecté, puis recommencez.'
+      : /SYNC|réponse/.test(m) ? 'L\'Arduino ne répond pas au transfert : vérifiez le câble USB et le port choisi. Seuls l\'Arduino Uno et le Nano (ATmega328P) sont pris en charge ; pour un Nano, le transfert essaie aussi l\'ancien bootloader (57600 bauds). Débranchez puis rebranchez la carte et recommencez.'
+        : /SIGNATURE/.test(m) ? 'Cette carte n\'est pas un Arduino Uno ou Nano (ATmega328P) : elle n\'est pas prise en charge pour le transfert direct (' + m + ').'
+          : /REPL/.test(m) ? 'Le Pico ne répond pas : vérifiez que MicroPython est installé (fichier .uf2 de micropython.org glissé sur le lecteur RPI-RP2) et que le bon port est choisi, puis recommencez.'
+            : /^PY /.test(m) ? 'Le Pico a refusé le programme : ' + m.slice(3)
+              : /VERIFY/.test(m) ? 'Erreur de vérification après l\'écriture : recommencez le transfert (câble USB trop long ou de mauvaise qualité ?).'
+                : 'Transfert impossible' + (board ? ' (' + board + ')' : '') + ' : ' + m;
+  }
+  const NOSERIAL = 'Ce navigateur ne gère pas le port série (Web Serial). Ouvrez GRAFCET DUO dans Chrome ou Edge, ou utilisez la version installée (Windows, Mac, Linux).';
+  // transfert direct : traduction pour la carte choisie, envoi, puis supervision
+  async function transferTo(t) {
+    if (App.mode !== 'live') setMode('live');
+    App.model.mapping.target = t;
+    App.comp = compileM(); App.live.sim = newSim(); App.live.hash = null;
+    if (t === 'pi') return piRun();
+    if (t === 'rx') return rxTransfer();
+    if (!('serial' in navigator)) { App.live.info = NOSERIAL; renderPanel(); return; }
+    let P = null, code = null;
+    if (t === 'arduino') { P = RT.build(App.comp, App.model.mapping); if (P.errors.length) { App.live.info = '⚠ ' + P.errors.join(' '); renderPanel(); return; } }
+    else { const er = PY.check(App.comp, App.model.mapping, t); if (er.length) { App.live.info = '⚠ ' + er.join(' '); renderPanel(); return; } code = PY.generate(App.comp, App.model.mapping, t, App.model.title); }
+    let port = App.live.port || App.live.lastPort;
+    if (App.live.port) await disconnectSerial();
+    try { if (!port) port = await navigator.serial.requestPort(); }
+    catch (e) { App.live.info = 'Aucun port choisi : cliquez sur « Transférer » et choisissez le port de la carte (par exemple COM4).'; renderPanel(); return; }
+    App.live.busy = true; App.live.pct = 0; App.live.info = 'Préparation…'; renderPanel();
+    let last = 0;
+    const prog = (f, txt) => { App.live.pct = f; App.live.info = txt; if (Date.now() - last > 120 || f >= 1) { last = Date.now(); renderPanelLight(); const b = $('.xfer i'); if (b) b.style.width = Math.round(f * 100) + '%'; } };
+    try {
+      if (t === 'arduino') await RT.transfer(port, P, prog); else await PY.transferPico(port, code.code, prog);
+      App.live.busy = false; App.live.lastPort = port; App.live.hash = t === 'arduino' ? P.hash : code.hash;
+      App.live.info = '✔ Programme transféré' + (P ? ' (' + P.size + ' octets)' : '') + '. Démarrage de la supervision…'; renderPanel();
+      setTimeout(() => connectSerial(port), t === 'pico' ? 1200 : 400);
+    } catch (e) {
+      App.live.busy = false; App.live.lastPort = null;
+      App.live.info = xferError(String(e && e.message || ''), t === 'pico' ? 'Pico' : 'Arduino'); renderPanel();
+    }
+  }
+  // automate RX03T : modèle d'affectation, transfert USB HID
+  function rxModel() { const mp = App.model.mapping; if (mp.zelioModel !== 'RX03T') { mp.zelioModel = 'RX03T'; mp.zelio = Object.fromEntries(Object.entries(mp.zelio || {}).filter(([, v]) => /^[XY]0[0-7]$/.test(v))); } }
+  function rxError(m) {
+    return m === 'NOHID' ? 'Ce navigateur ne gère pas les périphériques USB HID (WebHID). Ouvrez GRAFCET DUO dans Chrome ou Edge, ou utilisez la version installée (Windows, Mac, Linux).'
+      : m === 'NODEV' ? 'Automate RX03T non choisi ou non détecté. Vérifiez le câble USB (un câble de données : certains câbles ne font que la charge ; celui d\'un Arduino convient). Branchez-le avec le 24 V coupé : l\'automate apparaît alors sous le nom « Rx-PLC ». Puis recommencez.'
+        : /^(NOINFO|NOANSWER)/.test(m) ? 'L\'automate ne répond pas. Coupez le 24 V, débranchez puis rebranchez le câble USB, et recommencez (pendant le transfert, seul l\'USB alimente l\'automate). Fermez aussi le logiciel du constructeur s\'il est ouvert.'
+          : /^TXERR/.test(m) ? 'L\'automate a refusé un paquet pendant l\'envoi (' + m + ') : recommencez le transfert.'
+            : /NotAllowed|access|open/i.test(m) ? 'L\'automate est déjà utilisé par un autre programme (logiciel du constructeur, autre onglet) : fermez-le puis recommencez.'
+              : 'Transfert impossible (RX03T) : ' + m;
+  }
+  async function rxTransfer() {
+    rxModel();
+    const r = rxRes();
+    if (r.errors.length) { App.live.info = '⚠ ' + r.errors[0]; renderPanel(); return; }
+    if (!(typeof navigator !== 'undefined' && 'hid' in navigator)) { App.live.info = rxError('NOHID'); renderPanel(); return; }
+    App.live.busy = true; App.live.pct = 0; App.live.info = 'Recherche de l\'automate RX03T…'; renderPanel();
+    let last = 0;
+    const prog = (f, txt) => { App.live.pct = f; App.live.info = txt; if (Date.now() - last > 120 || f >= 1) { last = Date.now(); const b = $('.xfer i'); if (b) b.style.width = Math.round(f * 100) + '%'; const li = $('#liveInfo'); if (li) li.textContent = txt; } };
+    try {
+      const x = await RX.transfer(r, 'GD' + VERSION, prog);
+      App.live.busy = false;
+      App.live.info = '✔ Programme transféré dans l\'automate RX03T : ' + r.tasks.length + ' boucle(s). Débranchez maintenant le câble USB, puis mettez le 24 V : le programme démarre.';
+    } catch (e) { App.live.busy = false; App.live.info = rxError(String(e && e.message || e || '')); }
+    renderPanel();
+  }
+  // Raspberry Pi : GRAFCET DUO installé sur le Raspberry Pi lance le programme Python lui-même
+  let piBound = false;
+  async function piRun() {
+    if (!(DESK && DESK.isPi)) { App.live.info = 'Le Raspberry Pi se programme depuis GRAFCET DUO installé sur le Raspberry Pi lui-même.'; renderPanel(); return; }
+    const er = PY.check(App.comp, App.model.mapping, 'pi');
+    if (er.length) { App.live.info = '⚠ ' + er.join(' '); renderPanel(); return; }
+    const g = PY.generate(App.comp, App.model.mapping, 'pi', App.model.title);
+    if (!piBound) {
+      piBound = true;
+      DESK.onLine((l) => { if (App.mode === 'live' && App.live && liveTarget() === 'pi') applyFrame(l); });
+      DESK.onExit((r) => { if (!App.live) return; App.live.piRun = false; App.live.info = r && r.err ? '⚠ Le programme s\'est arrêté : ' + r.err : 'Programme arrêté.'; if (App.mode === 'live') renderPanel(); });
+    }
+    const r = await DESK.pyRun(g.code, App.model.title || 'programme');
+    if (!r || !r.ok) { App.live.info = '⚠ Lancement impossible : ' + ((r && r.err) || 'erreur inconnue'); renderPanel(); return; }
+    App.live.piRun = true; App.live.hash = g.hash;
+    App.live.info = '✔ Programme lancé sur ce Raspberry Pi (' + r.file + '). En attente des trames…'; renderPanel();
+  }
+  function piAuto() { try { return !!localStorage.getItem('grafcetduo.piauto'); } catch (e) { return false; } }
+  async function piStop() { if (DESK) await DESK.pyStop(); App.live.piRun = false; App.live.info = 'Programme arrêté.'; renderPanel(); }
+  async function connectSerial(known) {
+    if (!('serial' in navigator)) { App.live.info = NOSERIAL; renderPanel(); return; }
+    try {
+      const port = known || await navigator.serial.requestPort();
       await port.open({ baudRate: 115200 });
+      App.live.lastPort = port;
+      if (App.live.hash == null) App.live.hash = liveHash();
       App.live.port = port; App.live.info = 'Connecté. En attente des trames…'; renderPanel();
       const dec = new TextDecoderStream();
       port.readable.pipeTo(dec.writable).catch(() => {});
@@ -1091,7 +1336,11 @@
         while ((i = buf.indexOf('\n')) >= 0) { const line = buf.slice(0, i); buf = buf.slice(i + 1); applyFrame(line); }
       }
     } catch (e) {
-      App.live.info = 'Connexion impossible : ' + e.message; App.live.port = null; renderPanel();
+      const m = String(e && e.message || '');
+      App.live.info = /open/i.test(m) ? 'Le port est déjà utilisé par un autre programme : fermez le moniteur série de l\'IDE Arduino (et tout autre onglet GRAFCET DUO connecté), ou débranchez puis rebranchez le câble USB, puis cliquez à nouveau sur « Connecter ».'
+        : /No port selected|selected/i.test(m) ? 'Aucun port choisi : cliquez sur « Connecter » et choisissez le port de l\'Arduino (par exemple COM4).'
+          : 'Connexion impossible : ' + m;
+      App.live.port = null; renderPanel();
     }
   }
   async function disconnectSerial() {
@@ -1101,9 +1350,22 @@
     L.port = null; L.info = 'Déconnecté.'; if (App.mode === 'live') renderPanel();
   }
   function applyFrame(line) {
+    if (/^GD;.*PROG=AUCUN/.test(line)) { App.live.info = 'Le moteur GRAFCET DUO est dans l\'Arduino mais sans programme : cliquez sur « Transférer ».'; renderPanelLight(); return; }
     const f = GC.parseFrame(line); if (!f) return;
     const sim = App.live.sim, c = App.comp;
-    if (f.X.length !== c.steps.length || f.I.length !== c.inputs.length) { App.live.info = '⚠ Les trames ne correspondent pas à ce GRAFCET : téléversez le sketch généré à partir de ce dessin.'; renderPanelLight(); return; }
+    const stale = f.H != null && App.live.hash != null && f.H !== App.live.hash;
+    const okInfo = () => (stale ? '⚠ Le programme de la carte n\'est pas celui du dessin actuel (modifié depuis le transfert ?) : cliquez sur « Transférer » · ' : '') + 'Connecté · trame reçue à ' + new Date().toLocaleTimeString('fr-FR');
+    if (c.lang === 'ladder') {
+      if (f.X.length || f.I.length !== c.inputs.length) { App.live.info = '⚠ Les trames ne correspondent pas à ce programme : cliquez sur « Transférer » pour envoyer ce ladder dans la carte.'; renderPanelLight(); return; }
+      c.inputs.forEach((n, i) => (sim.inputs[n] = f.I[i] ? 1 : 0));
+      c.outputs.concat(c.internals).forEach((n, i) => (sim.vals[n] = f.V[i] ? 1 : 0));
+      c.counters.forEach((n, i) => (sim.cnt[n] = f.C[i] || 0));
+      c.ldTimers.forEach((n, i) => { if (sim.tm[n]) { sim.tm[n].q = f.T[i] ? 1 : 0; sim.tm[n].el = f.E[i] || 0; } });
+      sim.showOnly = true; sim.scanView();
+      App.live.info = okInfo();
+      refresh(); return;
+    }
+    if (f.X.length !== c.steps.length || f.I.length !== c.inputs.length) { App.live.info = '⚠ Les trames ne correspondent pas à ce GRAFCET : cliquez sur « Transférer » pour envoyer ce dessin dans la carte.'; renderPanelLight(); return; }
     sim.time = performance.now();
     sim.X = new Set(c.steps.filter((s, i) => f.X[i]).map((s) => s.id));
     c.steps.forEach((s, i) => { sim.tAct[s.id] = sim.time - (f.E[i] || 0); });
@@ -1113,7 +1375,7 @@
     sim.active = {};
     c.steps.forEach((s) => { if (sim.X.has(s.id)) s.acts.forEach((a, i) => { if (a.type !== 'cond' || sim.ev(a.cond, false)) sim.active[s.id + ':' + i] = 1; }); });
     sim.updateTrState(false);
-    App.live.info = 'Connecté · trame reçue à ' + new Date().toLocaleTimeString('fr-FR');
+    App.live.info = okInfo();
     refresh();
   }
 
@@ -1143,10 +1405,41 @@
     };
     i.click();
   }
+  function ficheLd() {
+    const c = App.comp, lad = ladder(), al = lad.al, A = al.ld, L = c.ld;
+    const d = new Date().toLocaleDateString('fr-FR');
+    const br = al.model && al.model.brand;
+    const soft = br === 'Crouzet' ? 'Crouzet Soft' : br === 'Siemens' ? 'LOGO! Soft Comfort' : br === 'RX' ? 'RX03T (logiciel du fabricant)' : 'Zelio Soft 2';
+    let h = '<div class="fiche"><h1>Fiche de saisie ' + soft + '</h1><p class="meta">' + esc(App.model.title) + ' — ' + d + ' — généré par GRAFCET DUO</p>' + (al.model && al.model.in ? '<p><b>Module : ' + esc(al.model.label) + '</b></p>' : '');
+    if (App.model.po && App.model.po.sujet) h += '<h2>Fonctionnement à programmer</h2><div class="suj">' + PO.sujetHTML(App.model.po.sujet) + '</div>';
+    h += '<h2>1. Affectation des entrées / sorties</h2><table><tr><th>Symbole</th><th>Repère automate</th><th>Rôle</th></tr>';
+    c.inputs.forEach((n) => (h += '<tr><td>' + esc(n) + '</td><td><b>' + esc(A[n]) + '</b></td><td>Entrée</td></tr>'));
+    c.outputs.forEach((n) => (h += '<tr><td>' + esc(n) + '</td><td><b>' + esc(A[n]) + '</b></td><td>Sortie</td></tr>'));
+    c.internals.forEach((n) => (h += '<tr><td>' + esc(n) + '</td><td><b>' + esc(A[n]) + '</b></td><td>Bit interne</td></tr>'));
+    h += '</table>';
+    if (c.ldTimers.length || c.counters.length) {
+      h += '<h2>2. Paramètres des blocs</h2><table><tr><th>Bloc</th><th>Réglage</th></tr>';
+      c.ldTimers.forEach((n) => { const t = L.T[n] || {}; h += '<tr><td><b>' + esc(A[n]) + '</b> (' + esc(n) + ')</td><td>' + esc(LD.TTYPES[t.type || 'A']) + ' · consigne ' + GC.fmtMs(+t.ms || 0) + '</td></tr>'; });
+      c.counters.forEach((n) => (h += '<tr><td><b>' + esc(A[n]) + '</b> (' + esc(n) + ')</td><td>Comptage, présélection ' + (+(L.C[n] || {}).preset || 0) + '</td></tr>'));
+      h += '</table>';
+    }
+    h += '<h2>Schéma à contacts (' + lad.lines + ' lignes)</h2><div class="lsvg">' + LDUI.exportSVG() + '</div>';
+    h += '<h2>Saisie ligne par ligne (repères de l\'automate)</h2><pre style="font:12px/1.45 Consolas,Menlo,monospace">' + esc(LD.gridText(c, A)) + '</pre>';
+    h += '<h2>Démarche dans ' + soft + '</h2><ol><li>Créer un nouveau programme, choisir le modèle de module et le langage <b>LADDER</b>' + (br === 'Siemens' ? ' (CONT / LAD)' : '') + '.</li>' +
+      '<li>Saisir les lignes <b>dans l\'ordre</b>, avec les mêmes liaisons. Un contact à ouverture s\'écrit en minuscule (i1, m3…).</li><li>Régler les temporisations et les compteurs (tableau ci-dessus).</li>' +
+      '<li>Passer en mode <b>Simulation</b> et comparer avec la simulation de GRAFCET DUO.</li><li>Transférer le programme vers le module, puis passer en mode <b>Monitoring</b>.</li></ol>';
+    if (!Schema.isEmpty()) h += '<h2>Schéma de raccordement réalisé</h2><div class="lsvg">' + Schema.exportSVG(1).replace(/width="[0-9.]+" height="[0-9.]+"/, 'width="100%"') + '</div>';
+    h += '<h2>Schéma de raccordement de l\'automate (corrigé automatique)</h2><div class="lsvg">' + Raccord.draw(c, App.model.mapping, al, null, App.model.title).svg.replace(/width="[0-9.]+" height="[0-9.]+"/, 'width="100%"') + '</div>';
+    h += '<h2>Équations</h2><div class="eqs">' + LD.equations(c) + '</div>';
+    const rem = c.errors.map((e) => e.where + ' : ' + e.msg).concat(c.warnings.map((w) => w.where + ' : ' + w.msg), lad.warn);
+    if (rem.length) h += '<h2>Remarques</h2><ul>' + rem.map((w) => '<li>' + esc(w) + '</li>').join('') + '</ul>';
+    return h + '</div>';
+  }
   function ficheHTML() {
+    if (isLd()) return ficheLd();
     const c = App.comp, lad = ladder(), al = lad.al;
     const d = new Date().toLocaleDateString('fr-FR');
-    const soft = al.model && al.model.brand === 'Crouzet' ? 'Crouzet Soft' : 'Zelio Soft 2';
+    const soft = al.model && al.model.brand === 'Crouzet' ? 'Crouzet Soft' : al.model && al.model.brand === 'Siemens' ? 'LOGO! Soft Comfort' : al.model && al.model.brand === 'RX' ? 'RX03T (logiciel du fabricant)' : 'Zelio Soft 2';
     let h = '<div class="fiche"><h1>Fiche de saisie ' + soft + '</h1><p class="meta">' + esc(App.model.title) + ' — ' + d + ' — généré par GRAFCET DUO</p>' + (al.model && al.model.in ? '<p><b>Module : ' + esc(al.model.label) + '</b></p>' : '');
     if (App.model.po && App.model.po.sujet) h += '<h2>Fonctionnement à programmer</h2><div class="suj">' + PO.sujetHTML(App.model.po.sujet) + '</div>';
     h += '<h2>1. Le GRAFCET</h2><div class="gsvg">' + grafcetSVGStandalone(App.model) + '</div>';
@@ -1161,7 +1454,7 @@
       c.counters.forEach((n) => (h += '<tr><td><b>CC' + al.counter[n].n + '</b> (contact C' + al.counter[n].n + ')</td><td>Comptage, présélection ' + (al.counter[n].preset || 0) + ' — remise à zéro par RC' + al.counter[n].n + '</td></tr>'));
       h += '</table>';
     }
-    h += '<h2>' + (c.timers.length || c.counters.length ? '4' : '3') + '. Démarche dans ' + soft + '</h2><ol>' + (soft === 'Crouzet Soft' ? '<li><i>Le schéma ci-dessous utilise la notation Zelio (I, Q, M, TT) : adaptez les repères à Crouzet Soft (sorties O1, O2…).</i></li>' : '') +
+    h += '<h2>' + (c.timers.length || c.counters.length ? '4' : '3') + '. Démarche dans ' + soft + '</h2><ol>' + (soft === 'Crouzet Soft' ? '<li><i>Le schéma ci-dessous utilise la notation Zelio (I, Q, M, TT) : adaptez les repères à Crouzet Soft (sorties O1, O2…).</i></li>' : soft === 'LOGO! Soft Comfort' ? '<li><i>Le schéma ci-dessous utilise la notation Zelio : dans LOGO! Soft Comfort (langage CONT / LAD), les bits M restent M1, M2…, la temporisation TT1 / T1 devient le bloc « retard à la montée » T001.</i></li>' : al.model && al.model.brand === 'RX' ? '<li><i>Entrées X00…, sorties Y00… et bits M comme sur l\'automate ; adaptez les temporisations et les compteurs à la notation de son logiciel (type Mitsubishi FX : T0 K30 = 3 s).</i></li>' : '') +
       '<li>Créer un nouveau programme, choisir le modèle de module (SR2 ou SR3) et le langage <b>LADDER</b>.</li>' +
       '<li>Saisir les lignes du schéma ci-dessous <b>dans l\'ordre</b> (une bobine par ligne, 5 contacts au maximum). Un contact à ouverture s\'écrit en minuscule (i1, m3…).</li>' +
       '<li>Régler les paramètres des temporisations et des compteurs (tableau ci-dessus).</li>' +
@@ -1184,19 +1477,106 @@
   // ------------------------------------------------------------------ barre d'état
   function renderStatus() {
     const c = App.comp;
+    if (isLd()) { $('#status').innerHTML = 'Programme ladder · ' + ladder().lines + ' lignes · ' + c.inputs.length + ' entrées · ' + c.outputs.length + ' sorties' + (c.errors.length ? ' · <span class="errt">' + c.errors.length + ' erreur(s)</span>' : ' · <span class="okt">cohérent</span>'); return; }
     $('#status').innerHTML = c.steps.length + ' étapes · ' + c.trans.length + ' transitions · ' + c.inputs.length + ' entrées · ' + c.outputs.length + ' sorties' +
       (c.errors.length ? ' · <span class="errt">' + c.errors.length + ' erreur(s)</span>' : ' · <span class="okt">cohérent</span>');
+  }
+
+  // ------------------------------------------------------------------ couleurs de fond (pastel)
+  // [nom, fond général, panneaux, zone de dessin, bandeaux, traits de séparation]
+  const THEMES = {
+    clair: ['Clair', '#eef1f5', '#ffffff', '#ffffff', '#f8fafc', '#d8dee8'],
+    ciel: ['Bleu ciel', '#d6e6fa', '#eaf3fe', '#f3f8ff', '#e1edfc', '#bfd3ee'],
+    eau: ['Vert d\'eau', '#d3efe5', '#e8f7f1', '#f2fbf7', '#def3eb', '#b9dccf'],
+    lavande: ['Lavande', '#e2dbf5', '#f0ecfc', '#f7f5fe', '#e9e3f9', '#cdc3ea'],
+    peche: ['Pêche', '#f8dccb', '#fdeee4', '#fff6f0', '#fbe6d8', '#ebcab5'],
+    sable: ['Sable', '#ede2c8', '#f8f2e3', '#fcf9f1', '#f3ead6', '#dccfae'],
+    rose: ['Rose poudré', '#f4dae6', '#fbedf3', '#fef6f9', '#f7e3ec', '#e6c5d3'],
+    menthe: ['Menthe', '#dbf0d2', '#edf8e8', '#f6fcf3', '#e4f4dc', '#c2deb5'],
+    perle: ['Gris perle', '#dde1e6', '#eef0f3', '#f8f9fa', '#e5e8ec', '#c9ced5'],
+  };
+  function applyTheme(k) {
+    const t = THEMES[k] || THEMES.clair, r = document.documentElement.style;
+    r.setProperty('--bg', t[1]); r.setProperty('--panel', t[2]); r.setProperty('--draw', t[3]); r.setProperty('--head', t[4]); r.setProperty('--line', t[5]);
+  }
+
+  // ------------------------------------------------------------------ couleurs des menus, onglets et boutons (choix libre, mémorisé)
+  const COLDEF = { menu: '#0f172a', tabc: '#e3e9f2', nav: '', btn: '#ffffff', pri: '#1d4ed8' };
+  // texte clair ou foncé selon la couleur de fond
+  const txtFor = (hex) => { const n = parseInt(hex.slice(1), 16), l = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; return l > 0.6 ? '#1f2937' : '#f1f5f9'; };
+  function loadColors() { let c = {}; try { c = JSON.parse(localStorage.getItem('grafcetduo.colors') || '{}'); } catch (e) { /* rien */ } return { ...COLDEF, ...c }; }
+  function applyColors(c) {
+    const r = document.documentElement.style;
+    r.setProperty('--menu', c.menu); r.setProperty('--menuTxt', txtFor(c.menu));
+    r.setProperty('--tabc', c.tabc); r.setProperty('--tabTxt', txtFor(c.tabc) === '#1f2937' ? '#334155' : '#f1f5f9');
+    if (c.nav) r.setProperty('--nav', c.nav); else r.removeProperty('--nav');
+    r.setProperty('--btn', c.btn); r.setProperty('--btnTxt', txtFor(c.btn));
+    r.setProperty('--pri', c.pri);
+    $('header .logo span').style.color = txtFor(c.menu) === '#1f2937' ? '#1d4ed8' : '#60a5fa';
+  }
+  function initColors() {
+    let c = loadColors(); applyColors(c);
+    const pop = $('#colorPop'), F = { cMenu: 'menu', cTab: 'tabc', cNav: 'nav', cBtn: 'btn', cPri: 'pri' };
+    const fill = () => Object.keys(F).forEach((k) => { $('#' + k).value = c[F[k]] || getComputedStyle(document.documentElement).getPropertyValue('--panel').trim() || '#ffffff'; });
+    const store = () => { try { localStorage.setItem('grafcetduo.colors', JSON.stringify(c)); } catch (e) { /* rien */ } };
+    $('#bColors').addEventListener('click', () => { pop.hidden = !pop.hidden; fill(); });
+    Object.keys(F).forEach((k) => $('#' + k).addEventListener('input', (e) => { c[F[k]] = e.target.value; applyColors(c); store(); }));
+    $('#cReset').addEventListener('click', () => { c = { ...COLDEF }; applyColors(c); store(); fill(); });
+    $('#cClose').addEventListener('click', () => (pop.hidden = true));
+  }
+
+  // ------------------------------------------------------------------ nouvelle version disponible ?
+  const REPO = 'Deltapassion/GRAFCET-DUO';
+  const verNum = (v) => String(v).replace(/^v/i, '').split('.').map((x) => parseInt(x, 10) || 0);
+  const newer = (a, b) => { const x = verNum(a), y = verNum(b); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
+  // fichier adapté à l'ordinateur : installateur Windows, image macOS, AppImage Linux, sinon la page de la version
+  function pickAsset(rel) {
+    const A = rel.assets || [], ua = navigator.userAgent, find = (re) => (A.find((a) => re.test(a.name)) || {}).browser_download_url;
+    if (DESK) {
+      if (DESK.platform === 'win32') return find(/Windows-Setup\.exe$/i) || find(/Windows.*\.zip$/i);
+      if (DESK.platform === 'darwin') return find(DESK.arch === 'arm64' ? /macOS-arm64\.dmg$/i : /macOS-x64\.dmg$/i);
+      if (DESK.platform === 'linux') return find(DESK.arch === 'arm64' ? /Linux-arm64\.(deb|AppImage)$/i : /Linux-(x64|x86_64)\.AppImage$/i);
+    }
+    if (/Windows/.test(ua)) return find(/GRAFCET-DUO\.zip$/i) || find(/Windows-Setup\.exe$/i);
+    return find(/GRAFCET-DUO\.zip$/i);
+  }
+  async function checkUpdate(manual) {
+    const info = $('#updInfo');
+    if (manual && info) info.textContent = 'Recherche…';
+    try {
+      const r = await fetch('https://api.github.com/repos/' + REPO + '/releases/latest', { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const rel = await r.json(), v = String(rel.tag_name || '').replace(/^v/i, '');
+      if (!v || !newer(v, VERSION)) { if (manual && info) info.textContent = '✔ Vous avez la dernière version (' + VERSION + ').'; return; }
+      let skip = ''; try { skip = localStorage.getItem('grafcetduo.skipver') || ''; } catch (e) { /* rien */ }
+      if (!manual && skip === v) return;
+      if (manual && info) info.textContent = 'Version ' + v + ' disponible.';
+      $('#updTxt').innerHTML = '🎉 <b>GRAFCET DUO ' + esc(v) + '</b> est disponible (vous avez la ' + esc(VERSION) + ').';
+      $('#updGo').href = pickAsset(rel) || rel.html_url || 'https://deltapassion.github.io/GRAFCET-DUO/';
+      $('#updNews').href = rel.html_url || 'https://github.com/' + REPO + '/releases';
+      $('#updBar').hidden = false;
+      $('#updLater').onclick = () => ($('#updBar').hidden = true);
+      $('#updSkip').onclick = () => { try { localStorage.setItem('grafcetduo.skipver', v); } catch (e) { /* rien */ } $('#updBar').hidden = true; };
+      $('#updGo').onclick = () => setTimeout(() => ($('#updBar').hidden = true), 300);
+    } catch (e) { if (manual && info) info.textContent = 'Recherche impossible (pas de connexion Internet ?).'; }
   }
 
   // ------------------------------------------------------------------ démarrage
   function init() {
     App.model = load();
-    App.comp = GC.compile(App.model);
+    App.comp = compileM();
     $('#ver').textContent = 'v' + VERSION;
     $$('.tab').forEach((b) => b.addEventListener('click', () => { closeInline(true); if (App.sel && ((App.sel.type === 'dev' && b.dataset.tab !== 'po') || (App.sel.type === 'sch' && b.dataset.tab !== 'rac'))) App.sel = null; App.tab = b.dataset.tab; renderPanel(); render(); if (App.tab === 'grafcet') setTimeout(render, 0); }));
     $$('.tool').forEach((b) => b.addEventListener('click', () => { App.tool = b.dataset.tool; App.linkFrom = null; render(); }));
     $$('.mode').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
     $$('.ptab').forEach((b) => b.addEventListener('click', () => { App.prog = b.dataset.p; render(); }));
+    // couleur de fond : teintes pastel, le texte et les traits restent bien contrastés
+    const ts = $('#themeSel');
+    ts.innerHTML = Object.keys(THEMES).map((k) => '<option value="' + k + '">🎨 ' + THEMES[k][0] + '</option>').join('');
+    let th = 'clair'; try { th = localStorage.getItem('grafcetduo.theme') || 'clair'; } catch (e) { /* rien */ }
+    applyTheme(th); ts.value = THEMES[th] ? th : 'clair';
+    ts.addEventListener('change', () => { applyTheme(ts.value); try { localStorage.setItem('grafcetduo.theme', ts.value); } catch (e) { /* rien */ } });
+    initColors();
     // langue de l'interface
     const ls = $('#langSel');
     ls.innerHTML = I18N.LANGS.map(([c, n]) => '<option value="' + c + '">🌐 ' + n + '</option>').join('');
@@ -1217,7 +1597,7 @@
     $('#bOpen').addEventListener('click', openFile);
     $('#bSave').addEventListener('click', saveFile);
     $('#bEx').addEventListener('click', () => openProject(exampleModel()));
-    $('#bSvg').addEventListener('click', () => download(fileBase() + '.svg', grafcetSVGStandalone(App.model), 'image/svg+xml'));
+    $('#bSvg').addEventListener('click', () => (isLd() ? download(fileBase() + ' - ladder.svg', LDUI.exportSVG(), 'image/svg+xml') : download(fileBase() + '.svg', grafcetSVGStandalone(App.model), 'image/svg+xml')));
     $('#bUndo').addEventListener('click', doUndo);
     $('#bRedo').addEventListener('click', doRedo);
     $('#bFit').addEventListener('click', fitView);
@@ -1236,10 +1616,12 @@
     $('#zModel').addEventListener('change', (e) => { pushUndo(); App.model.mapping.zelioModel = e.target.value; changed(); });
     $('#bCopy').addEventListener('click', () => { const t = progText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => flash('Copié dans le presse-papiers.'), () => flash('Copie impossible ici : utilisez « Télécharger ».')); });
     $('#bDl').addEventListener('click', () => {
-      const ext = { eq: ['- équations.txt', 'text/plain'], zelio: ['- Zelio ladder.txt', 'text/plain'], st: ['.st', 'text/plain'], ino: ['.ino', 'text/plain'] }[App.prog];
+      const ext = { eq: ['- équations.txt', 'text/plain'], zelio: ['- ladder.txt', 'text/plain'], st: ['.st', 'text/plain'], ino: ['.ino', 'text/plain'], py: [' - Raspberry Pi.py', 'text/x-python'], pico: [' - main.py', 'text/x-python'] }[App.prog];
       download(fileBase() + ext[0], progText(), ext[1] + ';charset=utf-8');
     });
     $('#bAbout').addEventListener('click', () => $('#aboutModal').classList.add('on'));
+    $('#bUpd').addEventListener('click', () => checkUpdate(true));
+    setTimeout(() => checkUpdate(false), 2500);
     $('#aboutClose').addEventListener('click', () => $('#aboutModal').classList.remove('on'));
     $('#resumeBtn').addEventListener('click', () => { if (!App.prev) return; pushUndo(); App.model = App.prev; App.prev = null; App.sel = null; App.needFit = true; changed(); });
     $('#bPoPane').addEventListener('click', () => { App.model.po.paneInGraf = !showPoPane(); save(); render(); requestAnimationFrame(render); });
@@ -1251,10 +1633,27 @@
       const st = newStep(App.view.x + r.width / 2 / App.view.k, App.view.y + 90 / App.view.k, true);
       App.sel = { type: 'step', id: st.id }; changed(); openActEditor(st.id, -1);
     });
+    LDUI.init({ App, changed, pushUndo, renderPanel, flash, probe: currentProbe, pressInput, addr: ldAddr });
+    $('#bToLd').addEventListener('click', () => { if (App.model.steps.length && !confirm('Passer ce projet en programmation directe en ladder ?\nLe GRAFCET est conservé : vous pourrez y revenir.')) return; setLang('ladder'); });
+    $('#startLd').addEventListener('click', () => setLang('ladder'));
+    document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.xferGo'); if (b) transferTo(b.dataset.t); });
+    document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('.rxMrx')) rxSaveMrx(); });
+    $('#navLd').addEventListener('click', () => {
+      if (isLd()) { App.tab = 'ladder'; render(); renderPanel(); return; }
+      if (!isEmptyModel(App.model)) openProjectNew();
+      setLang('ladder');
+    });
+    $('#ldBoxGo').addEventListener('click', () => { App.tab = 'ladder'; render(); renderPanel(); });
+    $('#ldBoxBack').addEventListener('click', () => setLang('grafcet'));
+    $('#bLdGraf').addEventListener('click', () => setLang('grafcet'));
+    $('#bFiche3').addEventListener('click', showFiche);
+    $('#bLdSvg').addEventListener('click', () => download(fileBase() + ' - ladder.svg', LDUI.exportSVG(), 'image/svg+xml'));
+    $('#bLdEx').addEventListener('click', () => { if (ladder().lines && !confirm('Remplacer le programme ladder par l\'exemple ?')) return; pushUndo(); App.model.ld = LD.example(); if (!App.model.title || /^(Nouveau|Programme ladder)/.test(App.model.title)) App.model.title = 'Marche / arrêt avec auto-maintien'; LDUI.ed.sel = null; App.sel = null; changed(); });
     Schema.init({ App, changed, pushUndo, renderPanel, save, flash, ladder, probe: currentProbe, renderCorrige, download, fileBase, pressInput });
-    PO.init({ App, changed, pushUndo, renderPanel, drawGrafcet, bbox, flash, save, exportSujet, openGrafcet: (sel) => {
+    PO.init({ App, changed, pushUndo, renderPanel, drawGrafcet: (m, p, o) => (LD.isOn(m) ? LDUI.draw(p && p.view ? p : null, true).svg : drawGrafcet(m, p, o)), bbox: (m) => { if (!LD.isOn(m)) return bbox(m); const d = LDUI.draw(null, true); return { x: 0, y: 0, w: d.w, h: d.h }; }, flash, save, exportSujet, openGrafcet: (sel) => {
       // passe à l'onglet GRAFCET pour le modifier (le cadre de la partie opérative n'est qu'un aperçu)
       if (App.sel && App.sel.type === 'dev') App.sel = null;
+      if (isLd()) { App.tab = 'ladder'; render(); renderPanel(); return; }
       App.tab = 'grafcet';
       App.model.po.paneInGraf = true;
       if (sel && App.mode === 'edit') App.sel = sel;

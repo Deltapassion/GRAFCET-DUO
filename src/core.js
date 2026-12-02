@@ -449,11 +449,16 @@ const GC = (function () {
   const ZSEQ = '123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   function zName(prefix, i) { return prefix + (i < ZSEQ.length ? ZSEQ[i] : '?' + (i + 1)); }
   // Modèles Zelio connus (entrées / sorties réellement disponibles)
+  // sup : alimentation de l'automate — dc (+ −), ac (L N), logo (L+ M) ; display : afficheur ; outA : calibre des relais
   const ZELIO_MODELS = {
-    generic: { brand: 'Schneider', range: 'Zelio Logic', label: 'Zelio (générique)', in: null, out: null },
-    CD20: { brand: 'Crouzet', range: 'Millenium 3', ref: 'CD20 (24 V DC)', label: 'Crouzet Millenium 3 CD20 — 24 V DC, 12 entrées (IB à IG : aussi analogiques 0-10 V), 8 sorties relais 8 A', in: ['I1', 'I2', 'I3', 'I4', 'I5', 'I6', 'IB', 'IC', 'ID', 'IE', 'IF', 'IG'], analog: ['IB', 'IC', 'ID', 'IE', 'IF', 'IG'], out: ['O1', 'O2', 'O3', 'O4', 'O5', 'O6', 'O7', 'O8'] },
-    SR2B121BD: { brand: 'Schneider', range: 'Zelio Logic', ref: 'SR2B121BD', label: 'SR2B121BD — 24 V DC, 8 entrées (IB à IE : aussi analogiques 0-10 V), 4 sorties relais 8 A', in: ['I1', 'I2', 'I3', 'I4', 'IB', 'IC', 'ID', 'IE'], analog: ['IB', 'IC', 'ID', 'IE'], out: ['Q1', 'Q2', 'Q3', 'Q4'] },
-    SR2E201BD: { brand: 'Schneider', range: 'Zelio Logic', ref: 'SR2E201BD', label: 'SR2E201BD — 24 V DC, 12 entrées (IB à IG : aussi analogiques 0-10 V), 8 sorties relais', in: ['I1', 'I2', 'I3', 'I4', 'I5', 'I6', 'IB', 'IC', 'ID', 'IE', 'IF', 'IG'], analog: ['IB', 'IC', 'ID', 'IE', 'IF', 'IG'], out: ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8'] },
+    generic: { brand: 'Schneider', range: 'Zelio Logic', label: 'Zelio (générique)', in: null, out: null, sup: 'dc', outA: 8 },
+    SR2A101FU: { brand: 'Schneider', range: 'Zelio Logic', ref: 'SR2A101FU', label: 'Schneider SR2A101FU — 100-240 V AC, 6 entrées 230 V AC, 4 sorties relais 8 A (sans afficheur)', in: ['I1', 'I2', 'I3', 'I4', 'I5', 'I6'], out: ['Q1', 'Q2', 'Q3', 'Q4'], sup: 'ac', display: false, outA: 8 },
+    SR2B121BD: { brand: 'Schneider', range: 'Zelio Logic', ref: 'SR2B121BD', label: 'Schneider SR2B121BD — 24 V DC, 8 entrées (IB à IE : aussi analogiques 0-10 V), 4 sorties relais 8 A', in: ['I1', 'I2', 'I3', 'I4', 'IB', 'IC', 'ID', 'IE'], analog: ['IB', 'IC', 'ID', 'IE'], out: ['Q1', 'Q2', 'Q3', 'Q4'], sup: 'dc', outA: 8 },
+    SR2E201BD: { brand: 'Schneider', range: 'Zelio Logic', ref: 'SR2E201BD', label: 'Schneider SR2E201BD — 24 V DC, 12 entrées (IB à IG : aussi analogiques 0-10 V), 8 sorties relais', in: ['I1', 'I2', 'I3', 'I4', 'I5', 'I6', 'IB', 'IC', 'ID', 'IE', 'IF', 'IG'], analog: ['IB', 'IC', 'ID', 'IE', 'IF', 'IG'], out: ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8'], sup: 'dc', outA: 8 },
+    CD12: { brand: 'Crouzet', range: 'Millenium 3', ref: 'CD12 (24 V DC)', label: 'Crouzet Millenium 3 CD12 — 24 V DC, 8 entrées (IB à IE : aussi analogiques 0-10 V), 4 sorties relais 8 A', in: ['I1', 'I2', 'I3', 'I4', 'IB', 'IC', 'ID', 'IE'], analog: ['IB', 'IC', 'ID', 'IE'], out: ['O1', 'O2', 'O3', 'O4'], sup: 'dc', outA: 8 },
+    CD20: { brand: 'Crouzet', range: 'Millenium 3', ref: 'CD20 (24 V DC)', label: 'Crouzet Millenium 3 CD20 — 24 V DC, 12 entrées (IB à IG : aussi analogiques 0-10 V), 8 sorties relais 8 A', in: ['I1', 'I2', 'I3', 'I4', 'I5', 'I6', 'IB', 'IC', 'ID', 'IE', 'IF', 'IG'], analog: ['IB', 'IC', 'ID', 'IE', 'IF', 'IG'], out: ['O1', 'O2', 'O3', 'O4', 'O5', 'O6', 'O7', 'O8'], sup: 'dc', outA: 8 },
+    RX03T: { brand: 'RX', range: 'RX03T', ref: 'RX03T', label: 'Automate RX03T (12-24 V DC, repères type Mitsubishi FX) — 8 entrées NPN X00 à X07 (commun XCOM), 7 sorties transistor Y00 à Y06 (communs YCOM)', in: ['X00', 'X01', 'X02', 'X03', 'X04', 'X05', 'X06', 'X07'], out: ['Y00', 'Y01', 'Y02', 'Y03', 'Y04', 'Y05', 'Y06'], sup: 'rx', outT: 'npn', display: false },
+    LOGO1224RCE: { brand: 'Siemens', range: 'LOGO!', ref: 'LOGO! 12/24RCE', label: 'Siemens LOGO! 12/24RCE — 12/24 V DC, 8 entrées (I1, I2, I7, I8 : aussi analogiques 0-10 V), 4 sorties relais 10 A', in: ['I1', 'I2', 'I3', 'I4', 'I5', 'I6', 'I7', 'I8'], analog: ['I1', 'I2', 'I7', 'I8'], out: ['Q1', 'Q2', 'Q3', 'Q4'], sup: 'logo', outA: 10 },
   };
   function allocate(comp, mapping, method) {
     mapping = mapping || {};
@@ -826,7 +831,7 @@ const GC = (function () {
     L.push('void loop() {');
     L.push('  unsigned long now = millis();');
     L.push('  // 1) Lecture des entrées');
-    comp.inputs.forEach((n) => L.push('  v_' + safe(n) + ' = (digitalRead(' + pins[n] + ') == ' + (pull ? 'LOW' : 'HIGH') + ');'));
+    comp.inputs.forEach((n) => { const nf = typeof RT !== 'undefined' && RT.isNF(mapping, n); L.push('  v_' + safe(n) + ' = (digitalRead(' + pins[n] + ') ' + (nf ? '!=' : '==') + ' ' + (pull ? 'LOW' : 'HIGH') + ');' + (nf ? '   // contact à ouverture (NF) : ' + n + ' = 1 quand le circuit s\'ouvre' : '')); });
     L.push('  // 2) Conditions de franchissement');
     comp.trans.forEach((t) => L.push('  t' + t.num + ' = ' + t.up.map((id) => 'X[' + idx(id) + ']').join(' && ') + ' && (' + cExpr(t.ast, comp) + ');'));
     L.push('  // 3) Évolution : désactivation puis activation');
@@ -882,6 +887,8 @@ const GC = (function () {
       V: (f.V || '').split('').map((c) => c === '1'),
       C: (f.C || '').split(',').filter((x) => x !== '').map(Number),
       E: (f.E || '').split(',').filter((x) => x !== '').map(Number),
+      T: (f.T || '').split('').map((c) => c === '1'),
+      H: f.H !== undefined && f.H !== '' ? +f.H : null,
     };
   }
 

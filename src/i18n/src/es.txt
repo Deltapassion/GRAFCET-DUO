@@ -745,3 +745,336 @@
 755|Apoyar el proyecto
 756|p. ej. {}
 757|⏏ Desconectar
+758|Color de fondo (tonos pastel)
+759|Color de fondo
+760|🎨 Claro
+761|🎨 Azul cielo
+762|🎨 Verde agua
+763|🎨 Lavanda
+764|🎨 Melocotón
+765|🎨 Arena
+766|🎨 Rosa empolvado
+767|🎨 Menta
+768|🎨 Gris perla
+769|✎ Programar directamente en ladder
+770|Este proyecto se programa directamente en ladder.
+771|El GRAFCET se conserva: puede volver a él en cualquier momento.
+772|Ir al programa ladder
+773|↩ Volver al GRAFCET
+774|Escribir uno mismo el programa en lenguaje de contactos, sin GRAFCET
+775|Programa ladder
+776|Sustituir por un ejemplo: marcha / paro con automantenimiento y temporización
+777|Volver a programar con GRAFCET (el ladder se conserva)
+778|Ficha de introducción
+779|Selección (Esc)
+780|Unión horizontal
+781|Unión vertical (hacia la línea de abajo)
+782|Bobina (contactor)
+783|Bobina inversa
+784|Puesta a # (SET)
+785|Puesta a # (RESET)
+786|Telerruptor (cambia en cada impulso)
+787|Mando de temporización
+788|Puesta a cero de la temporización
+789|Contaje
+790|Puesta a cero del contador
+791|Goma: borrar un elemento
+792|Añadir una línea al final
+793|＋ Línea
+794|Programa al lado
+795|✎ Modificar el ladder
+796|Schneider SR#A#FU — #-# V AC, # entradas # V AC, # salidas de relé # A (sin pantalla)
+797|Schneider SR#B#BD — # V DC, # entradas (IB a IE: también analógicas #-# V), # salidas de relé # A
+798|Schneider SR#E#BD — # V DC, # entradas (IB a IG: también analógicas #-# V), # salidas de relé
+799|Crouzet Millenium # CD# — # V DC, # entradas (IB a IE: también analógicas #-# V), # salidas de relé # A
+800|Siemens LOGO! #/#RCE — #/# V DC, # entradas (I#, I#, I#, I#: también analógicas #-# V), # salidas de relé # A
+801|L entradas
+802|N sensores
+803|detectores de # hilos en versión # V AC
+804|Entradas # V AC
+805|Entradas # V DC
+806|Entradas #/# V DC
+807|también #-# V
+808|sin alimentación
+809|{} sin alimentación: conecte el hilo marrón (BN) a +24 V y el hilo azul (BU) a 0 V.
+810|Color del hilo
+811|marrón
+812|violeta
+813|verde-amarillo (tierra)
+814|hilo marrón (BN) a +
+815|hilo azul (BU) a # V
+816|hilo negro (BK) a una entrada del autómata
+817|Programación directa en ladder: elija un contacto y luego haga clic en la cuadrícula.
+818|Haga clic en una casilla de la cuadrícula para colocar el elemento
+819|la línea se une automáticamente hasta la bobina
+820|Elija una herramienta (contacto, unión, bobina) y luego haga clic en la cuadrícula
+821|haga clic en una casilla para ajustarla a la derecha
+822|Unión vertical: haga clic en la casilla a la IZQUIERDA del punto de unión (une esta línea con la de abajo)
+823|Goma: haga clic en un elemento para borrarlo
+824|Simulación: haga clic en un contacto de entrada para accionarlo (o use los botones de la derecha). La corriente pasa en verde.
+825|Línea #
+826|casilla #
+827|Casilla vacía. Elija una herramienta arriba (contacto, unión) y haga clic en la casilla.
+828|┤ ├ Contacto NA
+829|┤/├ Contacto NC
+830|── Unión
+831|Variable
+832|referencia del autómata
+833|Unión vertical a la derecha de la casilla (hacia la línea #)
+834|Sin bobina. Elija una bobina en la barra de herramientas y haga clic aquí.
+835|Telerruptor (cambio)
+836|Mando de temporización (TT)
+837|Puesta a cero de la temporización (RT)
+838|Contaje (CC)
+839|Puesta a cero del contador (RC)
+840|p. ej. Marcha / paro del motor
+841|A — retardo a la conexión (trabajo)
+842|C — retardo a la desconexión (reposo)
+843|B — impulso calibrado
+844|L — intermitente
+845|Duración (s)
+846|El contacto
+847|se cierra cuando ha transcurrido la temporización (tipo A).
+848|Preselección
+849|CC cuenta los flancos ascendentes; el contacto
+850|se cierra cuando el valor alcanza la preselección; RC pone a cero.
+851|Unión vertical antes de la bobina (bobinas en paralelo con la línea #)
+852|Comentario de la línea
+853|Insertar una línea encima
+854|Insertar debajo
+855|Borrar la casilla
+856|Eliminar la línea
+857|Teclado: flechas = mover la selección · Supr = borrar · N / F = contacto NA / NC · B = bobina.
+858|contacto sin variable
+859|bobina sin variable
+860|nombre de variable no válido «{}»
+861|la bobina {} no está unida a ningún contacto
+862|bobina escrita en # líneas: solo cuenta la última (use S / R o ponga los contactos en paralelo)
+863|temporización sin bobina de mando TT
+864|contador sin bobina de contaje CC
+865|No hay suficientes bornes en este modelo para: {}
+866|Este proyecto se programa directamente en lenguaje de contactos, como en Zelio Soft, Crouzet Soft o LOGO! Soft Comfort.
+867|✓ Programa coherente
+868|Contactos
+869|normalmente abierto (NA)
+870|normalmente cerrado (NC, escrito en minúscula en el Zelio).
+871|Uniones
+872|horizontal para unir las casillas; vertical para poner en paralelo (O) con la línea de abajo.
+873|Bobinas
+874|contactor
+875|puesta a # / a #
+876|telerruptor.
+877|(mando) y contacto
+878|del mismo nombre.
+879|cuenta
+880|pone a cero, contacto
+881|= preselección alcanzada.
+882|Variables
+883|un nombre usado solo como contacto es una entrada; una bobina es una salida (M#, B#… = bit interno). Puede escribir directamente las referencias del autómata (I#, Q#, M#).
+884|El autómata ejecuta las líneas de arriba abajo en cada ciclo.
+885|Ecuaciones de las bobinas (en el orden del programa)
+886|Bloques de función
+887|preselección #
+888|Programa ladder con las referencias del autómata. Un contacto normalmente cerrado (NC) se escribe en minúscula (p. ej. i#). │ = unión vertical.
+889|Sketch de Arduino: ábralo en el IDE de Arduino y cárguelo. Envía el estado del programa por el puerto serie para la supervisión.
+890|Referencia del autómata
+891|consigna #s
+892|consigna #ms
+893|consigna #min
+894|Contaje, preselección #
+895|Introducción línea por línea (referencias del autómata)
+896|Ficha de introducción {}
+897|Procedimiento en {}
+898|Crear un nuevo programa, elegir el modelo de módulo y el lenguaje
+899|Introducir las líneas
+900|con las mismas uniones. Un contacto normalmente cerrado se escribe en minúscula (i#, m#…).
+901|Ajustar las temporizaciones y los contadores (tabla de arriba).
+902|y comparar con la simulación de GRAFCET DUO.
+903|Transferir el programa al módulo y luego pasar al modo
+904|Observaciones
+905|tipo A
+906|tipo B
+907|tipo C
+908|tipo L
+909|¿Pasar este proyecto a programación directa en ladder? El GRAFCET se conserva: podrá volver a él.
+910|¿Sustituir el programa ladder por el ejemplo?
+911|⚠ Las tramas no corresponden a este programa: cargue el sketch generado a partir de este ladder.
+912|Marcha / paro con automantenimiento
+913|El esquema de abajo usa la notación Zelio: en LOGO! Soft Comfort (lenguaje KOP / LAD), los bits M siguen siendo M#, M#…, y la temporización TT# / T# pasa a ser el bloque «retardo a la conexión» T#.
+914|RUN
+915|Detector inductivo de # hilos (BN +, BU −, BK salida)
+916|Detector capacitivo de # hilos (BN +, BU −, BK salida)
+917|Detector fotoeléctrico de # hilos (BN +, BU −, BK salida)
+918|Detector de movimiento de # hilos (BN +, BU −, BK salida)
+919|Detector de ultrasonidos de # hilos (BN +, BU −, BK salida)
+920|automático (color del sensor de # hilos)
+921|Un detector de # hilos contiene electrónica: debe estar alimentado (marrón a +, azul a # V) para detectar. Su salida (negro) envía el + a la entrada cuando detecta: su piloto naranja se enciende.
+922|normalmente abierto (NA),
+923|Temporización de # s tras la puesta en marcha
+924|Piloto: motor en marcha desde hace # s
+925|Autómatas
+926|Modelo
+927|Quitar el autómata
+928|Es el mismo modelo que en la pestaña
+929|el programa y el cableado siguen siendo coherentes. Conecte las entradas a los pulsadores y sensores, las salidas de relé a las bobinas y pilotos.
+930|el programa y el cableado siguen siendo coherentes. Entradas NPN: un contacto une X con XCOM (# V). Salidas de transistor: la carga va entre el + y Y, YCOM a # V (solo corriente continua).
+931|Autómata del proyecto: {} (mismo modelo en la pestaña Asignación). Compruebe los hilos en sus bornes.
+932|Autómata RX#T (#-# V DC, referencias tipo Mitsubishi FX) — # entradas NPN X# a X# (común XCOM), # salidas de transistor Y# a Y# (comunes YCOM)
+933|Entradas NPN: contacto entre X y XCOM (# V)
+934|Salidas de transistor NPN: carga entre + y Y, YCOM a # V
+935|+# V sensores
+936|# V entradas (XCOM)
+937|detectores NPN
+938|+# V cargas
+939|bobina # V ⎓
+940|electroválvula # V ⎓
+941|piloto # V ⎓
+942|timbre # V ⎓
+943|Salidas de transistor: solo cargas de corriente continua (nada de # V)
+944|respete la polaridad.
+945|un hilo a la alimentación (+ o # V)
+946|el otro hilo a una entrada del autómata
+947|{} sin alimentación: un detector de 2 hilos se conecta en serie con la entrada (entre el + y la entrada del autómata).
+948|Ficha de introducción RX#T (software del fabricante)
+949|Procedimiento en RX#T (software del fabricante)
+950|#. Procedimiento en RX#T (software del fabricante)
+951|Entradas X#…, salidas Y#… y bits M como en el autómata; adapte las temporizaciones y los contadores a la notación de su software (tipo Mitsubishi FX: T# K# = # s).
+952|Detector inductivo de # hilos (BN, BU: en serie con la entrada)
+953|Detector capacitivo de # hilos (BN, BU: en serie con la entrada)
+954|Un detector de # hilos se conecta en serie con la entrada, como un pulsador: se alimenta a través de la entrada del autómata. Hilo marrón (BN) del lado +, hilo azul (BU) del lado # V. Su piloto naranja se enciende cuando detecta.
+955|Supervisión: el estado de las entradas, las salidas y la corriente viene del Arduino (cada # ms).
+956|pin #
+957|El puerto ya lo usa otro programa: cierre el monitor serie del IDE de Arduino (y cualquier otra pestaña de GRAFCET DUO conectada), o desconecte y vuelva a conectar el cable USB, y luego haga clic de nuevo en «Conectar».
+958|Ningún puerto elegido: haga clic en «Conectar» y elija el puerto del Arduino (por ejemplo COM#).
+959|Deshacer
+960|Rehacer
+961|Las direcciones se asignan automáticamente. Puede imponer una dirección del autómata (ej.
+962|), una dirección OpenPLC, un pin de Arduino o un número de GPIO de Raspberry Pi / Pico para ajustarse a su cableado.
+963|Fuente Raspberry Pi # V ∼ / # V ⎓ # A (Pi #) o # A (Pi #), conector USB-C
+964|Fuente Raspberry (USB-C)
+965|Adaptador # V (jack)
+966|Adaptador de red # V ∼ / # V ⎓ # A, clavija jack # × # mm (centro +) — Arduino Uno
+967|Conecte el Arduino (Uno o Nano) por USB y haga clic en «Transferir»: el programa se traduce y se envía directamente, y la supervisión arranca sola. «Conectar» basta si el programa ya está en el Arduino (Chrome o Edge).
+968|Conecte la Raspberry Pi Pico (con MicroPython) por USB y haga clic en «Transferir»: el programa se traduce a MicroPython, se guarda en la Pico (main.py) y arranca la supervisión. «Conectar» basta si el programa ya está en la Pico.
+969|Placa
+970|Placas programables
+971|Cargador # V ∼ / # V ⎓ USB, cable USB-A → USB-B — Arduino Uno
+972|Cargador # V ∼ / # V ⎓ USB, cable USB-A → micro-USB — Raspberry Pi Pico, Arduino Nano
+973|Cargador # V (USB-B)
+974|Cargador # V (micro-USB)
+975|Destinos: autómatas Zelio Logic, Crouzet Millenium, Siemens LOGO! y RX#T (esquema de contactos con ficha de introducción guiada), OpenPLC (texto estructurado IEC #-#), Arduino Uno / Nano, Raspberry Pi Pico y Raspberry Pi (transferencia directa por USB y supervisión en tiempo real).
+976|Empezar un nuevo programa escrito directamente en lenguaje de contactos (ladder), sin GRAFCET
+977|Color de acento (pestaña activa, botones principales)
+978|Colores originales
+979|Colores de la interfaz
+980|Colores de menús, pestañas y botones
+981|🎨 Colores
+982|Menú superior
+983|Pestañas y botones de la segunda fila
+984|Fondo de la segunda fila
+985|Botones
+986|Enviar el programa al Arduino, la Raspberry Pi Pico o la Raspberry Pi y seguir su funcionamiento en directo
+987|📡 Transferencia / supervisión
+988|Ficha imprimible para introducir el programa en el software del autómata (Zelio Soft, LOGO! Soft, Millenium…)
+989|No hace falta el software Arduino: el botón «Transferir» traduce este programa y lo envía directamente al Arduino Uno o Nano por el cable USB, y luego arranca la supervisión. El sketch de abajo sigue disponible para estudiar el código o modificarlo en el IDE Arduino.
+990|Ladder (texto)
+991|No volver a proponer esta versión
+992|Novedades
+993|Más tarde
+994|está disponible (usted tiene la #.#).
+995|Número GP de la Raspberry Pi Pico
+996|Número GPIO (BCM) de la Raspberry Pi
+997|Números GPIO (BCM) · # V máximo
+998|Programa MicroPython para la Raspberry Pi Pico (MicroPython debe instalarse una vez en la Pico: archivo .uf# de micropython.org arrastrado a la unidad RPI-RP#). El botón «Transferir» lo guarda en la Pico como main.py por el cable USB; luego arranca solo en cada encendido.
+999|Programa Python para la Raspberry Pi (biblioteca gpiozero, ya instalada en Raspberry Pi OS). Con GRAFCET DUO instalado en la Raspberry Pi, el botón «Transferir» lo guarda y lo ejecuta directamente, con supervisión.
+1000|Raspberry Pi (esta)
+1001|Raspberry Pi # / # (conector GPIO de # pines)
+1002|Traduce este programa para la placa elegida y lo envía directamente, sin otro software
+1003|jack # × # (centro +)
+1004|✎ Ladder directo
+1005|⬇ Transferir
+1006|🔄 Buscar actualizaciones
+1007|🔌 Conectar
+1008|Preparando…
+1009|Reiniciando el Arduino…
+1010|Escritura # / #
+1011|Verificación # / #
+1012|Transferencia terminada
+1013|Deteniendo el programa en curso…
+1014|Escritura de main.py # / #
+1015|✔ Programa transferido (# bytes). Iniciando la supervisión…
+1016|✔ Programa transferido. Iniciando la supervisión…
+1017|Ningún puerto elegido: haga clic en «Transferir» y elija el puerto de la placa (por ejemplo COM#).
+1018|El puerto ya lo usa otro programa: cierre el monitor serie (IDE Arduino, Thonny…) y cualquier otra pestaña de GRAFCET DUO conectada, y vuelva a intentarlo.
+1019|El Arduino no responde a la transferencia: compruebe el cable USB y el puerto elegido. Solo se admiten el Arduino Uno y el Nano (ATmega#P); para un Nano, la transferencia también prueba el antiguo bootloader (# baudios). Desconecte y vuelva a conectar la placa e inténtelo de nuevo.
+1020|La Pico no responde: compruebe que MicroPython está instalado (archivo .uf# de micropython.org arrastrado a la unidad RPI-RP#) y que el puerto elegido es el correcto, y vuelva a intentarlo.
+1021|Error de verificación tras la escritura: repita la transferencia (¿cable USB demasiado largo o de mala calidad?).
+1022|El motor GRAFCET DUO está en el Arduino pero sin programa: haga clic en «Transferir».
+1023|⚠ El programa de la placa no es el del dibujo actual (¿modificado desde la transferencia?): haga clic en «Transferir»
+1024|Conectado
+1025|trama recibida a las #:#:#
+1026|Conectado. Esperando tramas…
+1027|Desconectado.
+1028|⚠ Las tramas no corresponden a este programa: haga clic en «Transferir» para enviar este ladder a la placa.
+1029|⚠ Las tramas no corresponden a este GRAFCET: haga clic en «Transferir» para enviar este dibujo a la placa.
+1030|Haga clic en «Transferir»: el programa se traduce a Python y se ejecuta en esta Raspberry Pi (pines GPIO), con supervisión.
+1031|La Raspberry Pi se programa desde GRAFCET DUO instalado en la propia Raspberry Pi (versión Linux ARM de # bits).
+1032|Volver a lanzar este programa en cada arranque de la Raspberry Pi (incluso sin GRAFCET DUO)
+1033|⏹ Detener el programa
+1034|Programa detenido.
+1035|El programa se ejecutará al arrancar la Raspberry Pi.
+1036|Arranque automático desactivado.
+1037|Buscando…
+1038|✔ Tiene la última versión (#.#).
+1039|Versión #.# disponible.
+1040|Búsqueda imposible (¿sin conexión a Internet?).
+1041|Transferencia y supervisión: el estado viene de la placa (Arduino, Pico o Raspberry Pi) en tiempo real.
+1042|Este navegador no admite el puerto serie (Web Serial). Abra GRAFCET DUO en Chrome o Edge, o use la versión instalada (Windows, Mac, Linux).
+1043|El programa contiene errores: corríjalos antes de la transferencia.
+1044|Los pines # y # se usan para el enlace USB: elija otro pin.
+1045|Python (Raspberry Pi)
+1046|MicroPython (Pico)
+1047|Autómata RX#T
+1048|Programa para el autómata RX#T, traducido en bucles de órdenes (Loop_#, Loop_#…). El botón «Transferir» lo envía directamente por el cable USB, con los # V apagados: durante la transferencia, el autómata se alimenta por el USB. Después, desconecte el cable USB y encienda los # V: el programa arranca (el autómata no funciona mientras el USB esté conectado).
+1049|💾 Guardar el archivo .mrx
+1050|Archivo para abrir en el software del fabricante (Controller Editor) para comprobarlo, modificarlo o transferirlo con su herramienta (RXSPC downloader).
+1051|Para elegir usted mismo las direcciones (X# a X#, Y# a Y#), seleccione el modelo «Autómata RX#T» en la pestaña Asignación y escriba las direcciones en la columna Autómata. Si no, se asignan por orden.
+1052|💾 Archivo .mrx
+1053|Autómata RX#T: apague los # V, conecte el cable USB (el autómata se alimenta entonces por el USB), haga clic en «Transferir» (Chrome, Edge o versión instalada) y elija «Rx-PLC». Después desconecte el USB y encienda los # V para iniciar el programa. Sin supervisión: el RX#T no transmite el estado de sus entradas y salidas.
+1054|Buscando el autómata RX#T…
+1055|Leyendo la información del autómata…
+1056|Envío # / #
+1057|Programa transferido al autómata RX#T: # bucle(s). Desconecte ahora el cable USB y luego encienda los # V: el programa arranca.
+1058|Este navegador no admite dispositivos USB HID (WebHID). Abra GRAFCET DUO en Chrome o Edge, o use la versión instalada (Windows, Mac, Linux).
+1059|Autómata RX#T no elegido o no detectado. Compruebe el cable USB (debe ser de datos: algunos cables solo cargan; el de un Arduino sirve). Conéctelo con los # V apagados: el autómata aparece entonces como «Rx-PLC». Luego vuelva a intentarlo.
+1060|El autómata no responde. Apague los # V, desconecte y vuelva a conectar el cable USB, y vuelva a intentarlo (durante la transferencia, solo el USB alimenta el autómata). Cierre también el software del fabricante si está abierto.
+1061|El autómata rechazó un paquete durante el envío ({}): repita la transferencia.
+1062|El autómata ya está en uso por otro programa (software del fabricante, otra pestaña): ciérrelo y vuelva a intentarlo.
+1063|Transferencia imposible (RX03T): {}
+1064|El autómata RX#T se programa en secuencias (bucles de órdenes), no en ladder: dibuje un GRAFCET para él.
+1065|El GRAFCET contiene errores: corríjalos antes de la transferencia.
+1066|El GRAFCET está vacío.
+1067|No queda sitio para «{}»: el RX03T tiene 8 entradas (X00 a X07) y 7 salidas (Y00 a Y06).
+1068|No quedan relés internos libres (# como máximo, B# a B#).
+1069|El RX03T solo tiene un contador interno: el GRAFCET usa {} ({}).
+1070|Transición #: las divergencias y convergencias en Y (secuencias simultáneas) no son compatibles con el RX#T. Haga GRAFCET separados.
+1071|«{}» está controlada por dos GRAFCET distintos: el RX03T no puede combinar sus acciones.
+1072|Temporización {} redondeada a {} s (el RX03T cuenta en décimas de segundo).
+1073|Etapa X#, transición #
+1074|Etapa X{}, acción «{}»
+1075|Etapa X#
+1076|la condición sobre la etapa {} no es compatible con el RX03T.
+1077|el RX03T no puede comprobar el estado de la salida «{}». Use una variable interna (M1…).
+1078|variable «{}» desconocida.
+1079|temporización sobre otra etapa ({}), no compatible con el RX03T.
+1080|la comparación «distinto de» sobre el contador no es compatible.
+1081|flanco ascendente ↑{} en una elección entre varias transiciones (o con una acción condicional), no compatible con el RX03T.
+1082|flanco descendente ↓{} en una elección entre varias transiciones (o con una acción condicional), no compatible con el RX03T.
+1083|condición no compatible.
+1084|Cada GRAFCET debe tener una sola etapa inicial (encontradas: {}).
+1085|«{}» no es ni una salida ni una variable interna.
+1086|ninguna transición de salida, el GRAFCET se detiene ahí.
+1087|«{}» se traduce por «{}» (espera del contador).
+1088|Programa demasiado grande: se necesitan {} bucles, el RX03T tiene 16.
+1089|Bucle {}: {} líneas, el RX03T acepta 150 como máximo.
+1090|Bucle {}: salto fuera del bucle (línea {}).

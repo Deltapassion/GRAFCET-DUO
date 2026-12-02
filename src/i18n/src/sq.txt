@@ -745,3 +745,336 @@
 755|Mbështet projektin
 756|p.sh. {}
 757|⏏ Shkëput
+758|Ngjyra e sfondit (nuanca pastel)
+759|Ngjyra e sfondit
+760|🎨 E çelët
+761|🎨 Blu qielli
+762|🎨 Jeshile uji
+763|🎨 Livando
+764|🎨 Pjeshkë
+765|🎨 Rërë
+766|🎨 Rozë pudër
+767|🎨 Mente
+768|🎨 Gri perle
+769|✎ Programo drejtpërdrejt në ladder
+770|Ky projekt programohet drejtpërdrejt në ladder.
+771|GRAFCET-i ruhet: mund të ktheheni tek ai në çdo kohë.
+772|Shko te programi ladder
+773|↩ Kthehu te GRAFCET
+774|Shkruaje vetë programin në gjuhën me kontakte, pa GRAFCET
+775|Program ladder
+776|Zëvendëso me një shembull: ndezje / fikje me vetëmbajtje dhe kohëmatës
+777|Kthehu te programimi me GRAFCET (ladder-i ruhet)
+778|Fleta e futjes
+779|Përzgjidh (Esc)
+780|Lidhje horizontale
+781|Lidhje vertikale (me rreshtin poshtë)
+782|Bobinë (kontaktor)
+783|Bobinë e kundërt
+784|Vendos në # (SET)
+785|Vendos në # (RESET)
+786|Rele me impuls (ndryshon në çdo impuls)
+787|Komanda e kohëmatësit
+788|Rivendosja në zero e kohëmatësit
+789|Numërim
+790|Rivendosja në zero e numëruesit
+791|Gomë: fshij një element
+792|Shto një rresht në fund
+793|＋ Rresht
+794|Programi anash
+795|✎ Ndrysho ladder-in
+796|Schneider SR#A#FU — #-# V AC, # hyrje # V AC, # dalje rele # A (pa ekran)
+797|Schneider SR#B#BD — # V DC, # hyrje (IB deri IE: edhe analoge #-# V), # dalje rele # A
+798|Schneider SR#E#BD — # V DC, # hyrje (IB deri IG: edhe analoge #-# V), # dalje rele
+799|Crouzet Millenium # CD# — # V DC, # hyrje (IB deri IE: edhe analoge #-# V), # dalje rele # A
+800|Siemens LOGO! #/#RCE — #/# V DC, # hyrje (I#, I#, I#, I#: edhe analoge #-# V), # dalje rele # A
+801|L hyrjet
+802|N sensorët
+803|sensorë me # tela në version # V AC
+804|Hyrjet # V AC
+805|Hyrjet # V DC
+806|Hyrjet #/# V DC
+807|edhe #-# V
+808|pa ushqim
+809|{} pa ushqim: lidh telin kafe (BN) me +24 V dhe telin blu (BU) me 0 V.
+810|Ngjyra e telit
+811|kafe
+812|vjollcë
+813|jeshile-verdhë (tokëzim)
+814|teli kafe (BN) te +
+815|teli blu (BU) te # V
+816|teli i zi (BK) te një hyrje e PLC-së
+817|Programim i drejtpërdrejtë në ladder: zgjidh një kontakt, pastaj kliko në rrjetë.
+818|Kliko një kuti të rrjetës për të vendosur elementin
+819|rreshti lidhet automatikisht deri te bobina
+820|Zgjidh një mjet (kontakt, lidhje, bobinë), pastaj kliko në rrjetë
+821|kliko një kuti për ta rregulluar djathtas
+822|Lidhje vertikale: kliko kutinë MAJTAS pikës së bashkimit (lidh këtë rresht me atë poshtë)
+823|Gomë: kliko një element për ta fshirë
+824|Simulim: kliko një kontakt hyrjeje për ta vepruar (ose përdor butonat djathtas). Rryma shfaqet në të gjelbër.
+825|Rreshti #
+826|kutia #
+827|Kuti bosh. Zgjidh një mjet lart (kontakt, lidhje), pastaj kliko kutinë.
+828|┤ ├ Kontakt NO
+829|┤/├ Kontakt NC
+830|── Lidhje
+831|Ndryshore
+832|adresa e PLC-së
+833|Lidhje vertikale djathtas kutisë (me rreshtin #)
+834|Pa bobinë. Zgjidh një bobinë në shiritin e mjeteve, pastaj kliko këtu.
+835|Rele me impuls (ndryshim)
+836|Komanda e kohëmatësit (TT)
+837|Rivendosja në zero e kohëmatësit (RT)
+838|Numërim (CC)
+839|Rivendosja në zero e numëruesit (RC)
+840|p.sh. Ndezje / fikje e motorit
+841|A — vonesë në ndezje
+842|C — vonesë në fikje
+843|B — impuls i kalibruar
+844|L — pulsues
+845|Kohëzgjatja (s)
+846|Kontakti
+847|mbyllet kur mbaron koha (tipi A).
+848|Paracaktimi
+849|CC numëron frontet ngjitëse; kontakti
+850|mbyllet kur vlera arrin paracaktimin; RC e kthen në zero.
+851|Lidhje vertikale para bobinës (bobina paralel me rreshtin #)
+852|Koment i rreshtit
+853|Fut një rresht sipër
+854|Fut poshtë
+855|Fshi kutinë
+856|Fshi rreshtin
+857|Tastiera: shigjetat = lëviz përzgjedhjen · Del = fshi · N / F = kontakt NO / NC · B = bobinë.
+858|kontakt pa ndryshore
+859|bobinë pa ndryshore
+860|emër ndryshoreje i pavlefshëm «{}»
+861|bobina {} nuk lidhet me asnjë kontakt
+862|bobina shkruhet në # rreshta: llogaritet vetëm i fundit (përdor S / R ose vendosi kontaktet paralel)
+863|kohëmatës pa bobinë komande TT
+864|numërues pa bobinë numërimi CC
+865|Nuk ka mjaft kapëse në këtë model për: {}
+866|Ky projekt programohet drejtpërdrejt në gjuhën me kontakte, si në Zelio Soft, Crouzet Soft ose LOGO! Soft Comfort.
+867|✓ Program koherent
+868|Kontaktet
+869|normalisht i hapur (NO)
+870|normalisht i mbyllur (NC, shkruhet me shkronja të vogla në Zelio).
+871|Lidhjet
+872|horizontale për të lidhur kutitë; vertikale për ta vënë paralel (OSE) me rreshtin poshtë.
+873|Bobinat
+874|kontaktor
+875|vendos në # / në #
+876|rele me impuls.
+877|(komanda) dhe kontakti
+878|me të njëjtin emër.
+879|numëron
+880|e kthen në zero, kontakti
+881|= paracaktimi u arrit.
+882|Ndryshoret
+883|një emër i përdorur vetëm si kontakt është hyrje; një bobinë është dalje (M#, B#… = bit i brendshëm). Mund të shkruash drejtpërdrejt adresat e PLC-së (I#, Q#, M#).
+884|PLC-ja ekzekuton rreshtat nga lart poshtë në çdo cikël.
+885|Ekuacionet e bobinave (sipas renditjes së programit)
+886|Blloqe funksionesh
+887|paracaktimi #
+888|Program ladder me adresat e PLC-së. Një kontakt normalisht i mbyllur (NC) shkruhet me shkronja të vogla (p.sh. i#). │ = lidhje vertikale.
+889|Sketch Arduino: hape në Arduino IDE dhe ngarkoje. Dërgon gjendjen e programit përmes portës serike për mbikëqyrje.
+890|Adresa e PLC-së
+891|vlera #s
+892|vlera #ms
+893|vlera #min
+894|Numërim, paracaktimi #
+895|Futja rresht pas rreshti (adresat e PLC-së)
+896|Fleta e futjes {}
+897|Hapat në {}
+898|Krijo një program të ri, zgjidh modelin e modulit dhe gjuhën
+899|Fut rreshtat
+900|me të njëjtat lidhje. Një kontakt normalisht i mbyllur shkruhet me shkronja të vogla (i#, m#…).
+901|Rregullo kohëmatësit dhe numëruesit (tabela më sipër).
+902|dhe krahaso me simulimin e GRAFCET DUO.
+903|Transfero programin në modul, pastaj kalo në modalitetin
+904|Vërejtje
+905|tipi A
+906|tipi B
+907|tipi C
+908|tipi L
+909|Ta kalosh këtë projekt në programim të drejtpërdrejtë në ladder? GRAFCET-i ruhet: do të mund të ktheheni tek ai.
+910|Ta zëvendësosh programin ladder me shembullin?
+911|⚠ Kuadrot nuk përputhen me këtë program: ngarko sketch-in e krijuar nga ky ladder.
+912|Ndezje / fikje me vetëmbajtje
+913|Skema më poshtë përdor shënimin Zelio: në LOGO! Soft Comfort (gjuha LAD) bitet M mbeten M#, M#…, dhe kohëmatësi TT# / T# bëhet blloku «vonesë në ndezje» T#.
+914|RUN
+915|Sensor induktiv me # tela (BN +, BU −, BK dalje)
+916|Sensor kapacitiv me # tela (BN +, BU −, BK dalje)
+917|Sensor fotoelektrik me # tela (BN +, BU −, BK dalje)
+918|Detektor lëvizjeje me # tela (BN +, BU −, BK dalje)
+919|Sensor ultratingullor me # tela (BN +, BU −, BK dalje)
+920|automatike (ngjyra e sensorit me # tela)
+921|Një sensor me # tela ka elektronikë: duhet të ushqehet (kafe te +, blu te # V) që të zbulojë. Kur zbulon, dalja e tij (e zezë) dërgon + te hyrja: drita e tij portokalli ndizet.
+922|normalisht i hapur (NO),
+923|Kohëmatës # s pas ndezjes
+924|Llamba: motori punon prej # s
+925|PLC-të
+926|Modeli
+927|Hiq PLC-në
+928|Është i njëjti model si në skedën
+929|programi dhe kabllimi mbeten koherentë. Lidh hyrjet me butonat dhe sensorët, daljet rele me bobinat dhe llambat.
+930|programi dhe kabllimi mbeten koherentë. Hyrje NPN: një kontakt lidh X me XCOM (# V). Dalje me transistor: ngarkesa vendoset midis + dhe Y, YCOM te # V (vetëm rrymë e vazhduar).
+931|PLC-ja e projektit: {} (i njëjti model në skedën Caktimi). Kontrollo telat në kapëset e saj.
+932|PLC RX#T (#-# V DC, adresa si Mitsubishi FX) — # hyrje NPN X# deri X# (e përbashkëta XCOM), # dalje me transistor Y# deri Y# (të përbashkëtat YCOM)
+933|Hyrje NPN: kontakt midis X dhe XCOM (# V)
+934|Dalje me transistor NPN: ngarkesa midis + dhe Y, YCOM te # V
+935|+# V sensorët
+936|# V hyrjet (XCOM)
+937|sensorë NPN
+938|+# V ngarkesat
+939|bobinë # V ⎓
+940|elektrovalvul # V ⎓
+941|llambë # V ⎓
+942|zile # V ⎓
+943|Dalje me transistor: vetëm ngarkesa me rrymë të vazhduar (jo # V)
+944|respekto polaritetin.
+945|një tel te ushqimi (+ ose # V)
+946|teli tjetër te një hyrje e PLC-së
+947|{} pa ushqim: një sensor me 2 tela lidhet në seri me hyrjen (midis + dhe hyrjes së PLC-së).
+948|Fleta e futjes RX#T (programi i prodhuesit)
+949|Hapat në RX#T (programi i prodhuesit)
+950|#. Hapat në RX#T (programi i prodhuesit)
+951|Hyrjet X#…, daljet Y#… dhe bitet M si në PLC; përshtat kohëmatësit dhe numëruesit me shënimin e programit të saj (si Mitsubishi FX: T# K# = # s).
+952|Sensor induktiv me # tela (BN, BU: në seri me hyrjen)
+953|Sensor kapacitiv me # tela (BN, BU: në seri me hyrjen)
+954|Një sensor me # tela lidhet në seri me hyrjen, si një buton: ushqehet përmes hyrjes së PLC-së. Teli kafe (BN) nga ana +, teli blu (BU) nga ana # V. Drita e tij portokalli ndizet kur zbulon.
+955|Mbikëqyrje: gjendja e hyrjeve, daljeve dhe rrymës vjen nga Arduino (çdo # ms).
+956|kunja #
+957|Porta po përdoret nga një program tjetër: mbyll monitorin serik të Arduino IDE (dhe çdo skedë tjetër të lidhur GRAFCET DUO), ose hiq dhe rivendos kabllon USB, pastaj kliko sërish «Lidhu».
+958|Asnjë portë e zgjedhur: kliko «Lidhu» dhe zgjidh portën e Arduino-s (për shembull COM#).
+959|Zhbëj
+960|Ribëj
+961|Adresat caktohen automatikisht. Mund të vendosni një adresë PLC-je (p.sh.
+962|), një adresë OpenPLC, një kunj Arduino ose një numër GPIO Raspberry Pi / Pico për t'iu përshtatur kabllimit tuaj.
+963|Furnizues Raspberry Pi # V ∼ / # V ⎓ # A (Pi #) ose # A (Pi #), prizë USB-C
+964|Furnizues Raspberry (USB-C)
+965|Adaptor # V (jack)
+966|Adaptor rrjeti # V ∼ / # V ⎓ # A, prizë jack # × # mm (qendra +) — Arduino Uno
+967|Lidhni Arduino-n (Uno ose Nano) me USB, pastaj klikoni «Transfero»: programi përkthehet dhe dërgohet drejtpërdrejt, pastaj mbikëqyrja nis vetë. «Lidh» mjafton nëse programi është tashmë në Arduino (Chrome ose Edge).
+968|Lidhni Raspberry Pi Pico (me MicroPython) me USB, pastaj klikoni «Transfero»: programi përkthehet në MicroPython, ruhet në Pico (main.py) dhe nis mbikëqyrja. «Lidh» mjafton nëse programi është tashmë në Pico.
+969|Pllaka
+970|Pllaka të programueshme
+971|Karikues # V ∼ / # V ⎓ USB, kabllo USB-A → USB-B — Arduino Uno
+972|Karikues # V ∼ / # V ⎓ USB, kabllo USB-A → micro-USB — Raspberry Pi Pico, Arduino Nano
+973|Karikues # V (USB-B)
+974|Karikues # V (micro-USB)
+975|Objektivat: PLC Zelio Logic, Crouzet Millenium, Siemens LOGO! dhe RX#T (skemë me kontakte me fletë futjeje të udhëhequr), OpenPLC (tekst i strukturuar IEC #-#), Arduino Uno / Nano, Raspberry Pi Pico dhe Raspberry Pi (transferim i drejtpërdrejtë me USB dhe mbikëqyrje në kohë reale).
+976|Fillo një program të ri të shkruar drejtpërdrejt në gjuhën me kontakte (ladder), pa GRAFCET
+977|Ngjyra e theksit (skeda aktive, butonat kryesorë)
+978|Ngjyrat origjinale
+979|Ngjyrat e ndërfaqes
+980|Ngjyrat e menyve, skedave dhe butonave
+981|🎨 Ngjyrat
+982|Menyja e sipërme
+983|Skedat dhe butonat e rreshtit të dytë
+984|Sfondi i rreshtit të dytë
+985|Butonat
+986|Dërgo programin në Arduino, Raspberry Pi Pico ose Raspberry Pi dhe ndiq funksionimin drejtpërdrejt
+987|📡 Transferim / mbikëqyrje
+988|Fletë e printueshme për të futur programin në softuerin e PLC-së (Zelio Soft, LOGO! Soft, Millenium…)
+989|Nuk nevojitet softueri Arduino: butoni «Transfero» e përkthen këtë program dhe e dërgon drejtpërdrejt në Arduino Uno ose Nano me kabllon USB, pastaj nis mbikëqyrja. Sketch-i më poshtë mbetet i disponueshëm për të studiuar kodin ose për ta ndryshuar në IDE Arduino.
+990|Ladder (tekst)
+991|Mos e propozo më këtë version
+992|Të rejat
+993|Më vonë
+994|është i disponueshëm (ju keni #.#).
+995|Numri GP i Raspberry Pi Pico
+996|Numri GPIO (BCM) i Raspberry Pi
+997|Numrat GPIO (BCM) · # V maksimumi
+998|Program MicroPython për Raspberry Pi Pico (MicroPython duhet instaluar një herë në Pico: skedari .uf# nga micropython.org tërhiqet mbi diskun RPI-RP#). Butoni «Transfero» e ruan në Pico si main.py me kabllon USB; pastaj nis vetë në çdo ndezje.
+999|Program Python për Raspberry Pi (biblioteka gpiozero, e instaluar tashmë në Raspberry Pi OS). Me GRAFCET DUO të instaluar në Raspberry Pi, butoni «Transfero» e ruan dhe e nis drejtpërdrejt, me mbikëqyrje.
+1000|Raspberry Pi (ky)
+1001|Raspberry Pi # / # (lidhës GPIO me # kunja)
+1002|E përkthen këtë program për pllakën e zgjedhur dhe e dërgon drejtpërdrejt, pa softuer tjetër
+1003|jack # × # (qendra +)
+1004|✎ Ladder direkt
+1005|⬇ Transfero
+1006|🔄 Kërko përditësim
+1007|🔌 Lidh
+1008|Përgatitje…
+1009|Rinisja e Arduino-s…
+1010|Shkrimi # / #
+1011|Verifikimi # / #
+1012|Transferimi përfundoi
+1013|Ndalimi i programit në ekzekutim…
+1014|Shkrimi i main.py # / #
+1015|✔ Programi u transferua (# bajte). Po nis mbikëqyrja…
+1016|✔ Programi u transferua. Po nis mbikëqyrja…
+1017|Asnjë portë e zgjedhur: klikoni «Transfero» dhe zgjidhni portën e pllakës (p.sh. COM#).
+1018|Porta përdoret tashmë nga një program tjetër: mbyllni monitorin serial (IDE Arduino, Thonny…) dhe çdo skedë tjetër GRAFCET DUO të lidhur, pastaj provoni përsëri.
+1019|Arduino nuk i përgjigjet transferimit: kontrolloni kabllon USB dhe portën e zgjedhur. Mbështeten vetëm Arduino Uno dhe Nano (ATmega#P); për një Nano, transferimi provon edhe bootloader-in e vjetër (# baud). Shkëputeni dhe rilidheni pllakën dhe provoni përsëri.
+1020|Pico nuk përgjigjet: kontrolloni që MicroPython është instaluar (skedari .uf# nga micropython.org i tërhequr mbi diskun RPI-RP#) dhe që është zgjedhur porta e duhur, pastaj provoni përsëri.
+1021|Gabim verifikimi pas shkrimit: përsëritni transferimin (kabllo USB shumë e gjatë ose me cilësi të dobët?).
+1022|Motori GRAFCET DUO është në Arduino por pa program: klikoni «Transfero».
+1023|⚠ Programi në pllakë nuk është ai i vizatimit aktual (i ndryshuar pas transferimit?): klikoni «Transfero»
+1024|I lidhur
+1025|kuadër i marrë në #:#:#
+1026|I lidhur. Në pritje të kuadrove…
+1027|I shkëputur.
+1028|⚠ Kuadrot nuk përputhen me këtë program: klikoni «Transfero» për ta dërguar këtë ladder në pllakë.
+1029|⚠ Kuadrot nuk përputhen me këtë GRAFCET: klikoni «Transfero» për ta dërguar këtë vizatim në pllakë.
+1030|Klikoni «Transfero»: programi përkthehet në Python dhe niset në këtë Raspberry Pi (kunjat GPIO), me mbikëqyrje.
+1031|Raspberry Pi programohet nga GRAFCET DUO i instaluar në vetë Raspberry Pi (versioni Linux ARM # bit).
+1032|Rinise këtë program në çdo ndezje të Raspberry Pi (edhe pa GRAFCET DUO)
+1033|⏹ Ndalo programin
+1034|Programi u ndal.
+1035|Programi do të niset në ndezjen e Raspberry Pi.
+1036|Nisja automatike u çaktivizua.
+1037|Po kërkohet…
+1038|✔ Keni versionin më të fundit (#.#).
+1039|Versioni #.# i disponueshëm.
+1040|Kërkimi i pamundur (pa lidhje interneti?).
+1041|Transferim dhe mbikëqyrje: gjendja vjen nga pllaka (Arduino, Pico ose Raspberry Pi) në kohë reale.
+1042|Ky shfletues nuk e mbështet portën seriale (Web Serial). Hapeni GRAFCET DUO në Chrome ose Edge, ose përdorni versionin e instaluar (Windows, Mac, Linux).
+1043|Programi përmban gabime: korrigjojini para transferimit.
+1044|Kunjat # dhe # përdoren nga lidhja USB: zgjidhni një kunj tjetër.
+1045|Python (Raspberry Pi)
+1046|MicroPython (Pico)
+1047|Kontrolluesi RX#T
+1048|Program për kontrolluesin RX#T, i përkthyer në cikle komandash (Loop_#, Loop_#…). Butoni «Transfero» e dërgon drejtpërdrejt me kabllon USB, me # V të fikur: gjatë transferimit kontrolluesi ushqehet nga USB. Pastaj shkëputni kabllon USB dhe ndizni # V: programi niset (kontrolluesi nuk punon sa kohë që USB është i lidhur).
+1049|💾 Ruaj skedarin .mrx
+1050|Skedar për t'u hapur në softuerin e prodhuesit (Controller Editor) për ta kontrolluar, ndryshuar ose transferuar me mjetin e tij (RXSPC downloader).
+1051|Për t'i zgjedhur vetë adresat (X# deri X#, Y# deri Y#), zgjidhni modelin «Kontrolluesi RX#T» te skeda Caktimi, pastaj shkruani adresat në kolonën Kontrolluesi. Përndryshe caktohen me radhë.
+1052|💾 Skedari .mrx
+1053|Kontrolluesi RX#T: fikni # V, lidhni kabllon USB (kontrolluesi ushqehet atëherë nga USB), klikoni «Transfero» (Chrome, Edge ose versioni i instaluar) dhe zgjidhni «Rx-PLC». Më pas shkëputni USB-në dhe ndizni # V për të nisur programin. Pa mbikëqyrje: RX#T nuk transmeton gjendjen e hyrjeve dhe daljeve të tij.
+1054|Po kërkohet kontrolluesi RX#T…
+1055|Po lexohen të dhënat e kontrolluesit…
+1056|Dërgimi # / #
+1057|Programi u transferua në kontrolluesin RX#T: # cikël/cikle. Tani shkëputni kabllon USB, pastaj ndizni # V: programi niset.
+1058|Ky shfletues nuk mbështet pajisjet USB HID (WebHID). Hapni GRAFCET DUO në Chrome ose Edge, ose përdorni versionin e instaluar (Windows, Mac, Linux).
+1059|Kontrolluesi RX#T nuk u zgjodh ose nuk u gjet. Kontrolloni kabllon USB (duhet të jetë kabllo të dhënash: disa kabllo vetëm karikojnë; ajo e një Arduino-je shkon). Lidheni me # V të fikur: kontrolluesi shfaqet atëherë si «Rx-PLC». Pastaj provoni sërish.
+1060|Kontrolluesi nuk përgjigjet. Fikni # V, shkëputni dhe rilidhni kabllon USB, dhe provoni përsëri (gjatë transferimit kontrolluesi ushqehet vetëm nga USB). Mbyllni edhe softuerin e prodhuesit nëse është i hapur.
+1061|Kontrolluesi refuzoi një paketë gjatë dërgimit ({}): përsëritni transferimin.
+1062|Kontrolluesi po përdoret nga një program tjetër (softueri i prodhuesit, skedë tjetër): mbylleni dhe provoni sërish.
+1063|Transferimi i pamundur (RX03T): {}
+1064|Kontrolluesi RX#T programohet me sekuenca (cikle komandash), jo me ladder: vizatoni një GRAFCET për të.
+1065|GRAFCET-i ka gabime: korrigjojini para transferimit.
+1066|GRAFCET-i është bosh.
+1067|Nuk ka më vend për «{}»: RX03T ka 8 hyrje (X00 deri X07) dhe 7 dalje (Y00 deri Y06).
+1068|Nuk ka më rele të brendshme të lira (deri në #, B# deri B#).
+1069|RX03T ka vetëm një numërues të brendshëm: GRAFCET-i përdor {} ({}).
+1070|Kalimi #: degëzimet dhe bashkimet DHE (sekuenca të njëkohshme) nuk mbështeten nga RX#T. Bëni GRAFCET të veçantë.
+1071|«{}» komandohet nga dy GRAFCET të ndryshëm: RX03T nuk mund t'i kombinojë veprimet e tyre.
+1072|Vonesa {} u rrumbullakos në {} s (RX03T numëron në të dhjetat e sekondës).
+1073|Hapi X#, kalimi #
+1074|Hapi X{}, veprimi «{}»
+1075|Hapi X#
+1076|kushti mbi hapin {} nuk mbështetet nga RX03T.
+1077|RX03T nuk mund ta testojë gjendjen e daljes «{}». Përdorni një ndryshore të brendshme (M1…).
+1078|ndryshore e panjohur «{}».
+1079|vonesë mbi një hap tjetër ({}), nuk mbështetet nga RX03T.
+1080|krahasimi «i ndryshëm nga» mbi numëruesin nuk mbështetet.
+1081|front në rritje ↑{} në një zgjedhje midis disa kalimeve (ose me një veprim të kushtëzuar), nuk mbështetet nga RX03T.
+1082|front në rënie ↓{} në një zgjedhje midis disa kalimeve (ose me një veprim të kushtëzuar), nuk mbështetet nga RX03T.
+1083|kusht i pambështetur.
+1084|Çdo GRAFCET duhet të ketë vetëm një hap fillestar (u gjetën: {}).
+1085|«{}» nuk është as dalje as ndryshore e brendshme.
+1086|asnjë kalim në dalje, GRAFCET-i ndalet aty.
+1087|«{}» përkthehet si «{}» (pritja e numëruesit).
+1088|Program shumë i madh: duhen {} cikle, RX03T ka 16.
+1089|Cikli {}: {} rreshta, RX03T pranon deri në 150.
+1090|Cikli {}: kërcim jashtë ciklit (rreshti {}).

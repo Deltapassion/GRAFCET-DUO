@@ -6,7 +6,7 @@ from texts import S
 from texts2 import S2
 for _l in S2: S[_l].update(S2[_l])
 DOCS = os.path.abspath(os.path.join(HERE, '..', '..', 'docs'))
-VER = '1.0.0'
+VER = '1.1.0'
 REPO = 'https://github.com/Deltapassion/GRAFCET-DUO'
 ZIP = REPO + '/releases/latest/download/GRAFCET-DUO.zip'
 HTMLDL = REPO + '/releases/latest/download/GRAFCET-DUO.html'

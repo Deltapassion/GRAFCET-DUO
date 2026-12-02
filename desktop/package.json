@@ -2,7 +2,7 @@
   "name": "grafcet-duo",
   "productName": "GRAFCET DUO",
   "version": "1.0.0",
-  "description": "GRAFCET, simulation, parties opératives animées et programmes d'automates (Zelio, OpenPLC, Arduino)",
+  "description": "GRAFCET, ladder, simulation, parties opératives animées, transfert direct vers Arduino, Raspberry Pi Pico et Raspberry Pi, programmes d'automates (Zelio, LOGO!, Millenium, OpenPLC)",
   "homepage": "https://deltapassion.github.io/GRAFCET-DUO/",
   "author": {
     "name": "Jacques Branas",
@@ -28,6 +28,7 @@
     },
     "files": [
       "main.js",
+      "preload.js",
       "icon.png",
       "app/**"
     ],

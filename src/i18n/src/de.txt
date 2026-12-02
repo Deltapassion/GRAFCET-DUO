@@ -745,3 +745,336 @@
 755|Projekt unterstützen
 756|z. B. {}
 757|⏏ Trennen
+758|Hintergrundfarbe (Pastelltöne)
+759|Hintergrundfarbe
+760|🎨 Hell
+761|🎨 Himmelblau
+762|🎨 Wassergrün
+763|🎨 Lavendel
+764|🎨 Pfirsich
+765|🎨 Sand
+766|🎨 Puderrosa
+767|🎨 Minze
+768|🎨 Perlgrau
+769|✎ Direkt in Ladder (KOP) programmieren
+770|Dieses Projekt wird direkt in Ladder programmiert.
+771|Das GRAFCET bleibt erhalten: Sie können jederzeit dorthin zurückkehren.
+772|Zum Ladder-Programm
+773|↩ Zurück zum GRAFCET
+774|Das Programm selbst im Kontaktplan schreiben, ohne GRAFCET
+775|Ladder-Programm
+776|Durch ein Beispiel ersetzen: Start / Stopp mit Selbsthaltung und Zeitglied
+777|Zurück zur Programmierung mit GRAFCET (das Ladder-Programm bleibt erhalten)
+778|Eingabeblatt
+779|Auswahl (Esc)
+780|Waagerechte Verbindung
+781|Senkrechte Verbindung (zur Zeile darunter)
+782|Spule (Schütz)
+783|Negierte Spule
+784|Setzen auf # (SET)
+785|Rücksetzen auf # (RESET)
+786|Stromstoßschalter (schaltet bei jedem Impuls um)
+787|Ansteuerung des Zeitglieds
+788|Rücksetzen des Zeitglieds
+789|Zählen
+790|Zähler zurücksetzen
+791|Radierer: ein Element löschen
+792|Eine Zeile am Ende hinzufügen
+793|＋ Zeile
+794|Programm daneben
+795|✎ Ladder bearbeiten
+796|Schneider SR#A#FU — #-# V AC, # Eingänge # V AC, # Relaisausgänge # A (ohne Display)
+797|Schneider SR#B#BD — # V DC, # Eingänge (IB bis IE: auch analog #-# V), # Relaisausgänge # A
+798|Schneider SR#E#BD — # V DC, # Eingänge (IB bis IG: auch analog #-# V), # Relaisausgänge
+799|Crouzet Millenium # CD# — # V DC, # Eingänge (IB bis IE: auch analog #-# V), # Relaisausgänge # A
+800|Siemens LOGO! #/#RCE — #/# V DC, # Eingänge (I#, I#, I#, I#: auch analog #-# V), # Relaisausgänge # A
+801|L Eingänge
+802|N Sensoren
+803|#-Leiter-Sensoren in #-V-AC-Ausführung
+804|Eingänge # V AC
+805|Eingänge # V DC
+806|Eingänge #/# V DC
+807|auch #-# V
+808|nicht versorgt
+809|{} nicht versorgt: braunen Draht (BN) an +24 V und blauen Draht (BU) an 0 V anschließen.
+810|Aderfarbe
+811|braun
+812|violett
+813|grün-gelb (Schutzleiter)
+814|brauner Draht (BN) an +
+815|blauer Draht (BU) an # V
+816|schwarzer Draht (BK) an einen SPS-Eingang
+817|Direkte Ladder-Programmierung: Kontakt wählen, dann ins Raster klicken.
+818|Auf eine Zelle des Rasters klicken, um das Element zu setzen
+819|die Zeile wird automatisch bis zur Spule verbunden
+820|Werkzeug wählen (Kontakt, Verbindung, Spule), dann ins Raster klicken
+821|eine Zelle anklicken, um sie rechts einzustellen
+822|Senkrechte Verbindung: auf die Zelle LINKS vom Verbindungspunkt klicken (verbindet diese Zeile mit der darunter)
+823|Radierer: ein Element anklicken, um es zu löschen
+824|Simulation: Eingangskontakt anklicken, um ihn zu betätigen (oder die Tasten rechts benutzen). Der Stromfluss wird grün angezeigt.
+825|Zeile #
+826|Zelle #
+827|Leere Zelle. Oben ein Werkzeug wählen (Kontakt, Verbindung), dann die Zelle anklicken.
+828|┤ ├ Schließer
+829|┤/├ Öffner
+830|── Verbindung
+831|Variable
+832|SPS-Adresse
+833|Senkrechte Verbindung rechts der Zelle (zu Zeile #)
+834|Keine Spule. In der Werkzeugleiste eine Spule wählen, dann hier klicken.
+835|Stromstoßschalter (Umschalten)
+836|Ansteuerung des Zeitglieds (TT)
+837|Rücksetzen des Zeitglieds (RT)
+838|Zählen (CC)
+839|Zähler zurücksetzen (RC)
+840|z. B. Motor Start / Stopp
+841|A — Anzugsverzögerung
+842|C — Abfallverzögerung
+843|B — Impuls fester Dauer
+844|L — Blinker
+845|Dauer (s)
+846|Der Kontakt
+847|schließt, wenn die Zeit abgelaufen ist (Typ A).
+848|Vorwahl
+849|CC zählt steigende Flanken; der Kontakt
+850|schließt, wenn der Wert die Vorwahl erreicht; RC setzt auf null zurück.
+851|Senkrechte Verbindung vor der Spule (Spulen parallel zu Zeile #)
+852|Zeilenkommentar
+853|Zeile darüber einfügen
+854|Darunter einfügen
+855|Zelle leeren
+856|Zeile löschen
+857|Tastatur: Pfeile = Auswahl verschieben · Entf = löschen · N / F = Schließer / Öffner · B = Spule.
+858|Kontakt ohne Variable
+859|Spule ohne Variable
+860|ungültiger Variablenname „{}“
+861|Spule {} ist mit keinem Kontakt verbunden
+862|Spule in # Zeilen geschrieben: nur die letzte zählt (S / R verwenden oder Kontakte parallel schalten)
+863|Zeitglied ohne Ansteuerspule TT
+864|Zähler ohne Zählspule CC
+865|Nicht genug Klemmen an diesem Modell für: {}
+866|Dieses Projekt wird direkt im Kontaktplan programmiert, wie in Zelio Soft, Crouzet Soft oder LOGO! Soft Comfort.
+867|✓ Programm schlüssig
+868|Kontakte
+869|Schließer (NO)
+870|Öffner (NC, auf dem Zelio in Kleinbuchstaben geschrieben).
+871|Verbindungen
+872|waagerecht, um die Zellen zu verbinden; senkrecht für Parallelschaltung (ODER) mit der Zeile darunter.
+873|Spulen
+874|Schütz
+875|setzen auf # / auf #
+876|Stromstoßschalter.
+877|(Ansteuerung) und Kontakt
+878|mit gleichem Namen.
+879|zählt
+880|setzt auf null zurück, Kontakt
+881|= Vorwahl erreicht.
+882|Variablen
+883|Ein nur als Kontakt verwendeter Name ist ein Eingang; eine Spule ist ein Ausgang (M#, B#… = Merker). Sie können die SPS-Adressen direkt schreiben (I#, Q#, M#).
+884|Die SPS arbeitet die Zeilen in jedem Zyklus von oben nach unten ab.
+885|Spulengleichungen (in Programmreihenfolge)
+886|Funktionsbausteine
+887|Vorwahl #
+888|Ladder-Programm mit den SPS-Adressen. Ein Öffner (NC) wird kleingeschrieben (z. B. i#). │ = senkrechte Verbindung.
+889|Arduino-Sketch: in der Arduino-IDE öffnen und hochladen. Er sendet den Programmzustand über die serielle Schnittstelle zur Überwachung.
+890|SPS-Adresse
+891|Sollwert #s
+892|Sollwert #ms
+893|Sollwert #min
+894|Zählen, Vorwahl #
+895|Zeilenweise Eingabe (SPS-Adressen)
+896|Eingabeblatt {}
+897|Vorgehen in {}
+898|Neues Programm anlegen, Modultyp und Sprache wählen
+899|Die Zeilen eingeben
+900|mit denselben Verbindungen. Ein Öffner wird kleingeschrieben (i#, m#…).
+901|Zeitglieder und Zähler einstellen (Tabelle oben).
+902|und mit der Simulation von GRAFCET DUO vergleichen.
+903|Programm in das Modul übertragen, dann in den Modus wechseln:
+904|Hinweise
+905|Typ A
+906|Typ B
+907|Typ C
+908|Typ L
+909|Dieses Projekt auf direkte Ladder-Programmierung umstellen? Das GRAFCET bleibt erhalten: Sie können zurückkehren.
+910|Das Ladder-Programm durch das Beispiel ersetzen?
+911|⚠ Die Telegramme passen nicht zu diesem Programm: den aus diesem Ladder erzeugten Sketch hochladen.
+912|Start / Stopp mit Selbsthaltung
+913|Der Plan unten verwendet die Zelio-Notation: In LOGO! Soft Comfort (KOP / LAD) bleiben die M-Bits M#, M#…, das Zeitglied TT# / T# wird zum Baustein „Einschaltverzögerung“ T#.
+914|RUN
+915|Induktiver Sensor, #-Leiter (BN +, BU −, BK Ausgang)
+916|Kapazitiver Sensor, #-Leiter (BN +, BU −, BK Ausgang)
+917|Lichtschranke / Lichttaster, #-Leiter (BN +, BU −, BK Ausgang)
+918|Bewegungsmelder, #-Leiter (BN +, BU −, BK Ausgang)
+919|Ultraschallsensor, #-Leiter (BN +, BU −, BK Ausgang)
+920|automatisch (Farbe des #-Leiter-Sensors)
+921|Ein #-Leiter-Sensor enthält Elektronik: Er muss versorgt sein (braun an +, blau an # V), um zu schalten. Sein Ausgang (schwarz) legt + an den Eingang, wenn er erkennt: Seine orange LED leuchtet.
+922|Schließer (NO),
+923|Zeitglied # s nach dem Einschalten
+924|Meldeleuchte: Motor läuft seit # s
+925|SPS
+926|Modell
+927|SPS entfernen
+928|Es ist dasselbe Modell wie in der Registerkarte
+929|Programm und Verdrahtung bleiben stimmig. Eingänge mit Tastern und Sensoren verbinden, Relaisausgänge mit Spulen und Meldeleuchten.
+930|Programm und Verdrahtung bleiben stimmig. NPN-Eingänge: Ein Kontakt verbindet X mit XCOM (# V). Transistorausgänge: Die Last liegt zwischen + und Y, YCOM an # V (nur Gleichstrom).
+931|SPS des Projekts: {} (gleiches Modell in der Registerkarte Zuordnung). Prüfen Sie die Drähte an ihren Klemmen.
+932|SPS RX#T (#-# V DC, Adressen wie Mitsubishi FX) — # NPN-Eingänge X# bis X# (Bezug XCOM), # Transistorausgänge Y# bis Y# (Bezug YCOM)
+933|NPN-Eingänge: Kontakt zwischen X und XCOM (# V)
+934|NPN-Transistorausgänge: Last zwischen + und Y, YCOM an # V
+935|+# V Sensoren
+936|# V Eingänge (XCOM)
+937|NPN-Sensoren
+938|+# V Lasten
+939|Spule # V ⎓
+940|Magnetventil # V ⎓
+941|Meldeleuchte # V ⎓
+942|Klingel # V ⎓
+943|Transistorausgänge: nur Gleichstromlasten (keine # V)
+944|Polarität beachten.
+945|ein Draht an der Versorgung (+ oder # V)
+946|der andere Draht an einen SPS-Eingang
+947|{} nicht versorgt: Ein 2-Leiter-Sensor wird in Reihe mit dem Eingang geschaltet (zwischen + und dem SPS-Eingang).
+948|Eingabeblatt RX#T (Software des Herstellers)
+949|Vorgehen in RX#T (Software des Herstellers)
+950|#. Vorgehen in RX#T (Software des Herstellers)
+951|Eingänge X#…, Ausgänge Y#… und M-Bits wie an der SPS; Zeitglieder und Zähler an die Schreibweise ihrer Software anpassen (wie Mitsubishi FX: T# K# = # s).
+952|Induktiver Sensor, #-Leiter (BN, BU: in Reihe mit dem Eingang)
+953|Kapazitiver Sensor, #-Leiter (BN, BU: in Reihe mit dem Eingang)
+954|Ein #-Leiter-Sensor wird wie ein Taster in Reihe mit dem Eingang geschaltet: Er wird über den SPS-Eingang versorgt. Brauner Draht (BN) auf der +-Seite, blauer Draht (BU) auf der #-V-Seite. Seine orange LED leuchtet, wenn er erkennt.
+955|Überwachung: Der Zustand der Eingänge, Ausgänge und des Stromflusses kommt vom Arduino (alle # ms).
+956|Pin #
+957|Der Port wird bereits von einem anderen Programm benutzt: Seriellen Monitor der Arduino-IDE schließen (und jeden anderen verbundenen GRAFCET-DUO-Tab) oder das USB-Kabel aus- und wieder einstecken, dann erneut auf „Verbinden“ klicken.
+958|Kein Port gewählt: Auf „Verbinden“ klicken und den Port des Arduino wählen (zum Beispiel COM#).
+959|Rückgängig
+960|Wiederholen
+961|Die Adressen werden automatisch vergeben. Sie können eine SPS-Adresse vorgeben (z. B.
+962|), eine OpenPLC-Adresse, einen Arduino-Pin oder eine GPIO-Nummer des Raspberry Pi / Pico, passend zu Ihrer Verdrahtung.
+963|Raspberry-Pi-Netzteil # V ∼ / # V ⎓ # A (Pi #) oder # A (Pi #), USB-C-Stecker
+964|Raspberry-Netzteil (USB-C)
+965|Netzteil # V (Hohlstecker)
+966|Steckernetzteil # V ∼ / # V ⎓ # A, Hohlstecker # × # mm (Mitte +) — Arduino Uno
+967|Schließen Sie den Arduino (Uno oder Nano) per USB an und klicken Sie auf „Übertragen“: Das Programm wird übersetzt und direkt gesendet, danach startet die Überwachung von selbst. „Verbinden“ genügt, wenn das Programm schon im Arduino ist (Chrome oder Edge).
+968|Schließen Sie den Raspberry Pi Pico (mit MicroPython) per USB an und klicken Sie auf „Übertragen“: Das Programm wird in MicroPython übersetzt, im Pico gespeichert (main.py) und die Überwachung startet. „Verbinden“ genügt, wenn das Programm schon im Pico ist.
+969|Board
+970|Programmierbare Boards
+971|USB-Ladegerät # V ∼ / # V ⎓, Kabel USB-A → USB-B — Arduino Uno
+972|USB-Ladegerät # V ∼ / # V ⎓, Kabel USB-A → Micro-USB — Raspberry Pi Pico, Arduino Nano
+973|Ladegerät # V (USB-B)
+974|Ladegerät # V (Micro-USB)
+975|Ziele: Steuerungen Zelio Logic, Crouzet Millenium, Siemens LOGO! und RX#T (Kontaktplan mit geführtem Eingabeblatt), OpenPLC (strukturierter Text IEC #-#), Arduino Uno / Nano, Raspberry Pi Pico und Raspberry Pi (direkte Übertragung per USB und Echtzeit-Überwachung).
+976|Ein neues Programm direkt im Kontaktplan (Ladder) beginnen, ohne GRAFCET
+977|Akzentfarbe (aktiver Reiter, Hauptschaltflächen)
+978|Ursprüngliche Farben
+979|Farben der Oberfläche
+980|Farben von Menüs, Reitern und Schaltflächen
+981|🎨 Farben
+982|Obere Menüleiste
+983|Reiter und Schaltflächen der zweiten Zeile
+984|Hintergrund der zweiten Zeile
+985|Schaltflächen
+986|Das Programm an Arduino, Raspberry Pi Pico oder Raspberry Pi senden und live verfolgen
+987|📡 Übertragung / Überwachung
+988|Druckbares Blatt zur Eingabe des Programms in der Steuerungssoftware (Zelio Soft, LOGO! Soft, Millenium…)
+989|Die Arduino-Software ist nicht nötig: Die Schaltfläche „Übertragen“ übersetzt dieses Programm und sendet es per USB-Kabel direkt an den Arduino Uno oder Nano, danach startet die Überwachung. Der Sketch unten bleibt verfügbar, um den Code zu studieren oder in der Arduino-IDE zu ändern.
+990|Ladder (Text)
+991|Diese Version nicht mehr anbieten
+992|Neuerungen
+993|Später
+994|ist verfügbar (Sie haben #.#).
+995|GP-Nummer des Raspberry Pi Pico
+996|GPIO-Nummer (BCM) des Raspberry Pi
+997|GPIO-Nummern (BCM) · max. # V
+998|MicroPython-Programm für den Raspberry Pi Pico (MicroPython muss einmal auf dem Pico installiert werden: .uf#-Datei von micropython.org auf das Laufwerk RPI-RP# ziehen). Die Schaltfläche „Übertragen“ speichert es per USB-Kabel als main.py im Pico; danach startet es bei jedem Einschalten von selbst.
+999|Python-Programm für den Raspberry Pi (Bibliothek gpiozero, unter Raspberry Pi OS bereits installiert). Mit GRAFCET DUO auf dem Raspberry Pi speichert und startet die Schaltfläche „Übertragen“ es direkt, mit Überwachung.
+1000|Raspberry Pi (dieser)
+1001|Raspberry Pi # / # (#-poliger GPIO-Stecker)
+1002|Übersetzt dieses Programm für das gewählte Board und sendet es direkt, ohne andere Software
+1003|Hohlstecker # × # (Mitte +)
+1004|✎ Direkt in Ladder
+1005|⬇ Übertragen
+1006|🔄 Nach Updates suchen
+1007|🔌 Verbinden
+1008|Vorbereitung…
+1009|Arduino wird neu gestartet…
+1010|Schreiben # / #
+1011|Prüfung # / #
+1012|Übertragung abgeschlossen
+1013|Laufendes Programm wird gestoppt…
+1014|main.py wird geschrieben # / #
+1015|✔ Programm übertragen (# Byte). Überwachung startet…
+1016|✔ Programm übertragen. Überwachung startet…
+1017|Kein Anschluss gewählt: Klicken Sie auf „Übertragen“ und wählen Sie den Anschluss des Boards (z. B. COM#).
+1018|Der Anschluss wird bereits von einem anderen Programm verwendet: Schließen Sie den seriellen Monitor (Arduino-IDE, Thonny…) und jeden anderen verbundenen GRAFCET-DUO-Tab und versuchen Sie es erneut.
+1019|Der Arduino antwortet nicht auf die Übertragung: Prüfen Sie das USB-Kabel und den gewählten Anschluss. Nur Arduino Uno und Nano (ATmega#P) werden unterstützt; bei einem Nano wird auch der alte Bootloader (# Baud) versucht. Board ab- und wieder anstecken und erneut versuchen.
+1020|Der Pico antwortet nicht: Prüfen Sie, ob MicroPython installiert ist (.uf#-Datei von micropython.org auf das Laufwerk RPI-RP# gezogen) und der richtige Anschluss gewählt ist, und versuchen Sie es erneut.
+1021|Prüffehler nach dem Schreiben: Übertragung wiederholen (USB-Kabel zu lang oder minderwertig?).
+1022|Die GRAFCET-DUO-Laufzeit ist im Arduino, aber ohne Programm: Klicken Sie auf „Übertragen“.
+1023|⚠ Das Programm im Board entspricht nicht der aktuellen Zeichnung (seit der Übertragung geändert?): Klicken Sie auf „Übertragen“
+1024|Verbunden
+1025|Datenrahmen empfangen um #:#:#
+1026|Verbunden. Warten auf Datenrahmen…
+1027|Getrennt.
+1028|⚠ Die Datenrahmen passen nicht zu diesem Programm: Klicken Sie auf „Übertragen“, um diesen Kontaktplan ins Board zu senden.
+1029|⚠ Die Datenrahmen passen nicht zu diesem GRAFCET: Klicken Sie auf „Übertragen“, um diese Zeichnung ins Board zu senden.
+1030|Klicken Sie auf „Übertragen“: Das Programm wird in Python übersetzt und auf diesem Raspberry Pi (GPIO-Pins) gestartet, mit Überwachung.
+1031|Der Raspberry Pi wird mit GRAFCET DUO programmiert, das auf dem Raspberry Pi selbst installiert ist (Linux-ARM-#-Bit-Version).
+1032|Dieses Programm bei jedem Start des Raspberry Pi neu starten (auch ohne GRAFCET DUO)
+1033|⏹ Programm stoppen
+1034|Programm gestoppt.
+1035|Das Programm startet beim Hochfahren des Raspberry Pi.
+1036|Autostart deaktiviert.
+1037|Suche…
+1038|✔ Sie haben die neueste Version (#.#).
+1039|Version #.# verfügbar.
+1040|Suche nicht möglich (keine Internetverbindung?).
+1041|Übertragung und Überwachung: Der Zustand kommt in Echtzeit vom Board (Arduino, Pico oder Raspberry Pi).
+1042|Dieser Browser unterstützt die serielle Schnittstelle (Web Serial) nicht. Öffnen Sie GRAFCET DUO in Chrome oder Edge oder nutzen Sie die installierte Version (Windows, Mac, Linux).
+1043|Das Programm enthält Fehler: Beheben Sie sie vor der Übertragung.
+1044|Die Pins # und # dienen der USB-Verbindung: Wählen Sie einen anderen Pin.
+1045|Python (Raspberry Pi)
+1046|MicroPython (Pico)
+1047|RX#T-Steuerung
+1048|Programm für die RX#T-Steuerung, übersetzt in Befehlsschleifen (Loop_#, Loop_#…). Die Schaltfläche „Übertragen“ sendet es direkt über das USB-Kabel, bei ausgeschalteten # V: während der Übertragung wird die Steuerung über USB versorgt. Danach das USB-Kabel abziehen und die # V einschalten: das Programm startet (die Steuerung arbeitet nicht, solange USB angeschlossen ist).
+1049|💾 .mrx-Datei speichern
+1050|Datei zum Öffnen in der Software des Herstellers (Controller Editor), um sie zu prüfen, zu ändern oder mit dessen Werkzeug (RXSPC downloader) zu übertragen.
+1051|Um die Adressen selbst zu wählen (X# bis X#, Y# bis Y#), wählen Sie im Reiter Zuordnung das Modell „RX#T-Steuerung“ und tragen Sie die Adressen in der Spalte SPS ein. Sonst werden sie der Reihe nach vergeben.
+1052|💾 .mrx-Datei
+1053|RX#T-Steuerung: die # V ausschalten, das USB-Kabel anschließen (die Steuerung wird dann über USB versorgt), auf „Übertragen“ klicken (Chrome, Edge oder installierte Version) und „Rx-PLC“ wählen. Danach USB abziehen und die # V einschalten, um das Programm zu starten. Keine Überwachung: die RX#T meldet den Zustand ihrer Ein- und Ausgänge nicht.
+1054|Suche nach der RX#T-Steuerung…
+1055|Steuerungsinformationen werden gelesen…
+1056|Senden # / #
+1057|Programm in die RX#T-Steuerung übertragen: # Schleife(n). Ziehen Sie jetzt das USB-Kabel ab und schalten Sie dann die # V ein: das Programm startet.
+1058|Dieser Browser unterstützt keine USB-HID-Geräte (WebHID). Öffnen Sie GRAFCET DUO in Chrome oder Edge oder verwenden Sie die installierte Version (Windows, Mac, Linux).
+1059|RX#T-Steuerung nicht gewählt oder nicht erkannt. Prüfen Sie das USB-Kabel (es muss ein Datenkabel sein: manche Kabel laden nur; ein Arduino-Kabel funktioniert). Schließen Sie es bei ausgeschalteten # V an: die Steuerung erscheint dann als „Rx-PLC“. Dann erneut versuchen.
+1060|Die Steuerung antwortet nicht. Die # V ausschalten, das USB-Kabel abziehen und wieder anschließen, dann erneut versuchen (während der Übertragung wird die Steuerung nur über USB versorgt). Schließen Sie auch die Software des Herstellers, falls sie geöffnet ist.
+1061|Die Steuerung hat beim Senden ein Paket abgelehnt ({}): starten Sie die Übertragung erneut.
+1062|Die Steuerung wird bereits von einem anderen Programm verwendet (Software des Herstellers, anderer Tab): schließen Sie es und versuchen Sie es erneut.
+1063|Übertragung nicht möglich (RX03T): {}
+1064|Die RX#T-Steuerung wird in Abläufen (Befehlsschleifen) programmiert, nicht in Kontaktplan: zeichnen Sie dafür einen GRAFCET.
+1065|Der GRAFCET enthält Fehler: beheben Sie sie vor der Übertragung.
+1066|Der GRAFCET ist leer.
+1067|Kein Platz mehr für „{}“: die RX03T hat 8 Eingänge (X00 bis X07) und 7 Ausgänge (Y00 bis Y06).
+1068|Keine freien internen Relais mehr (höchstens #, B# bis B#).
+1069|Die RX03T hat nur einen internen Zähler: der GRAFCET verwendet {} ({}).
+1070|Transition #: UND-Verzweigungen und -Zusammenführungen (gleichzeitige Abläufe) werden von der RX#T nicht unterstützt. Erstellen Sie getrennte GRAFCETs.
+1071|„{}“ wird von zwei verschiedenen GRAFCETs gesteuert: die RX03T kann ihre Aktionen nicht kombinieren.
+1072|Zeitglied {} auf {} s gerundet (die RX03T zählt in Zehntelsekunden).
+1073|Schritt X#, Transition #
+1074|Schritt X{}, Aktion „{}“
+1075|Schritt X#
+1076|die Bedingung auf Schritt {} wird von der RX03T nicht unterstützt.
+1077|die RX03T kann den Zustand des Ausgangs „{}“ nicht abfragen. Verwenden Sie eine interne Variable (M1…).
+1078|unbekannte Variable „{}“.
+1079|Zeitglied auf einem anderen Schritt ({}), von der RX03T nicht unterstützt.
+1080|der Vergleich „ungleich“ auf den Zähler wird nicht unterstützt.
+1081|steigende Flanke ↑{} in einer Auswahl zwischen mehreren Transitionen (oder mit einer bedingten Aktion), von der RX03T nicht unterstützt.
+1082|fallende Flanke ↓{} in einer Auswahl zwischen mehreren Transitionen (oder mit einer bedingten Aktion), von der RX03T nicht unterstützt.
+1083|Bedingung nicht unterstützt.
+1084|Jeder GRAFCET muss genau einen Anfangsschritt haben (gefunden: {}).
+1085|„{}“ ist weder ein Ausgang noch eine interne Variable.
+1086|keine abgehende Transition, der GRAFCET bleibt dort stehen.
+1087|„{}“ wird als „{}“ übersetzt (Warten auf den Zähler).
+1088|Programm zu groß: {} Schleifen nötig, die RX03T hat 16.
+1089|Schleife {}: {} Zeilen, die RX03T erlaubt höchstens 150.
+1090|Schleife {}: Sprung außerhalb der Schleife (Zeile {}).

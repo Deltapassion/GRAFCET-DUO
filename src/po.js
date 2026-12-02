@@ -1224,9 +1224,9 @@ var PO = (function () {
       '<button id="poLoad">Charger le système</button><button id="poLoadG">Système + GRAFCET corrigé</button>' +
       '<button id="poExpSuj" title="Enregistre la partie opérative, le fonctionnement et l\'affectation, sans le GRAFCET ni le schéma : à donner aux élèves (Ouvrir sur l\'autre PC)">📤 Exporter le sujet élève</button>' +
       '<span class="sep"></span><label>Ajouter <select id="poAdd"><option value="">— appareil —</option>' + Object.keys(cats).map((c) => '<optgroup label="' + esc(c) + '">' + cats[c].map((k) => '<option value="' + k + '">' + esc(addLabel(k)) + '</option>').join('') + '</optgroup>').join('') + '</select></label>' +
-      '<span class="sp"></span><label class="chk2"><input type="checkbox" id="poGraf"> GRAFCET à côté</label></div>' +
+      '<span class="sp"></span><label class="chk2"><input type="checkbox" id="poGraf"> <span class="gl-g">GRAFCET à côté</span><span class="gl-l">Programme à côté</span></label></div>' +
       '<div id="poSujet" class="posujet"></div>' +
-      '<div class="posplit"><div class="poscene"><svg id="poSvg" xmlns="http://www.w3.org/2000/svg"></svg><div id="poHint"></div></div><div class="pograf"><div class="pograf-h"><span>GRAFCET</span><button id="poEditGraf">✎ Modifier le GRAFCET</button></div><svg id="poGrafSvg" xmlns="http://www.w3.org/2000/svg"></svg></div></div>';
+      '<div class="posplit"><div class="poscene"><svg id="poSvg" xmlns="http://www.w3.org/2000/svg"></svg><div id="poHint"></div></div><div class="pograf"><div class="pograf-h"><span><b class="gl-g">GRAFCET</b><b class="gl-l">LADDER</b></span><button id="poEditGraf"><i class="gl-g">✎ Modifier le GRAFCET</i><i class="gl-l">✎ Modifier le ladder</i></button></div><svg id="poGrafSvg" xmlns="http://www.w3.org/2000/svg"></svg></div></div>';
     document.getElementById('poLoad').onclick = () => { const k = document.getElementById('poPreset').value; if (k) loadPreset(k, false); else api.flash('Choisissez d\'abord un système.'); };
     document.getElementById('poExpSuj').onclick = () => api.exportSujet();
     document.getElementById('poLoadG').onclick = () => { const k = document.getElementById('poPreset').value; if (k) loadPreset(k, true); else api.flash('Choisissez d\'abord un système.'); };

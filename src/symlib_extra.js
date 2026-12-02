@@ -23,6 +23,41 @@ const EXTRA_SYMBOLS = {
     b: '<path d="M0 10 H14 M26 10 H40 M26 10 L12 17"/><path d="M19 14 V24" stroke-dasharray="2 2"/><rect x="13" y="24" width="12" height="11"/><text x="19" y="32.6" font-size="8" fill="CC" stroke="none" text-anchor="middle">θ</text>' },
   ultrason: { n: 'Détecteur à ultrasons (3 fils)', c: 'Capteurs', w: 40, h: 40, p: [[0, 10], [40, 10]], three: true,
     b: '<path d="M0 10 H14 M26 10 H40 M26 10 L12 17"/><path d="M19 14 V23" stroke-dasharray="2 2"/><path d="M19 23 L26 30 L19 37 L12 30 Z"/><path d="M15 27.5 q1.5 2.5 0 5 M17.8 26.5 q2 3.5 0 7 M20.6 25.5 q2.5 4.5 0 9" stroke-width="0.8"/>' },
+  ind3: { n: 'Détecteur inductif 3 fils (BN +, BU −, BK sortie)', c: 'Capteurs', w: 50, h: 60, p: [[14, 0], [40, 0], [14, 60]], pn: 'BN BU BK', s3: true,
+    b: '<path d="M14 0 V10" stroke="#8b5a2b" stroke-width="1.8"/><path d="M40 0 V10" stroke="#2563eb" stroke-width="1.8"/><path d="M14 50 V60" stroke-width="1.8"/>' +
+      '<rect x="2" y="10" width="46" height="40" rx="2"/><path d="M14 10 V20 M14 36 V50 M14 36 L7 22"/><path d="M11 29 H25" stroke-dasharray="2 2" stroke-width="1"/><path d="M33 22 L41 30 L33 38 L25 30 Z"/>' +
+      '<circle cx="42" cy="16" r="2.6" fill="LEDF" stroke-width="0.9"/><text x="9" y="7" font-size="7" fill="#8b5a2b" stroke="none" text-anchor="middle">+</text><text x="45" y="7" font-size="8" fill="#2563eb" stroke="none" text-anchor="middle">−</text>' +
+      '<path d="M29.5 30 q0.9 -1.8 1.8 0 t1.8 0 t1.8 0" stroke-width="0.9"/>' },
+  cap3: { n: 'Détecteur capacitif 3 fils (BN +, BU −, BK sortie)', c: 'Capteurs', w: 50, h: 60, p: [[14, 0], [40, 0], [14, 60]], pn: 'BN BU BK', s3: true,
+    b: '<path d="M14 0 V10" stroke="#8b5a2b" stroke-width="1.8"/><path d="M40 0 V10" stroke="#2563eb" stroke-width="1.8"/><path d="M14 50 V60" stroke-width="1.8"/>' +
+      '<rect x="2" y="10" width="46" height="40" rx="2"/><path d="M14 10 V20 M14 36 V50 M14 36 L7 22"/><path d="M11 29 H25" stroke-dasharray="2 2" stroke-width="1"/><path d="M33 22 L41 30 L33 38 L25 30 Z"/>' +
+      '<circle cx="42" cy="16" r="2.6" fill="LEDF" stroke-width="0.9"/><text x="9" y="7" font-size="7" fill="#8b5a2b" stroke="none" text-anchor="middle">+</text><text x="45" y="7" font-size="8" fill="#2563eb" stroke="none" text-anchor="middle">−</text>' +
+      '<path d="M31.5 26.5 V33.5 M34.5 26.5 V33.5" stroke-width="1"/>' },
+  photo3: { n: 'Détecteur photoélectrique 3 fils (BN +, BU −, BK sortie)', c: 'Capteurs', w: 50, h: 60, p: [[14, 0], [40, 0], [14, 60]], pn: 'BN BU BK', s3: true,
+    b: '<path d="M14 0 V10" stroke="#8b5a2b" stroke-width="1.8"/><path d="M40 0 V10" stroke="#2563eb" stroke-width="1.8"/><path d="M14 50 V60" stroke-width="1.8"/>' +
+      '<rect x="2" y="10" width="46" height="40" rx="2"/><path d="M14 10 V20 M14 36 V50 M14 36 L7 22"/><path d="M11 29 H25" stroke-dasharray="2 2" stroke-width="1"/><path d="M33 22 L41 30 L33 38 L25 30 Z"/>' +
+      '<circle cx="42" cy="16" r="2.6" fill="LEDF" stroke-width="0.9"/><text x="9" y="7" font-size="7" fill="#8b5a2b" stroke="none" text-anchor="middle">+</text><text x="45" y="7" font-size="8" fill="#2563eb" stroke="none" text-anchor="middle">−</text>' +
+      '<path d="M30 33 L36 27 M33.5 27 H36 V29.5" stroke-width="0.9"/>' },
+  pir3: { n: 'Détecteur de mouvement 3 fils (BN +, BU −, BK sortie)', c: 'Capteurs', w: 50, h: 60, p: [[14, 0], [40, 0], [14, 60]], pn: 'BN BU BK', s3: true,
+    b: '<path d="M14 0 V10" stroke="#8b5a2b" stroke-width="1.8"/><path d="M40 0 V10" stroke="#2563eb" stroke-width="1.8"/><path d="M14 50 V60" stroke-width="1.8"/>' +
+      '<rect x="2" y="10" width="46" height="40" rx="2"/><path d="M14 10 V20 M14 36 V50 M14 36 L7 22"/><path d="M11 29 H25" stroke-dasharray="2 2" stroke-width="1"/><path d="M33 22 L41 30 L33 38 L25 30 Z"/>' +
+      '<circle cx="42" cy="16" r="2.6" fill="LEDF" stroke-width="0.9"/><text x="9" y="7" font-size="7" fill="#8b5a2b" stroke="none" text-anchor="middle">+</text><text x="45" y="7" font-size="8" fill="#2563eb" stroke="none" text-anchor="middle">−</text>' +
+      '<path d="M31 27.5 a3 3 0 0 1 0 5 M33.2 26 a5 5 0 0 1 0 8" stroke-width="0.9"/>' },
+  us3: { n: 'Détecteur à ultrasons 3 fils (BN +, BU −, BK sortie)', c: 'Capteurs', w: 50, h: 60, p: [[14, 0], [40, 0], [14, 60]], pn: 'BN BU BK', s3: true,
+    b: '<path d="M14 0 V10" stroke="#8b5a2b" stroke-width="1.8"/><path d="M40 0 V10" stroke="#2563eb" stroke-width="1.8"/><path d="M14 50 V60" stroke-width="1.8"/>' +
+      '<rect x="2" y="10" width="46" height="40" rx="2"/><path d="M14 10 V20 M14 36 V50 M14 36 L7 22"/><path d="M11 29 H25" stroke-dasharray="2 2" stroke-width="1"/><path d="M33 22 L41 30 L33 38 L25 30 Z"/>' +
+      '<circle cx="42" cy="16" r="2.6" fill="LEDF" stroke-width="0.9"/><text x="9" y="7" font-size="7" fill="#8b5a2b" stroke="none" text-anchor="middle">+</text><text x="45" y="7" font-size="8" fill="#2563eb" stroke="none" text-anchor="middle">−</text>' +
+      '<path d="M30 28 q1 2 0 4 M32.4 27 q1.6 3 0 6 M34.8 26 q2 4 0 8" stroke-width="0.8"/>' },
+  ind2: { n: 'Détecteur inductif 2 fils (BN, BU : en série avec l\'entrée)', c: 'Capteurs', w: 50, h: 60, p: [[14, 0], [14, 60]], pn: 'BN BU', s2: true,
+    b: '<path d="M14 0 V10" stroke="#8b5a2b" stroke-width="1.8"/><path d="M14 50 V60" stroke="#2563eb" stroke-width="1.8"/>' +
+      '<rect x="2" y="10" width="46" height="40" rx="2"/><path d="M14 10 V20 M14 36 V50 M14 36 L7 22"/><path d="M11 29 H25" stroke-dasharray="2 2" stroke-width="1"/><path d="M33 22 L41 30 L33 38 L25 30 Z"/>' +
+      '<circle cx="42" cy="16" r="2.6" fill="LEDF" stroke-width="0.9"/>' +
+      '<path d="M29.5 30 q0.9 -1.8 1.8 0 t1.8 0 t1.8 0" stroke-width="0.9"/>' },
+  cap2: { n: 'Détecteur capacitif 2 fils (BN, BU : en série avec l\'entrée)', c: 'Capteurs', w: 50, h: 60, p: [[14, 0], [14, 60]], pn: 'BN BU', s2: true,
+    b: '<path d="M14 0 V10" stroke="#8b5a2b" stroke-width="1.8"/><path d="M14 50 V60" stroke="#2563eb" stroke-width="1.8"/>' +
+      '<rect x="2" y="10" width="46" height="40" rx="2"/><path d="M14 10 V20 M14 36 V50 M14 36 L7 22"/><path d="M11 29 H25" stroke-dasharray="2 2" stroke-width="1"/><path d="M33 22 L41 30 L33 38 L25 30 Z"/>' +
+      '<circle cx="42" cy="16" r="2.6" fill="LEDF" stroke-width="0.9"/>' +
+      '<path d="M31.5 26.5 V33.5 M34.5 26.5 V33.5" stroke-width="1"/>' },
   ev_bobine: { n: 'Bobine d\'électrovanne / de distributeur (Y)', c: 'Capteurs', w: 40, h: 20, p: [[0, 10], [40, 10]],
     b: '<path d="M0 10 H15 M25 10 H40"/><rect x="15" y="1" width="10" height="18"/><path d="M15 19 L25 1" stroke-width="0.9"/>' },
   inter_maintenu: { n: 'Commutateur / interrupteur à accrochage', c: 'Capteurs', w: 40, h: 40, p: [[0, 10], [40, 10]],

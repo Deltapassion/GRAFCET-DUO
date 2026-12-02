@@ -21,20 +21,21 @@ var Schema = (function () {
   };
   let S = {};
   const CATS = [
-    ['Automate', ['plc']],
-    ['Alimentation', ['pot', 'alim_g1', 'transfo_v', 'transfo_cmd', 'source_ac', 'source_dc']],
+    ['Automates', ['plc:SR2A101FU', 'plc:SR2B121BD', 'plc:SR2E201BD', 'plc:CD12', 'plc:CD20', 'plc:LOGO1224RCE', 'plc:RX03T']],
+    ['Cartes programmables', ['ard_uno', 'pico', 'rpi']],
+    ['Alimentation', ['pot', 'alim_g1', 'transfo_v', 'transfo_cmd', 'source_ac', 'source_dc', 'alim_9v', 'alim_usbb', 'alim_usbm', 'alim_usbc']],
     ['Protection', ['fusible', 'pia_1', 'pia_fn', 'pia_2', 'ccpf_1', 'ccpf_pn', 'ccpf_2', 'disjoncteur', 'sectionneur', 'disj_moteur', 'relais_therm', 'contact_f_9596']],
     ['Boutons (commande)', ['bp_no', 'bp_nf', 'au', 'inter_maintenu', 'inter_manuel']],
-    ['Capteurs', ['fc_no', 'fc_nf', 'ils', 'ind', 'cap', 'photo', 'pir', 'ultrason', 'flotteur', 'pressostat', 'thermostat']],
+    ['Capteurs', ['fc_no', 'fc_nf', 'ils', 'ind3', 'cap3', 'photo3', 'pir3', 'us3', 'ind2', 'cap2', 'flotteur', 'pressostat', 'thermostat']],
     ['Contacteurs et relais', ['bobine_km', 'bobine', 'contact_nf_6162', 'contact_nf_5152', 'contact_am_1314', 'contact_no_2324', 'contact_no', 'contact_nf', 'contact_tempo', 'verrou_meca']],
     ['Sorties (pré-actionneurs)', ['ev_bobine', 'voyant_marche', 'sonnerie', 'moteur']],
     ['Puissance', ['reseau3', 'moteur3', 'km_puissance', 'rt_puissance', 'km_uni']],
     ['Bornes et liaisons', ['borne', 'borne_seule', 'jonction', 'bornier', 'terre', 'masse']],
   ];
-  const DEF_REP = { bp_no: 'S', bp_nf: 'S', au: 'S', inter_maintenu: 'S', inter_manuel: 'S', fc_no: 'S', fc_nf: 'S', ils: 'B', ind: 'B', cap: 'B', photo: 'B', pir: 'B', ultrason: 'B', flotteur: 'S', pressostat: 'S', thermostat: 'S',
+  const DEF_REP = { bp_no: 'S', bp_nf: 'S', au: 'S', inter_maintenu: 'S', inter_manuel: 'S', fc_no: 'S', fc_nf: 'S', ils: 'B', ind: 'B', cap: 'B', photo: 'B', pir: 'B', ultrason: 'B', ind3: 'B', cap3: 'B', photo3: 'B', pir3: 'B', us3: 'B', ind2: 'B', cap2: 'B', flotteur: 'S', pressostat: 'S', thermostat: 'S',
     bobine_km: 'KM', bobine: 'KA', contact_nf_6162: 'KM', contact_nf_5152: 'KM', contact_am_1314: 'KM', contact_no_2324: 'KM', contact_no: 'KA', contact_nf: 'KA', contact_tempo: 'KA',
     ev_bobine: 'YV', voyant_marche: 'H', sonnerie: 'H', moteur: 'M', fusible: 'F', pia_1: 'Q', pia_fn: 'Q', pia_2: 'Q', ccpf_1: 'Q', ccpf_pn: 'Q', ccpf_2: 'Q', disjoncteur: 'Q', sectionneur: 'Q',
-    disj_moteur: 'Q', relais_therm: 'F', contact_f_9596: 'F', alim_g1: 'G', transfo_v: 'T', transfo_cmd: 'T', moteur3: 'M', km_puissance: 'KM', rt_puissance: 'F', km_uni: 'KM' };
+    disj_moteur: 'Q', relais_therm: 'F', contact_f_9596: 'F', alim_g1: 'G', alim_9v: 'G', alim_usbb: 'G', alim_usbm: 'G', alim_usbc: 'G', ard_uno: 'A', pico: 'A', rpi: 'A', transfo_v: 'T', transfo_cmd: 'T', moteur3: 'M', km_puissance: 'KM', rt_puissance: 'F', km_uni: 'KM' };
 
   // ------------------------------------------------------------------ état
   const ed = { trip: {}, tool: 'select', place: null, rot: 90, mir: false, wire: null, hover: null, view: { x: -40, y: -60, k: 1.6 }, drag: null, showCorr: false, mouse: null };
@@ -44,46 +45,35 @@ var Schema = (function () {
   // ------------------------------------------------------------------ automate réaliste (composant de l'éditeur)
   function plcInfo() {
     const lad = api.ladder(), al = lad.al, c = api.App.comp, model = al.model || {};
-    const ins = model.in ? model.in.slice() : [...new Set(c.inputs.map((n) => al.in[n]).filter((x) => x && x !== '—'))];
-    const outs = model.out ? model.out.slice() : [...new Set(c.outputs.map((n) => al.out[n]).filter((x) => x && x !== '—'))];
+    // modèle générique : au moins 8 entrées et 4 sorties, plus celles utilisées
+    const nat = (a, b) => a.localeCompare(b, 'fr', { numeric: true });
+    const ins = model.in ? model.in.slice() : [...new Set(['I1', 'I2', 'I3', 'I4', 'I5', 'I6', 'I7', 'I8'].concat(c.inputs.map((n) => al.in[n]).filter((x) => x && x !== '—')))].sort(nat);
+    const outs = model.out ? model.out.slice() : [...new Set(['Q1', 'Q2', 'Q3', 'Q4'].concat(c.outputs.map((n) => al.out[n]).filter((x) => x && x !== '—')))].sort(nat);
     const varIn = {}, varOut = {};
     c.inputs.forEach((n) => { if (al.in[n]) varIn[al.in[n]] = n; });
     c.outputs.forEach((n) => { if (al.out[n]) varOut[al.out[n]] = n; });
-    const top = ['+', '−'].concat(ins);
-    const W = Math.max(top.length * 40 + 40, outs.length * 80 + 40, 380), H = 200;
+    const top = Raccord.supPins(model).concat(ins);
+    const bot = Raccord.botPins(model, outs);
+    const W = Math.max(top.length * 40 + 40, bot ? bot.length * 40 + 40 : outs.length * 80 + 40, model.sup === 'rx' ? 560 : 380), H = 200;
     const pins = [], names = [];
     top.forEach((t, i) => { pins.push([40 + i * 40, 0]); names.push(t); });
-    outs.forEach((t, j) => { pins.push([40 + j * 80, H]); names.push(t + ' (1)'); pins.push([80 + j * 80, H]); names.push(t + ' (2)'); });
-    return { model, ins, outs, varIn, varOut, top, W, H, pins, names };
+    if (bot) bot.forEach((q, k) => { pins.push([40 + k * 40, H]); names.push(q.t); });
+    else outs.forEach((t, j) => { pins.push([40 + j * 80, H]); names.push(t + ' (1)'); pins.push([80 + j * 80, H]); names.push(t + ' (2)'); });
+    return { model, ins, outs, bot, varIn, varOut, top, W, H, pins, names };
   }
   function plcSVG(info, probe) {
-    const { model, outs, varIn, varOut, top, W, H } = info;
+    const { model, outs, bot, varIn, varOut, top, W, H } = info;
     const on = (n, isIn) => !!(probe && n && (isIn ? probe.inputs[n] : probe.vals[n]));
-    let s = '<rect x="0" y="8" width="' + W + '" height="' + (H - 16) + '" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.6"/>';
-    s += '<rect x="6" y="14" width="' + (W - 12) + '" height="30" rx="4" fill="#e5e7eb" stroke="#9ca3af"/><rect x="6" y="' + (H - 44) + '" width="' + (W - 12) + '" height="30" rx="4" fill="#e5e7eb" stroke="#9ca3af"/>';
-    const screw = (x, y) => '<circle cx="' + x + '" cy="' + y + '" r="5.5" fill="#d1d5db" stroke="#4b5563"/><path d="M' + (x - 3.2) + ' ' + (y + 3.2) + 'L' + (x + 3.2) + ' ' + (y - 3.2) + '" stroke="#4b5563" stroke-width="1.2"/>';
-    const tx = (x, y, t, sz, o) => '<text x="' + x + '" y="' + y + '" font-size="' + sz + '" font-family="' + FONT + '" fill="' + ((o && o.c) || '#1f2937') + '"' + (o && o.a ? ' text-anchor="' + o.a + '"' : '') + (o && o.b ? ' font-weight="700"' : '') + '>' + esc(t) + '</text>';
-    top.forEach((t, i) => { const x = 40 + i * 40; s += '<path d="M' + x + ' 0 V22" stroke="' + INK + '" stroke-width="1.3"/>' + screw(x, 26) + tx(x, 52, t, 8, { a: 'middle', b: true }); });
-    s += tx(60, 62, '24 V DC', 7, { a: 'middle', c: '#374151' });
-    const lx = 22, ly = 72, lw = Math.min(240, W - 170);
-    s += '<rect x="' + lx + '" y="' + ly + '" width="' + lw + '" height="58" rx="3" fill="#cfe8cf" stroke="#4b5563"/>';
-    const dig = (list, varOf, isIn, y) => { let x = lx + 10; list.forEach((t) => { const n = varOf[t], v = on(n, isIn); if (v) s += '<rect x="' + (x - 1) + '" y="' + (y - 9) + '" width="10" height="12" fill="#1f2937"/>'; s += tx(x + 4, y, t.slice(1), 9, { a: 'middle', b: true, c: v ? '#cfe8cf' : '#1f2937' }); x += 13; }); };
-    dig(info.ins, varIn, true, ly + 17); dig(outs, varOut, false, ly + 51);
-    s += tx(lx + lw - 6, ly + 35, probe ? 'RUN' : 'STOP', 8, { a: 'end', b: true });
-    const bx = lx + lw + 18;
-    s += tx(bx, ly + 6, (model.brand || '') + (model.range ? ' · ' + model.range : ''), 8, { b: true }) + tx(bx, ly + 18, model.ref || '', 8);
-    ['#3b82f6', '#3b82f6', '#3b82f6', '#3b82f6', '#10b981'].forEach((c, i) => { s += '<circle cx="' + (bx + 8 + i * 20) + '" cy="' + (ly + 40) + '" r="6.5" fill="' + c + '" stroke="#1f2937" stroke-width="0.8"/>'; });
-    outs.forEach((t, j) => {
-      const a = 40 + j * 80, b = a + 40, y = H - 26, n = varOut[t], o = on(n, false);
-      s += '<path d="M' + a + ' ' + H + ' V' + (y + 4) + ' M' + b + ' ' + H + ' V' + (y + 4) + '" stroke="' + INK + '" stroke-width="1.3"/>' + screw(a, y) + screw(b, y);
-      const yc = y - 14;
-      s += '<path d="M' + a + ' ' + (y - 6) + ' V' + yc + ' H' + (a + 12) + ' M' + (b - 12) + ' ' + yc + ' H' + b + ' V' + (y - 6) + ' M' + (b - 12) + ' ' + yc + (o ? ' L' + (a + 11) + ' ' + yc : ' L' + (a + 13) + ' ' + (yc - 7)) + '" fill="none" stroke="' + (o ? ON : '#374151') + '" stroke-width="' + (o ? 2 : 1.3) + '"/>';
-      s += tx((a + b) / 2, yc - 9, t, 8, { a: 'middle', b: true });
-    });
-    s += tx(W - 10, 62, 'Sorties relais 8 A (en bas)', 7, { a: 'end', c: '#374151' });
-    return s;
+    let s = '';
+    top.forEach((t, i) => { const x = 40 + i * 40; s += '<path d="M' + x + ' 0 V22" stroke="' + INK + '" stroke-width="1.3"/>'; });
+    if (bot) bot.forEach((q, k) => { const x = 40 + k * 40; s += '<path d="M' + x + ' ' + H + ' V' + (H - 22) + '" stroke="' + INK + '" stroke-width="1.3"/>'; });
+    else outs.forEach((t, j) => { const a = 40 + j * 80, b = a + 40; s += '<path d="M' + a + ' ' + H + ' V' + (H - 22) + ' M' + b + ' ' + H + ' V' + (H - 22) + '" stroke="' + INK + '" stroke-width="1.3"/>'; });
+    return s + '<g transform="translate(0,8)">' + Raccord.face(model, W, H - 16, {
+      top: top.map((t, i) => ({ x: 40 + i * 40, t })), outs: bot ? [] : outs.map((t, j) => ({ a: 40 + j * 80, b: 80 + j * 80, t, on: on(varOut[t], false) })),
+      bot: bot ? bot.map((q, k) => ({ x: 40 + k * 40, t: q.t, com: q.com, on: !q.com && on(varOut[q.t], false) })) : null,
+      ins: info.ins, inOn: (t) => on(varIn[t], true), outOn: (t) => on(varOut[t], false), run: !!probe,
+    }) + '</g>';
   }
-
   // ------------------------------------------------------------------ géométrie
   function symOf(it) { return it.s === 'plc' ? null : S[it.s]; }
   function tf(it, x, y) {
@@ -123,7 +113,58 @@ var Schema = (function () {
   function tripContacts(rep, on) {
     sch().items.forEach((x) => { const sy = S[x.s]; if (x.rep === rep && !isTherm(x) && sy && isContact(sy.b) && x.v) api.pressInput(x.v, on, isNF(sy.b)); });
   }
+  // ------------------------------------------------------------------ réseau électrique : qui est relié à quoi (fils, jonctions, protections)
+  const PASS = { fusible: [[0, 1]], pia_1: [[0, 1]], ccpf_1: [[0, 1]], disjoncteur: [[0, 1]], sectionneur: [[0, 1]], borne_seule: [[0, 1]], pia_fn: [[0, 2], [1, 3]], pia_2: [[0, 2], [1, 3]], ccpf_pn: [[0, 2], [1, 3]], ccpf_2: [[0, 2], [1, 3]], bornier: [[0, 3], [1, 4], [2, 5]] };
+  const POS = /^\s*(\+|L\+|L1?\b|\+?\s*24\s*V|\+?\s*12\s*V)/i, NEG = /^\s*(0\s*V|−|-|M\b|N\b)/i;
+  let netCache = null;
+  function nets() {
+    const sc = sch(), key = JSON.stringify([sc.items, sc.wires, api.App.model.mapping && api.App.model.mapping.zelioModel]);
+    if (netCache && netCache.key === key) return netCache;
+    const par = {};
+    const find = (k) => { if (!(k in par)) par[k] = k; while (par[k] !== k) { par[k] = par[par[k]]; k = par[k]; } return k; };
+    const uni = (a, b) => { a = find(a); b = find(b); if (a !== b) par[a] = b; };
+    const K = (p) => p[0] + ',' + p[1];
+    sc.wires.forEach((w) => { for (let i = 0; i < w.pts.length - 1; i++) uni(K(w.pts[i]), K(w.pts[i + 1])); });
+    const allPins = [];
+    sc.items.forEach((it) => pinsOf(it).forEach((p, i) => allPins.push({ it, i, n: p.n, k: K([p.x, p.y]), x: p.x, y: p.y })));
+    const pts = allPins.map((p) => [p.x, p.y]).concat(...sc.wires.map((w) => [w.pts[0], w.pts[w.pts.length - 1]]));
+    pts.forEach((q) => sc.wires.forEach((w) => { for (let i = 0; i < w.pts.length - 1; i++) if (onSeg(q[0], q[1], w.pts[i], w.pts[i + 1])) { uni(K(q), K(w.pts[0])); break; } }));
+    sc.items.forEach((it) => { const pr = PASS[it.s]; if (!pr) return; const ps = pinsOf(it); pr.forEach(([a, b]) => { if (ps[a] && ps[b]) uni(K([ps[a].x, ps[a].y]), K([ps[b].x, ps[b].y])); }); });
+    const pos = new Set(), neg = new Set(), plcIn = new Set();
+    let ins = [];
+    try { ins = plcInfo().ins; } catch (e) { /* pas d'automate */ }
+    allPins.forEach((p) => {
+      const r = find(p.k);
+      if (p.it.s === 'plc') { if (['+', 'L+', 'L', 'VCC'].includes(p.n)) pos.add(r); if (['−', 'M', 'N', 'GND', 'XCOM', 'YCOM'].includes(p.n)) neg.add(r); if (ins.includes(p.n)) plcIn.add(r); }
+      if (p.it.s === 'alim_g1') { if (p.n === '+') pos.add(r); if (p.n === '−') neg.add(r); }
+      // cartes programmables : GND au 0 V, 5V / 3V3 / VIN / VBUS / VSYS au +, broches d'entrée (Dn, An, GPIOn, GPn)
+      if (S[p.it.s] && S[p.it.s].board) { if (/^(A?GND)/.test(p.n)) neg.add(r); else if (/^(5V|3V3$|VIN|VBUS|VSYS)/.test(p.n)) pos.add(r); else if (/^(D\d|A\d|GPIO\d|GP\d)/.test(p.n)) plcIn.add(r); }
+      if (p.it.s === 'pot' && p.it.rep) { if (NEG.test(p.it.rep)) neg.add(r); else if (POS.test(p.it.rep)) pos.add(r); }
+    });
+    netCache = { key, find, K, pos, neg, plcIn };
+    return netCache;
+  }
+  // capteur 3 fils : BN au +, BU au 0 V (sinon il ne peut pas détecter) ; BK vers une entrée
+  function power3(it) {
+    const N = nets(), ps = pinsOf(it);
+    const r = (i) => N.find(N.K([ps[i].x, ps[i].y]));
+    return { ok: N.pos.has(r(0)) && N.neg.has(r(1)), bn: N.pos.has(r(0)), bu: N.neg.has(r(1)), bk: N.plcIn.has(r(2)) };
+  }
+  // capteur 2 fils : en série avec l'entrée, entre le + et l'entrée (ou entre l'entrée et le 0 V pour une entrée NPN)
+  function power2(it) {
+    const N = nets(), ps = pinsOf(it);
+    const r = (i) => N.find(N.K([ps[i].x, ps[i].y]));
+    const a = r(0), b = r(1);
+    const ok = (N.pos.has(a) && N.plcIn.has(b)) || (N.plcIn.has(a) && N.neg.has(b)) || (N.pos.has(b) && N.plcIn.has(a)) || (N.plcIn.has(b) && N.neg.has(a));
+    return { ok, sup: N.pos.has(a) || N.pos.has(b) || N.neg.has(a) || N.neg.has(b), inp: N.plcIn.has(a) || N.plcIn.has(b) };
+  }
+  const isDet = (it) => S[it.s] && (S[it.s].s3 || S[it.s].s2);
+  const powerOf = (it) => (S[it.s].s3 ? power3(it) : power2(it));
   function stateOf(it, probe) {
+    if (isDet(it) && probe) {
+      const pw = powerOf(it), val = it.v ? !!probe.inputs[it.v] : false;
+      return { act: pw.ok && val, val, s3: true, pw };
+    }
     if (it.rep && ed.trip[it.rep] && !isTherm(it)) { const sy = symOf(it); if (sy && isContact(sy.b)) return { act: true, val: true, trip: true }; }
     if (!probe || !it.v) return null;
     const c = api.App.comp, v = it.v;
@@ -144,7 +185,8 @@ var Schema = (function () {
     const st = stateOf(it, probe);
     const tripped = isTherm(it) && it.rep && ed.trip[it.rep], blink = tripped && Math.floor(Date.now() / 350) % 2 === 0;
     const col = tripped ? (blink ? '#c2410c' : '#7c2d12') : st && st.trip ? '#c2410c' : st && st.act ? ON : INK;
-    let body = animBody(s.b, st && st.act).replace(/CC/g, col);
+    let body = s.s3 || s.s2 ? s.b.replace('M14 36 L7 22', st && st.act ? 'M14 36 L14 20.6' : 'M14 36 L7 22').replace('LEDF', st && st.act ? '#f97316' : '#fff').replace(/CC/g, col) : animBody(s.b, st && st.act).replace(/CC/g, col);
+    if (st && st.s3 && !st.pw.ok) body = '<rect x="-3" y="-3" width="' + (s.w + 6) + '" height="' + (s.h + 6) + '" rx="4" fill="#fee2e2" stroke="none"/>' + body;
     if (st && st.coil && st.act) body = '<rect x="-2" y="-2" width="' + (s.w + 4) + '" height="' + (s.h + 4) + '" rx="4" fill="#bbf7d0" stroke="none"/>' + body;
     if (tripped) body = '<rect x="-3" y="-3" width="' + (s.w + 6) + '" height="' + (s.h + 6) + '" rx="4" fill="' + (blink ? '#fdba74' : '#fed7aa') + '" stroke="none"/>' + body;
     let g = '<g data-it="' + it.id + '"><g transform="translate(' + it.x + ',' + it.y + ') rotate(' + (it.r || 0) + ')' + (it.m ? ' scale(1,-1)' : '') + '">' +
@@ -156,7 +198,8 @@ var Schema = (function () {
     const lab = it.rep || '', sub = [it.v ? '« ' + it.v + ' »' : '', it.txt || ''].filter(Boolean).join(' ');
     const L = labPlace(it, b), dx = +it.lx || 0, dy = +it.ly || 0;
     const tx = (x, y, t, fs, fw, fill) => '<text x="' + (x + dx) + '" y="' + (y + dy) + '" font-size="' + fs + '"' + (fw ? ' font-weight="700"' : '') + ' text-anchor="' + L.a + '" font-family="' + FONT + '" fill="' + fill + '">' + esc(t) + '</text>';
-    g += '<g data-lab="' + it.id + '" style="cursor:move">' + tx(L.x, L.y, lab, 9, true, it.s === 'pot' ? INK : col) + (sub && it.s !== 'pot' ? tx(L.x, L.y + 9, sub, 7, false, MUT) : '') + '</g>';
+    g += '<g data-lab="' + it.id + '" style="cursor:move">' + tx(L.x, L.y, lab, 9, true, it.s === 'pot' ? INK : col) + (sub && it.s !== 'pot' ? tx(L.x, L.y + 9, sub, 7, false, MUT) : '') +
+      (st && st.s3 && !st.pw.ok ? tx(L.x, L.y + (sub ? 18 : 9), 'non alimenté', 7, true, '#dc2626') : '') + '</g>';
     if (sel) g += '<rect x="' + (b.x0 - 5) + '" y="' + (b.y0 - 5) + '" width="' + (b.x1 - b.x0 + 10) + '" height="' + (b.y1 - b.y0 + 10) + '" rx="3" fill="none" stroke="' + SEL + '" stroke-dasharray="4 3"/>';
     return g + '</g>';
   }
@@ -195,7 +238,8 @@ var Schema = (function () {
     sc.wires.forEach((w) => {
       const d = 'M' + w.pts.map((p) => p[0] + ' ' + p[1]).join(' L');
       const sel = selId === w.id;
-      s += '<g data-w="' + w.id + '"><path d="' + d + '" fill="none" stroke="transparent" stroke-width="9"/><path d="' + d + '" fill="none" stroke="' + (sel ? SEL : INK) + '" stroke-width="' + (sel ? 2.2 : 1.4) + '" stroke-linejoin="round"/></g>';
+      const wc = wireCol(w);
+      s += '<g data-w="' + w.id + '"><path d="' + d + '" fill="none" stroke="transparent" stroke-width="9"/>' + (sel ? '<path d="' + d + '" fill="none" stroke="' + SEL + '" stroke-width="4.5" stroke-linejoin="round" opacity=".35"/>' : '') + '<path d="' + d + '" fill="none" stroke="' + wc + '" stroke-width="' + (wc === INK ? 1.4 : 1.8) + '" stroke-linejoin="round"' + (wc === '#9ca3af' ? '' : '') + '/>' + (w.col === 'vj' ? '<path d="' + d + '" fill="none" stroke="#facc15" stroke-width="1.8" stroke-dasharray="5 5" stroke-linejoin="round"/>' : '') + '</g>';
     });
     junctions().forEach(([x, y]) => { s += '<circle cx="' + x + '" cy="' + y + '" r="2.4" fill="' + INK + '"/>'; });
     sc.items.forEach((it) => { s += itemSVG(it, probe, !forExport && selId === it.id); });
@@ -208,12 +252,24 @@ var Schema = (function () {
       }
       if (ed.tool === 'place' && ed.mouse && ed.place !== 'plc') {
         const a = anchorAt(ed.place, ed.mouse);
-        const ghost = { id: 'ghost', s: ed.place, x: a[0], y: a[1], r: ed.rot, m: ed.mir, rep: '' };
+        const ghost = { id: 'ghost', s: ed.place, x: a[0], y: a[1], r: rotFor(ed.place), m: ed.mir, rep: '' };
         s += '<g opacity="0.45">' + itemSVG(ghost, null, false) + '</g>';
       }
       if (ed.hover) s += '<circle cx="' + ed.hover[0] + '" cy="' + ed.hover[1] + '" r="5" fill="none" stroke="#f59e0b" stroke-width="2"/>';
     }
     return s;
+  }
+  // couleur d'un fil : choisie dans le panneau, sinon celle du conducteur du capteur 3 fils auquel il est relié
+  const WCOL = { noir: INK, marron: '#8b5a2b', bleu: '#2563eb', rouge: '#dc2626', gris: '#9ca3af', orange: '#ea580c', violet: '#7c3aed', blanc: '#cbd5e1', vj: '#16a34a' };
+  function wireCol(w) {
+    if (w.col && WCOL[w.col]) return WCOL[w.col];
+    const ends = [w.pts[0], w.pts[w.pts.length - 1]];
+    for (const it of sch().items) {
+      if (!isDet(it)) continue;
+      const ps = pinsOf(it);
+      for (const e of ends) { const i = ps.findIndex((p) => p.x === e[0] && p.y === e[1]); if (i === 0) return WCOL.marron; if (i === 1) return WCOL.bleu; if (i === 2) return INK; }
+    }
+    return INK;
   }
   function route(a, b) {
     if (a[0] === b[0] || a[1] === b[1]) return [b];
@@ -234,15 +290,32 @@ var Schema = (function () {
 
   // ------------------------------------------------------------------ interface
   let built = false;
+  // nom court d'un automate pour la palette
+  const PLC_NAME = (m) => (m.brand === 'Siemens' ? 'Siemens ' + m.ref : m.brand === 'Crouzet' ? 'Crouzet ' + m.ref.replace(' (24 V DC)', '') : m.brand === 'RX' ? 'RX03T (type FX)' : 'Zelio ' + m.ref);
+  // un seul automate par schéma : c'est celui de l'affectation (le programme et le câblage restent cohérents)
+  function placePLC(key) {
+    const mp = api.App.model.mapping, ex = sch().items.find((x) => x.s === 'plc'), m = GC.ZELIO_MODELS[key];
+    api.pushUndo();
+    mp.zelioModel = key;
+    if (ex) { api.App.sel = { type: 'sch', id: ex.id }; api.changed(); api.flash('Automate du projet : ' + PLC_NAME(m) + ' (même modèle dans l\'onglet Affectation). Vérifiez les fils sur ses bornes.'); return; }
+    const it = { id: uid('i'), s: 'plc', x: 200, y: 240 }; sch().items.push(it); api.App.sel = { type: 'sch', id: it.id }; api.changed();
+  }
   function thumb(id) {
-    if (id === 'plc') return '<svg viewBox="0 0 60 40" width="46" height="32"><rect x="2" y="4" width="56" height="32" rx="4" fill="#f3f4f6" stroke="#6b7280"/><rect x="8" y="12" width="26" height="14" fill="#cfe8cf" stroke="#4b5563"/><circle cx="42" cy="20" r="3" fill="#3b82f6"/><circle cx="50" cy="20" r="3" fill="#10b981"/></svg>';
+    if (id.startsWith('plc')) {
+      const m = GC.ZELIO_MODELS[id.slice(4)] || {};
+      if (m.sup === 'rx') return '<svg viewBox="0 0 60 40" width="46" height="32"><rect x="2" y="2" width="56" height="36" rx="3" fill="#ebe5d6" stroke="#9c937f"/><rect x="6" y="9" width="48" height="22" fill="#bfe3f2" stroke="#7fb3c9"/><rect x="6" y="3" width="48" height="5" fill="#3fae5a"/><rect x="6" y="32" width="48" height="5" fill="#3fae5a"/><text x="30" y="24" font-size="8" text-anchor="middle" font-weight="700" fill="#1f2937">RX03T</text></svg>';
+      const st = Raccord.STY[m.brand] || Raccord.STY.Schneider;
+      return '<svg viewBox="0 0 60 40" width="46" height="32"><rect x="2" y="4" width="56" height="32" rx="4" fill="' + st.body + '" stroke="' + st.edge + '"/>' + (m.display === false ? '<circle cx="12" cy="20" r="2.5" fill="#22c55e"/>' : '<rect x="7" y="12" width="24" height="14" fill="' + st.lcd + '" stroke="#4b5563"/>') + '<text x="44" y="18" font-size="6.5" text-anchor="middle" font-weight="700" fill="' + (m.brand === 'Schneider' ? '#15803d' : st.acc) + '">' + (m.brand === 'Siemens' ? 'LOGO!' : m.brand === 'Crouzet' ? 'M3' : 'Zelio') + '</text><text x="44" y="28" font-size="5.5" text-anchor="middle" fill="#1f2937">' + esc((m.ref || '').replace('LOGO! ', '').replace(' (24 V DC)', '')) + '</text></svg>';
+    }
     const s = S[id]; if (!s) return '';
+    if (s.th) return s.th;
     const m = Math.max(s.w, s.h);
-    return '<svg viewBox="' + (-(m - s.w) / 2 - 2) + ' ' + (-(m - s.h) / 2 - 2) + ' ' + (m + 4) + ' ' + (m + 4) + '" width="34" height="34"><g fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round">' + s.b.replace(/CC/g, '#111') + '</g></svg>';
+    return '<svg viewBox="' + (-(m - s.w) / 2 - 2) + ' ' + (-(m - s.h) / 2 - 2) + ' ' + (m + 4) + ' ' + (m + 4) + '" width="34" height="34"><g fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round">' + s.b.replace(/CC/g, '#111').replace('LEDF', '#fff') + '</g></svg>';
   }
   function build() {
     S = Object.assign({}, PDFDUO_SYMBOLS, EXTRA_SYMBOLS, LOCAL);
-    const pal = CATS.map(([cat, ids]) => '<details open><summary>' + esc(cat) + '</summary><div class="palgrid">' + ids.filter((id) => id === 'plc' || S[id]).map((id) => '<button class="palb" data-sym="' + id + '" title="' + esc(id === 'plc' ? 'Automate de l\'affectation' : S[id].n) + '">' + thumb(id) + '<span>' + esc(id === 'plc' ? 'Automate' : S[id].n) + '</span></button>').join('') + '</div></details>').join('');
+    Object.keys(BOARD_SYMBOLS).forEach((k) => (S[k] = Object.assign({ up: true }, BOARD_SYMBOLS[k])));
+    const pal = CATS.map(([cat, ids]) => '<details open><summary>' + esc(cat) + '</summary><div class="palgrid">' + ids.filter((id) => (id.startsWith('plc:') && GC.ZELIO_MODELS[id.slice(4)]) || S[id]).map((id) => { const m = id.startsWith('plc:') ? GC.ZELIO_MODELS[id.slice(4)] : null; return '<button class="palb" data-sym="' + id + '" title="' + esc(m ? m.label : S[id].n) + '">' + thumb(id) + '<span>' + esc(m ? PLC_NAME(m) : S[id].sn || S[id].n) + '</span></button>'; }).join('') + '</div></details>').join('');
     document.getElementById('racWrap').innerHTML =
       '<div class="schhead">' +
       '<button class="stool" data-t="select" title="Sélection / déplacement (V)">↖ Sélection</button><button class="stool" data-t="wire" title="Tracer un fil (W) : cliquer les points, finir sur une borne ou double-clic">✎ Fil</button>' +
@@ -254,11 +327,7 @@ var Schema = (function () {
       '<div class="schcorr" id="schCorrView"><div class="vhead"><label>Commande des sorties <select id="racSupply"></select></label><span class="small">Schéma calculé à partir de l\'onglet Affectation (composants et verrouillages).</span><span class="sp"></span><button id="bRacSvg">Exporter SVG</button></div><div id="racView"></div></div></div>';
     document.querySelectorAll('#racWrap .palb').forEach((b) => b.addEventListener('click', () => {
       const id = b.dataset.sym;
-      if (id === 'plc') {
-        const ex = sch().items.find((x) => x.s === 'plc');
-        if (ex) { api.App.sel = { type: 'sch', id: ex.id }; api.renderPanel(); render(); api.flash('L\'automate est déjà sur le schéma.'); return; }
-        api.pushUndo(); const it = { id: uid('i'), s: 'plc', x: 200, y: 240 }; sch().items.push(it); api.App.sel = { type: 'sch', id: it.id }; api.changed(); return;
-      }
+      if (id.startsWith('plc:')) { placePLC(id.slice(4)); return; }
       ed.tool = 'place'; ed.place = id; ed.wire = null; render();
     }));
     document.querySelectorAll('#racWrap .stool').forEach((b) => b.addEventListener('click', () => { ed.tool = b.dataset.t; ed.place = null; ed.wire = null; render(); }));
@@ -333,6 +402,8 @@ var Schema = (function () {
         // clic sur le relais thermique : il déclenche ; clic sur son contact basculé : on réarme
         if (it && isTherm(it) && it.rep) { if (!ed.trip[it.rep]) { ed.trip[it.rep] = true; tripContacts(it.rep, true); api.flash(it.rep + ' : relais thermique déclenché. Cliquez sur son contact pour le réarmer.'); } render(); return; }
         if (it && it.rep && ed.trip[it.rep] && S[it.s] && isContact(S[it.s].b)) { delete ed.trip[it.rep]; tripContacts(it.rep, false); render(); return; }
+        if (it && S[it.s] && S[it.s].s3 && !power3(it).ok) { api.flash((it.rep || 'Capteur') + ' non alimenté : reliez le fil marron (BN) au +24 V et le fil bleu (BU) au 0 V.'); return; }
+        if (it && S[it.s] && S[it.s].s2 && !power2(it).ok) { api.flash((it.rep || 'Capteur') + ' non alimenté : un détecteur 2 fils se branche en série avec l\'entrée (entre le + et l\'entrée de l\'automate).'); return; }
         if (it && it.v && api.pressInput(it.v, true, nf)) { ed.drag = { press: it.v, nf }; svg.setPointerCapture(e.pointerId); return; }
         ed.drag = { pan: true, sx: e.clientX, sy: e.clientY, vx: ed.view.x, vy: ed.view.y }; svg.setPointerCapture(e.pointerId); return;
       }
@@ -352,7 +423,7 @@ var Schema = (function () {
         api.pushUndo();
         const pre = DEF_REP[ed.place] || '';
         const n = pre ? sch().items.filter((x) => (x.rep || '').startsWith(pre) && /^\D+\d+$/.test(x.rep || '')).length + 1 : 0;
-        const it = { id: uid('i'), s: ed.place, x: q[0], y: q[1], r: ed.rot, m: ed.mir, rep: pre ? pre + n : (ed.place === 'pot' ? '+24 V' : ''), v: '', txt: ed.place === 'transfo_v' ? '230 V / 24 V' : '' };
+        const it = { id: uid('i'), s: ed.place, x: q[0], y: q[1], r: rotFor(ed.place), m: ed.mir, rep: pre ? pre + n : (ed.place === 'pot' ? '+24 V' : ''), v: '', txt: ed.place === 'transfo_v' ? '230 V / 24 V' : '' };
         sch().items.push(it);
         App.sel = { type: 'sch', id: it.id };
         api.changed();
@@ -428,9 +499,11 @@ var Schema = (function () {
     });
   }
   // le symbole est posé de façon que sa première borne tombe sur le point cliqué
+  // les capteurs 3 fils sont dessinés déjà verticaux (fils d'alimentation en haut)
+  const rotFor = (sym) => (S[sym] && (S[sym].s3 || S[sym].s2 || S[sym].up) ? (ed.rot + 270) % 360 : ed.rot);
   function anchorAt(sym, q) {
     const s = S[sym]; if (!s || !s.p || !s.p.length) return q;
-    const p0 = tf({ s: sym, x: 0, y: 0, r: ed.rot, m: ed.mir }, s.p[0][0], s.p[0][1]);
+    const p0 = tf({ s: sym, x: 0, y: 0, r: rotFor(sym), m: ed.mir }, s.p[0][0], s.p[0][1]);
     return [q[0] - p0[0], q[1] - p0[1]];
   }
   function selItem() { const s = api.App.sel; return s && s.type === 'sch' ? sch().items.find((x) => x.id === s.id) : null; }
@@ -468,16 +541,31 @@ var Schema = (function () {
   // ------------------------------------------------------------------ panneau de réglage
   function panelHTML(id) {
     const sc = sch(), it = sc.items.find((x) => x.id === id), w = sc.wires.find((x) => x.id === id);
-    if (w) return '<h3 class="nm">Fil</h3><p class="small">' + w.pts.length + ' points.</p><div class="row"><button id="schPDel" class="danger">Supprimer le fil</button></div>';
+    if (w) return '<h3 class="nm">Fil</h3><p class="small">' + w.pts.length + ' points.</p><label>Couleur du fil <select id="schWCol">' + [['', 'automatique (couleur du capteur 3 fils)'], ['noir', 'noir'], ['marron', 'marron'], ['bleu', 'bleu'], ['rouge', 'rouge'], ['gris', 'gris'], ['orange', 'orange'], ['violet', 'violet'], ['blanc', 'blanc'], ['vj', 'vert-jaune (terre)']].map(([v, t]) => '<option value="' + v + '"' + ((w.col || '') === v ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></label><div class="row"><button id="schPDel" class="danger">Supprimer le fil</button></div>';
     if (!it) return '';
     const c = api.App.comp;
     if (it.s === 'plc') {
       const info = plcInfo();
-      return '<h3 class="nm">Automate</h3><p>' + esc(info.model.label || 'Zelio (générique)') + '</p><p class="small">Le modèle et les repères des bornes se choisissent dans l\'onglet <b>Affectation</b>. Reliez les entrées aux boutons et capteurs, les sorties relais aux bobines et voyants.</p><div class="row"><button id="schPDel" class="danger">Retirer l\'automate</button></div>';
+      const cur = api.App.model.mapping.zelioModel || 'generic';
+      return '<h3 class="nm">Automate</h3><label>Modèle <select id="schPlcM">' + Object.keys(GC.ZELIO_MODELS).map((k) => '<option value="' + k + '"' + (k === cur ? ' selected' : '') + '>' + esc(GC.ZELIO_MODELS[k].label) + '</option>').join('') + '</select></label>' +
+        '<p class="small">C\'est le même modèle que dans l\'onglet <b>Affectation</b> : le programme et le câblage restent cohérents. ' + (info.model.outT === 'npn' ? 'Entrées NPN : un contact relie X à XCOM (0 V). Sorties transistor : la charge se branche entre le + et Y, YCOM au 0 V (courant continu seulement).' : 'Reliez les entrées aux boutons et capteurs, les sorties relais aux bobines et voyants.') + '</p><div class="row"><button id="schPDel" class="danger">Retirer l\'automate</button></div>';
     }
     const s = S[it.s];
     const vars = c.inputs.concat(c.outputs, c.internals);
-    return '<h3 class="nm">' + esc(s ? s.n : it.s) + '</h3>' +
+    let p3 = '';
+    if (s && s.s2) {
+      const pw = power2(it);
+      const ck = (v) => '<b style="color:' + (v ? '#15803d' : '#dc2626') + '">' + (v ? '✓' : '✗') + '</b> ';
+      p3 = '<div style="font-size:13px;margin:6px 0;line-height:1.6">' + ck(pw.sup) + '<span>un fil à l\'alimentation (+ ou 0 V)</span><br>' + ck(pw.inp) + '<span>l\'autre fil vers une entrée de l\'automate</span></div>' +
+        '<p class="small">Un détecteur 2 fils se branche en série avec l\'entrée, comme un bouton : il est alimenté à travers l\'entrée de l\'automate. Fil marron (BN) côté +, fil bleu (BU) côté 0 V. Son voyant orange s\'allume quand il détecte.</p>';
+    }
+    if (s && s.s3) {
+      const pw = power3(it);
+      const ck = (v) => '<b style="color:' + (v ? '#15803d' : '#dc2626') + '">' + (v ? '✓' : '✗') + '</b> ';
+      p3 = '<div style="font-size:13px;margin:6px 0;line-height:1.6">' + ck(pw.bn) + '<span>fil marron (BN) au +</span><br>' + ck(pw.bu) + '<span>fil bleu (BU) au 0 V</span><br>' + ck(pw.bk) + '<span>fil noir (BK) vers une entrée de l\'automate</span></div>' +
+        '<p class="small">Un détecteur 3 fils contient de l\'électronique : il doit être alimenté (marron au +, bleu au 0 V) pour détecter. Sa sortie (noir) envoie le + vers l\'entrée quand il détecte : son voyant orange s\'allume.</p>';
+    }
+    return '<h3 class="nm">' + esc(s ? s.n : it.s) + '</h3>' + p3 +
       '<label>Repère<input id="schRep" value="' + esc(it.rep || '') + '" placeholder="ex. S1, KM1, F2, Q1"></label>' +
       (it.s === 'pot' ? '' : '<label>Variable du GRAFCET (pour l\'animation)<input id="schVar" list="schVars" value="' + esc(it.v || '') + '" placeholder="ex. dcy, KM1" spellcheck="false"></label><datalist id="schVars">' + vars.map((n) => '<option value="' + esc(n) + '">').join('') + '</datalist>' +
         '<label>Caractéristique<input id="schTxt" value="' + esc(it.txt || '') + '" placeholder="ex. 2 A, 230 V / 24 V, 61-62"></label>') +
@@ -491,6 +579,9 @@ var Schema = (function () {
     const it = sch().items.find((x) => x.id === id);
     const on = (sel, ev, f) => { const el = document.getElementById(sel); if (el) el.addEventListener(ev, f); };
     on('schPDel', 'click', delSel);
+    const w = sch().wires.find((x) => x.id === id);
+    if (w) on('schWCol', 'change', (e) => { api.pushUndo(); if (e.target.value) w.col = e.target.value; else delete w.col; api.changed(true); });
+    on('schPlcM', 'change', (e) => placePLC(e.target.value));
     if (!it) return;
     const set = (k) => (e) => { api.pushUndo(); it[k] = e.target.value.trim(); api.changed(true); };
     on('schRep', 'change', set('rep')); on('schVar', 'change', set('v')); on('schTxt', 'change', set('txt'));

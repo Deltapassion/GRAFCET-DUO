@@ -745,3 +745,336 @@
 755|Support the project
 756|e.g. {}
 757|⏏ Disconnect
+758|Background colour (pastel shades)
+759|Background colour
+760|🎨 Light
+761|🎨 Sky blue
+762|🎨 Aqua green
+763|🎨 Lavender
+764|🎨 Peach
+765|🎨 Sand
+766|🎨 Powder pink
+767|🎨 Mint
+768|🎨 Pearl grey
+769|✎ Program directly in ladder
+770|This project is programmed directly in ladder.
+771|The GRAFCET is kept: you can go back to it at any time.
+772|Go to the ladder program
+773|↩ Back to GRAFCET
+774|Write the program yourself in ladder diagram, without GRAFCET
+775|Ladder program
+776|Replace with an example: start / stop with self-holding and timer
+777|Go back to programming with GRAFCET (the ladder is kept)
+778|Entry sheet
+779|Select (Esc)
+780|Horizontal link
+781|Vertical link (to the line below)
+782|Coil (contactor)
+783|Inverted coil
+784|Set to # (SET)
+785|Reset to # (RESET)
+786|Impulse relay (toggles at each pulse)
+787|Timer command
+788|Timer reset
+789|Count
+790|Counter reset
+791|Eraser: delete an element
+792|Add a line at the end
+793|＋ Line
+794|Program alongside
+795|✎ Edit the ladder
+796|Schneider SR#A#FU — #-# V AC, # inputs # V AC, # relay outputs # A (no display)
+797|Schneider SR#B#BD — # V DC, # inputs (IB to IE: also analogue #-# V), # relay outputs # A
+798|Schneider SR#E#BD — # V DC, # inputs (IB to IG: also analogue #-# V), # relay outputs
+799|Crouzet Millenium # CD# — # V DC, # inputs (IB to IE: also analogue #-# V), # relay outputs # A
+800|Siemens LOGO! #/#RCE — #/# V DC, # inputs (I#, I#, I#, I#: also analogue #-# V), # relay outputs # A
+801|L inputs
+802|N sensors
+803|#-wire sensors in # V AC version
+804|Inputs # V AC
+805|Inputs # V DC
+806|Inputs #/# V DC
+807|also #-# V
+808|not powered
+809|{} not powered: connect the brown wire (BN) to +24 V and the blue wire (BU) to 0 V.
+810|Wire colour
+811|brown
+812|violet
+813|green-yellow (earth)
+814|brown wire (BN) to +
+815|blue wire (BU) to # V
+816|black wire (BK) to a PLC input
+817|Direct ladder programming: choose a contact, then click in the grid.
+818|Click a cell of the grid to place the element
+819|the line is linked automatically up to the coil
+820|Choose a tool (contact, link, coil), then click in the grid
+821|click a cell to set it up on the right
+822|Vertical link: click the cell to the LEFT of the junction point (links this line to the line below)
+823|Eraser: click an element to delete it
+824|Simulation: click an input contact to operate it (or use the buttons on the right). Current flow is shown in green.
+825|Line #
+826|cell #
+827|Empty cell. Choose a tool at the top (contact, link), then click the cell.
+828|┤ ├ NO contact
+829|┤/├ NC contact
+830|── Link
+831|Variable
+832|PLC address
+833|Vertical link on the right of the cell (to line #)
+834|No coil. Choose a coil in the toolbar, then click here.
+835|Impulse relay (toggle)
+836|Timer command (TT)
+837|Timer reset (RT)
+838|Count (CC)
+839|Counter reset (RC)
+840|e.g. Motor start / stop
+841|A — on-delay
+842|C — off-delay
+843|B — fixed pulse
+844|L — flasher
+845|Duration (s)
+846|The contact
+847|closes when the time has elapsed (type A).
+848|Preset
+849|CC counts rising edges; the contact
+850|closes when the value reaches the preset; RC resets to zero.
+851|Vertical link before the coil (coils in parallel with line #)
+852|Line comment
+853|Insert a line above
+854|Insert below
+855|Clear the cell
+856|Delete the line
+857|Keyboard: arrows = move the selection · Del = delete · N / F = NO / NC contact · B = coil.
+858|contact without a variable
+859|coil without a variable
+860|invalid variable name “{}”
+861|coil {} is not connected to any contact
+862|coil written on # lines: only the last one counts (use S / R or put the contacts in parallel)
+863|timer without a TT command coil
+864|counter without a CC count coil
+865|Not enough terminals on this model for: {}
+866|This project is programmed directly in ladder diagram, as in Zelio Soft, Crouzet Soft or LOGO! Soft Comfort.
+867|✓ Consistent program
+868|Contacts
+869|normally open (NO)
+870|normally closed (NC, written in lower case on the Zelio).
+871|Links
+872|horizontal to join the cells; vertical to put in parallel (OR) with the line below.
+873|Coils
+874|contactor
+875|set to # / to #
+876|impulse relay.
+877|(command) and contact
+878|with the same name.
+879|counts
+880|resets to zero, contact
+881|= preset reached.
+882|Variables
+883|a name used only as a contact is an input; a coil is an output (M#, B#… = internal bit). You can write the PLC addresses directly (I#, Q#, M#).
+884|The PLC executes the lines from top to bottom at every scan.
+885|Coil equations (in program order)
+886|Function blocks
+887|preset #
+888|Ladder program with the PLC addresses. A normally closed contact (NC) is written in lower case (e.g. i#). │ = vertical link.
+889|Arduino sketch: open it in the Arduino IDE and upload it. It sends the program state over the serial port for monitoring.
+890|PLC address
+891|setpoint #s
+892|setpoint #ms
+893|setpoint #min
+894|Counting, preset #
+895|Line-by-line entry (PLC addresses)
+896|Entry sheet {}
+897|Procedure in {}
+898|Create a new program, choose the module model and the language
+899|Enter the lines
+900|with the same links. A normally closed contact is written in lower case (i#, m#…).
+901|Set the timers and counters (table above).
+902|and compare with the GRAFCET DUO simulation.
+903|Transfer the program to the module, then switch to
+904|Remarks
+905|type A
+906|type B
+907|type C
+908|type L
+909|Switch this project to direct ladder programming? The GRAFCET is kept: you will be able to go back to it.
+910|Replace the ladder program with the example?
+911|⚠ The frames do not match this program: upload the sketch generated from this ladder.
+912|Start / stop with self-holding
+913|The diagram below uses Zelio notation: in LOGO! Soft Comfort (LAD language), the M bits stay M#, M#…, and the timer TT# / T# becomes the “on-delay” block T#.
+914|RUN
+915|#-wire inductive sensor (BN +, BU −, BK output)
+916|#-wire capacitive sensor (BN +, BU −, BK output)
+917|#-wire photoelectric sensor (BN +, BU −, BK output)
+918|#-wire motion detector (BN +, BU −, BK output)
+919|#-wire ultrasonic sensor (BN +, BU −, BK output)
+920|automatic (colour of the #-wire sensor)
+921|A #-wire sensor contains electronics: it must be powered (brown to +, blue to # V) to detect. Its output (black) sends + to the input when it detects: its orange LED lights up.
+922|normally open (NO),
+923|# s timer after start-up
+924|Indicator light: motor running for # s
+925|PLCs
+926|Model
+927|Remove the PLC
+928|It is the same model as in the tab
+929|the program and the wiring stay consistent. Connect the inputs to the buttons and sensors, the relay outputs to the coils and indicator lights.
+930|the program and the wiring stay consistent. NPN inputs: a contact connects X to XCOM (# V). Transistor outputs: the load goes between + and Y, YCOM to # V (direct current only).
+931|Project PLC: {} (same model in the Assignment tab). Check the wires on its terminals.
+932|RX#T PLC (#-# V DC, Mitsubishi FX-style addresses) — # NPN inputs X# to X# (common XCOM), # transistor outputs Y# to Y# (commons YCOM)
+933|NPN inputs: contact between X and XCOM (# V)
+934|NPN transistor outputs: load between + and Y, YCOM to # V
+935|+# V sensors
+936|# V inputs (XCOM)
+937|NPN sensors
+938|+# V loads
+939|coil # V ⎓
+940|solenoid valve # V ⎓
+941|indicator light # V ⎓
+942|bell # V ⎓
+943|Transistor outputs: direct current loads only (no # V)
+944|observe the polarity.
+945|one wire to the supply (+ or # V)
+946|the other wire to a PLC input
+947|{} not powered: a 2-wire sensor is connected in series with the input (between + and the PLC input).
+948|Entry sheet RX#T (manufacturer's software)
+949|Procedure in RX#T (manufacturer's software)
+950|#. Procedure in RX#T (manufacturer's software)
+951|Inputs X#…, outputs Y#… and M bits as on the PLC; adapt the timers and counters to its software's notation (Mitsubishi FX style: T# K# = # s).
+952|#-wire inductive sensor (BN, BU: in series with the input)
+953|#-wire capacitive sensor (BN, BU: in series with the input)
+954|A #-wire sensor is connected in series with the input, like a button: it is powered through the PLC input. Brown wire (BN) on the + side, blue wire (BU) on the # V side. Its orange LED lights up when it detects.
+955|Monitoring: the state of the inputs, outputs and current flow comes from the Arduino (every # ms).
+956|pin #
+957|The port is already in use by another program: close the Arduino IDE serial monitor (and any other connected GRAFCET DUO tab), or unplug and replug the USB cable, then click “Connect” again.
+958|No port chosen: click “Connect” and choose the Arduino's port (for example COM#).
+959|Undo
+960|Redo
+961|Addresses are assigned automatically. You can force a PLC address (e.g.
+962|), an OpenPLC address, an Arduino pin or a Raspberry Pi / Pico GPIO number to match your wiring.
+963|Raspberry Pi power supply # V ∼ / # V ⎓ # A (Pi #) or # A (Pi #), USB-C plug
+964|Raspberry PSU (USB-C)
+965|# V adapter (jack)
+966|Mains adapter # V ∼ / # V ⎓ # A, # × # mm barrel plug (centre +) — Arduino Uno
+967|Plug in the Arduino (Uno or Nano) over USB, then click “Transfer”: the program is translated and sent directly, then monitoring starts by itself. “Connect” is enough if the program is already in the Arduino (Chrome or Edge).
+968|Plug in the Raspberry Pi Pico (with MicroPython) over USB, then click “Transfer”: the program is translated into MicroPython, saved in the Pico (main.py) and monitoring starts. “Connect” is enough if the program is already in the Pico.
+969|Board
+970|Programmable boards
+971|# V ∼ / # V ⎓ USB charger, USB-A → USB-B cable — Arduino Uno
+972|# V ∼ / # V ⎓ USB charger, USB-A → micro-USB cable — Raspberry Pi Pico, Arduino Nano
+973|# V charger (USB-B)
+974|# V charger (micro-USB)
+975|Targets: Zelio Logic, Crouzet Millenium, Siemens LOGO! and RX#T PLCs (ladder diagram with a guided entry sheet), OpenPLC (IEC #-# structured text), Arduino Uno / Nano, Raspberry Pi Pico and Raspberry Pi (direct transfer over USB and real-time monitoring).
+976|Start a new program written directly in ladder logic, without GRAFCET
+977|Accent colour (active tab, main buttons)
+978|Original colours
+979|Interface colours
+980|Colours of menus, tabs and buttons
+981|🎨 Colours
+982|Top menu
+983|Tabs and buttons of the second row
+984|Second row background
+985|Buttons
+986|Send the program to the Arduino, Raspberry Pi Pico or Raspberry Pi, then follow it live
+987|📡 Transfer / monitoring
+988|Printable sheet to enter the program in the PLC software (Zelio Soft, LOGO! Soft, Millenium…)
+989|No need for the Arduino software: the “Transfer” button translates this program and sends it directly to the Arduino Uno or Nano over the USB cable, then monitoring starts. The sketch below remains available to study the code or edit it in the Arduino IDE.
+990|Ladder (text)
+991|Don't offer this version again
+992|What's new
+993|Later
+994|is available (you have #.#).
+995|Raspberry Pi Pico GP number
+996|Raspberry Pi GPIO number (BCM)
+997|GPIO numbers (BCM) · # V maximum
+998|MicroPython program for the Raspberry Pi Pico (MicroPython must be installed once on the Pico: .uf# file from micropython.org dragged onto the RPI-RP# drive). The “Transfer” button saves it in the Pico as main.py over the USB cable; it then starts by itself at every power-up.
+999|Python program for the Raspberry Pi (gpiozero library, already installed on Raspberry Pi OS). With GRAFCET DUO installed on the Raspberry Pi, the “Transfer” button saves and starts it directly, with monitoring.
+1000|Raspberry Pi (this one)
+1001|Raspberry Pi # / # (#-pin GPIO header)
+1002|Translates this program for the chosen board and sends it directly, without any other software
+1003|barrel # × # (centre +)
+1004|✎ Direct ladder
+1005|⬇ Transfer
+1006|🔄 Check for updates
+1007|🔌 Connect
+1008|Preparing…
+1009|Restarting the Arduino…
+1010|Writing # / #
+1011|Verifying # / #
+1012|Transfer complete
+1013|Stopping the running program…
+1014|Writing main.py # / #
+1015|✔ Program transferred (# bytes). Starting monitoring…
+1016|✔ Program transferred. Starting monitoring…
+1017|No port chosen: click “Transfer” and choose the board's port (for example COM#).
+1018|The port is already used by another program: close the serial monitor (Arduino IDE, Thonny…) and any other connected GRAFCET DUO tab, then try again.
+1019|The Arduino does not answer the transfer: check the USB cable and the chosen port. Only the Arduino Uno and Nano (ATmega#P) are supported; for a Nano, the transfer also tries the old bootloader (# baud). Unplug and replug the board and try again.
+1020|The Pico does not answer: check that MicroPython is installed (.uf# file from micropython.org dragged onto the RPI-RP# drive) and that the right port is chosen, then try again.
+1021|Verification error after writing: start the transfer again (USB cable too long or of poor quality?).
+1022|The GRAFCET DUO engine is in the Arduino but without a program: click “Transfer”.
+1023|⚠ The program in the board is not the one currently drawn (changed since the transfer?): click “Transfer”
+1024|Connected
+1025|frame received at #:#:#
+1026|Connected. Waiting for frames…
+1027|Disconnected.
+1028|⚠ The frames do not match this program: click “Transfer” to send this ladder to the board.
+1029|⚠ The frames do not match this GRAFCET: click “Transfer” to send this drawing to the board.
+1030|Click “Transfer”: the program is translated into Python and started on this Raspberry Pi (GPIO pins), with monitoring.
+1031|The Raspberry Pi is programmed from GRAFCET DUO installed on the Raspberry Pi itself (Linux ARM #-bit version).
+1032|Restart this program every time the Raspberry Pi starts (even without GRAFCET DUO)
+1033|⏹ Stop the program
+1034|Program stopped.
+1035|The program will start when the Raspberry Pi boots.
+1036|Automatic start disabled.
+1037|Checking…
+1038|✔ You have the latest version (#.#).
+1039|Version #.# available.
+1040|Check failed (no Internet connection?).
+1041|Transfer and monitoring: the state comes from the board (Arduino, Pico or Raspberry Pi) in real time.
+1042|This browser does not support the serial port (Web Serial). Open GRAFCET DUO in Chrome or Edge, or use the installed version (Windows, Mac, Linux).
+1043|The program contains errors: fix them before the transfer.
+1044|Pins # and # are used by the USB link: choose another pin.
+1045|Python (Raspberry Pi)
+1046|MicroPython (Pico)
+1047|RX#T controller
+1048|Program for the RX#T controller, translated into command loops (Loop_#, Loop_#…). The “Transfer” button sends it directly over the USB cable, with the # V switched off: during the transfer the controller is powered by the USB. Then unplug the USB cable and switch on the # V: the program starts (the controller does not run while the USB is plugged in).
+1049|💾 Save the .mrx file
+1050|File to open in the manufacturer's software (Controller Editor) to check it, edit it or transfer it with its tool (RXSPC downloader).
+1051|To choose the addresses yourself (X# to X#, Y# to Y#), select the “RX#T controller” model in the Assignment tab, then type the addresses in the PLC column. Otherwise they are assigned in order.
+1052|💾 .mrx file
+1053|RX#T controller: switch off the # V, plug in the USB cable (the controller is then powered by the USB), click “Transfer” (Chrome, Edge or installed version) and choose “Rx-PLC”. Then unplug the USB and switch on the # V to start the program. No monitoring: the RX#T does not report the state of its inputs and outputs.
+1054|Looking for the RX#T controller…
+1055|Reading the controller information…
+1056|Sending # / #
+1057|Program transferred to the RX#T controller: # loop(s). Now unplug the USB cable, then switch on the # V: the program starts.
+1058|This browser does not support USB HID devices (WebHID). Open GRAFCET DUO in Chrome or Edge, or use the installed version (Windows, Mac, Linux).
+1059|RX#T controller not chosen or not detected. Check the USB cable (it must be a data cable: some cables only charge; an Arduino cable works). Plug it in with the # V switched off: the controller then appears as “Rx-PLC”. Then try again.
+1060|The controller does not answer. Switch off the # V, unplug and plug the USB cable back in, and try again (during the transfer, only the USB powers the controller). Also close the manufacturer's software if it is open.
+1061|The controller rejected a packet during sending ({}): start the transfer again.
+1062|The controller is already in use by another program (manufacturer's software, another tab): close it and try again.
+1063|Transfer impossible (RX03T): {}
+1064|The RX#T controller is programmed in sequences (command loops), not in ladder: draw a GRAFCET for it.
+1065|The GRAFCET contains errors: fix them before the transfer.
+1066|The GRAFCET is empty.
+1067|No room left for “{}”: the RX03T has 8 inputs (X00 to X07) and 7 outputs (Y00 to Y06).
+1068|No free internal relays left (# at most, B# to B#).
+1069|The RX03T has only one internal counter: the GRAFCET uses {} ({}).
+1070|Transition #: AND divergences and convergences (simultaneous sequences) are not supported by the RX#T. Make separate GRAFCETs.
+1071|“{}” is controlled by two different GRAFCETs: the RX03T cannot combine their actions.
+1072|Timer {} rounded to {} s (the RX03T counts in tenths of a second).
+1073|Step X#, transition #
+1074|Step X{}, action “{}”
+1075|Step X#
+1076|the condition on step {} is not supported by the RX03T.
+1077|the RX03T cannot test the state of output “{}”. Use an internal variable (M1…).
+1078|unknown variable “{}”.
+1079|timer on another step ({}), not supported by the RX03T.
+1080|the “not equal to” comparison on the counter is not supported.
+1081|rising edge ↑{} in a choice between several transitions (or with a conditional action), not supported by the RX03T.
+1082|falling edge ↓{} in a choice between several transitions (or with a conditional action), not supported by the RX03T.
+1083|condition not supported.
+1084|Each GRAFCET must have exactly one initial step (found: {}).
+1085|“{}” is neither an output nor an internal variable.
+1086|no outgoing transition, the GRAFCET stops there.
+1087|“{}” is translated as “{}” (waiting for the counter).
+1088|Program too large: {} loops needed, the RX03T has 16.
+1089|Loop {}: {} lines, the RX03T accepts 150 at most.
+1090|Loop {}: jump outside the loop (line {}).

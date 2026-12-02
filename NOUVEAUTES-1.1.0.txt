@@ -1,0 +1,99 @@
+GRAFCET DUO 1.1.0 — toutes les nouveautés depuis la version 1.0.0
+Jacques Branas, en collaboration avec Claude.ai — licence GNU GPL v3
+
+========== Automate RX03T ==========
+Nouvel automate : RX03T (12-24 V DC, 8 entrées X00 à X07, 7 sorties transistor Y00 à Y06)
+- Le GRAFCET est traduit automatiquement en « boucles de commandes », le langage de cet automate :
+  une boucle par GRAFCET indépendant (Loop_01, Loop_02…), plus de petites boucles auxiliaires pour les
+  temporisations dans les choix de séquences et pour les seuils du compteur. Relais internes B00 à B23.
+- Pris en charge : actions continues, mémorisées (KM1:=1 / KM1:=0) et conditionnelles, variables internes (M1…),
+  temporisations (5s/X2, au dixième de seconde), fronts (↑a, ↓a), compteur (C1+, C1:=0, C1>=3, C1<3, C1=3),
+  choix de séquences (divergences en OU), reprises de séquence, entrées à contact à ouverture (NF) inversées,
+  plusieurs GRAFCET indépendants qui tournent en même temps.
+  Non pris en charge (message clair) : divergences / convergences en ET (faites des GRAFCET séparés),
+  test d'une sortie ou d'une étape dans une réceptivité, un seul compteur au maximum.
+- Programmes générés › « Automate RX03T » : listing commenté ligne par ligne, comme dans le logiciel du
+  constructeur, avec le repère de chaque étape.
+- « 💾 Enregistrer le fichier .mrx » : le fichier s'ouvre dans Controller Editor (logiciel du constructeur)
+  pour être vérifié, modifié ou transféré avec son outil.
+- « ⬇ Transférer » : envoi direct par le câble USB (USB HID, Chrome / Edge ou version installée), sans aucun
+  autre logiciel. Le transfert se fait 24 V coupé : l'automate est alimenté par le câble USB et apparaît sous
+  le nom « Rx-PLC ». Après le transfert, débrancher l'USB puis mettre le 24 V : le programme démarre
+  (l'automate ne fonctionne pas tant que l'USB est branché).
+  Pas de supervision : le RX03T ne transmet pas l'état de ses entrées et sorties.
+- Repères : modèle « Automate RX03T » dans l'onglet Affectation, colonne « Automate » (ex. arret → X07).
+- Version installée : accès USB HID limité à l'automate RX03T (VID 0510 / PID 0005).
+- Nouveaux textes traduits dans les 12 langues.
+
+Dessin
+- Plusieurs GRAFCET côte à côte : chacun a maintenant ses propres lignes de remontée, à sa gauche
+  (elles ne traversent plus les autres GRAFCET).
+
+========== Transfert direct et supervision (Arduino, Raspberry Pi Pico, Raspberry Pi) ==========
+Transfert direct, sans aucun autre logiciel (plus de copier-coller dans l'IDE Arduino)
+- Nouveau mode « Transfert / supervision » : choisir la carte, cliquer sur « ⬇ Transférer ».
+  Le GRAFCET (ou le ladder) est traduit automatiquement, envoyé par le câble USB, vérifié,
+  puis la supervision démarre toute seule. Fonctionne dans Chrome / Edge et dans la version installée.
+- Arduino Uno et Nano (ATmega328P) : GRAFCET DUO envoie un petit moteur d'exécution (firmware libre,
+  src/firmware/gdrt.c) et le programme traduit, par le bootloader d'origine de la carte (protocole STK500,
+  115200 bauds, et 57600 bauds pour les anciens Nano). Écriture vérifiée page par page.
+  Le moteur envoie les trames de supervision avec une empreinte du programme : GRAFCET DUO signale si le
+  programme de la carte n'est plus celui du dessin.
+- Raspberry Pi Pico (MicroPython) : le programme est traduit en MicroPython et enregistré dans le Pico
+  sous le nom main.py (il redémarre seul à chaque mise sous tension), puis supervisé par l'USB.
+- Raspberry Pi 4 / 5 : avec GRAFCET DUO installé sur le Raspberry Pi (version Linux ARM 64 bits),
+  le programme est traduit en Python (gpiozero), lancé directement sur les broches GPIO et supervisé ;
+  option « Relancer ce programme à chaque démarrage du Raspberry Pi ».
+- Nouveaux programmes générés : « Python (Raspberry Pi) » et « MicroPython (Pico) », lisibles et commentés.
+- Contacts à ouverture (bouton d'arrêt NF, arrêt d'urgence, fin de course NF) : l'entrée est inversée
+  automatiquement dans les programmes Arduino, Python et MicroPython (ar = 1 quand on appuie sur l'arrêt).
+- Affectation : nouvelles colonnes « Raspberry Pi » (numéro GPIO) et « Pico » (numéro GP).
+
+Schéma de raccordement
+- Nouvelle catégorie « Cartes programmables » : Arduino Uno R3 (toutes les broches, prise USB-B et jack),
+  Raspberry Pi 4 / 5 (connecteur GPIO 40 broches, numéros BCM, USB-C), Raspberry Pi Pico (40 broches).
+- Alimentations avec leurs embouts : bloc secteur 230 V ∼ / 9 V ⎓ à fiche jack 5,5 × 2,1 mm (centre +),
+  chargeurs 230 V ∼ / 5 V ⎓ USB avec câble USB-B ou micro-USB, alimentation Raspberry Pi USB-C 5,1 V.
+- Les broches GND, 5V, 3V3, VIN des cartes sont reconnues pour le contrôle des capteurs 3 fils.
+
+Interface
+- Deuxième ligne de menu en boutons 3D ; onglet « Ladder » (au lieu de « Ladder (Zelio) ») ;
+  bouton « ✎ Ladder direct » toujours visible pour commencer un programme en langage à contacts.
+- « 🎨 Couleurs » : couleur du menu du haut, des onglets, du fond de la deuxième ligne, des boutons
+  et couleur d'accent, au choix et mémorisées (le texte reste lisible automatiquement).
+- Recherche d'une nouvelle version au démarrage (et bouton dans « À propos ») : un bandeau propose
+  le téléchargement adapté à l'ordinateur.
+- « Fiche de saisie » (Zelio Soft, LOGO! Soft, Millenium…) ; « Ladder (texte) » dans les programmes générés.
+- Toutes les nouveautés traduites dans les 12 langues.
+
+========== Ladder direct, automates, capteurs ==========
+Programmer directement en ladder
+- Nouveau : un projet peut être programmé directement en langage à contacts, sans GRAFCET
+  (bouton « Programmer directement en ladder » sur la page de départ ou dans l'onglet Ladder ; le GRAFCET est conservé).
+- Grille fidèle au Zelio : 5 colonnes de contacts + 1 bobine par ligne ; contacts NO / NF, liaisons horizontales et verticales,
+  bobines ( ), (/), S, R, télérupteur, temporisations TT / RT (types A, C, B, L), compteurs CC / RC, commentaires de ligne.
+- Les lignes se relient automatiquement jusqu'à la bobine ; clavier : flèches, Suppr, N / F (contacts), B (bobine).
+- Simulation : clic sur un contact d'entrée pour l'actionner, le courant passe en vert, temporisations et compteurs affichés.
+- Programmes générés : équations, texte de saisie avec les repères de l'automate (NF en minuscule), OpenPLC (ST),
+  Arduino avec supervision ; fiche de saisie Zelio Soft 2 / Crouzet Soft / LOGO! Soft Comfort.
+
+Automates
+- Nouveaux modèles à 4 sorties : Schneider Zelio SR2A101FU (100-240 V AC, sans afficheur) et SR2B121BD (24 V DC),
+  Crouzet Millenium 3 CD12 (24 V DC, sorties O1 à O4), Siemens LOGO! 12/24RCE (L+ M, I1 à I8, sorties relais 10 A).
+- Automate RX03T dans le schéma (12-24 V DC, repères type Mitsubishi FX) : 8 entrées NPN X00 à X07 (commun XCOM),
+  7 sorties transistor Y00 à Y06 (communs YCOM) ; corrigé automatique adapté (entrées par le 0 V, charges en 24 V continu).
+- Tous les automates sont directement dans la palette du schéma de raccordement, avec toutes leurs bornes réelles
+  (face avant de chaque marque) ; choisir un automate dans la palette règle aussi l'onglet Affectation.
+
+Capteurs 3 fils et 2 fils
+- Détecteurs 2 fils (inductif, capacitif) : en série avec l'entrée, comme un bouton (BN côté +, BU côté 0 V).
+- Vraie représentation 3 fils : marron (BN) au +, bleu (BU) au 0 V, noir (BK) vers l'entrée de l'automate.
+- Un capteur non alimenté ne détecte pas (« non alimenté » en rouge) ; son voyant orange s'allume quand il détecte.
+- Fils colorés automatiquement (et couleur de fil au choix) ; contrôle du câblage dans le panneau du capteur.
+- Corrigé automatique dessiné en 3 fils.
+
+Confort
+- Couleurs de fond pastel au choix (9 teintes bien contrastées), mémorisées.
+- Toutes les nouveautés traduites dans les 12 langues.
+
+Soutenir le projet : ko-fi.com/djlatinjazz — contact : deltapassion@gmx.com

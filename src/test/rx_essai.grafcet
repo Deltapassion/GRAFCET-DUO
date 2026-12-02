@@ -1,0 +1,159 @@
+{
+ "title": "Essai RX03T - clignotant Y01, arret X07, voyant Y02 par X06",
+ "pitch": 70,
+ "po": {
+  "devices": [],
+  "showGraf": true
+ },
+ "steps": [
+  {
+   "id": "s10",
+   "num": 10,
+   "x": 260,
+   "y": 80,
+   "initial": true,
+   "actions": []
+  },
+  {
+   "id": "s11",
+   "num": 11,
+   "x": 260,
+   "y": 230,
+   "actions": [
+    "H1"
+   ]
+  },
+  {
+   "id": "s12",
+   "num": 12,
+   "x": 260,
+   "y": 380,
+   "actions": []
+  },
+  {
+   "id": "s20",
+   "num": 20,
+   "x": 760,
+   "y": 80,
+   "initial": true,
+   "actions": []
+  },
+  {
+   "id": "s21",
+   "num": 21,
+   "x": 760,
+   "y": 230,
+   "actions": [
+    "H2"
+   ]
+  }
+ ],
+ "transitions": [
+  {
+   "id": "t1",
+   "num": 1,
+   "x": 260,
+   "y": 155,
+   "rec": "/arret",
+   "up": [
+    "s10"
+   ],
+   "down": [
+    "s11"
+   ]
+  },
+  {
+   "id": "t2",
+   "num": 2,
+   "x": 260,
+   "y": 305,
+   "rec": "1s/X11",
+   "up": [
+    "s11"
+   ],
+   "down": [
+    "s12"
+   ]
+  },
+  {
+   "id": "t3",
+   "num": 3,
+   "x": 260,
+   "y": 455,
+   "rec": "1s/X12",
+   "up": [
+    "s12"
+   ],
+   "down": [
+    "s11"
+   ]
+  },
+  {
+   "id": "t4",
+   "num": 4,
+   "x": 420,
+   "y": 305,
+   "rec": "arret",
+   "up": [
+    "s11"
+   ],
+   "down": [
+    "s10"
+   ]
+  },
+  {
+   "id": "t5",
+   "num": 5,
+   "x": 420,
+   "y": 455,
+   "rec": "arret",
+   "up": [
+    "s12"
+   ],
+   "down": [
+    "s10"
+   ]
+  },
+  {
+   "id": "t6",
+   "num": 6,
+   "x": 760,
+   "y": 155,
+   "rec": "bp",
+   "up": [
+    "s20"
+   ],
+   "down": [
+    "s21"
+   ]
+  },
+  {
+   "id": "t7",
+   "num": 7,
+   "x": 760,
+   "y": 305,
+   "rec": "/bp",
+   "up": [
+    "s21"
+   ],
+   "down": [
+    "s20"
+   ]
+  }
+ ],
+ "mapping": {
+  "types": {},
+  "zelio": {
+   "arret": "X07",
+   "bp": "X06",
+   "H1": "Y01",
+   "H2": "Y02"
+  },
+  "openplc": {},
+  "arduino": {},
+  "pullup": false,
+  "method": "mem",
+  "zelioModel": "RX03T",
+  "target": "rx"
+ }
+}

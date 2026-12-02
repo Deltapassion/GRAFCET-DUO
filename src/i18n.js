@@ -7,7 +7,7 @@ var I18N = (function () {
     ['el', 'Ελληνικά'], ['zh', '中文'], ['ru', 'Русский'], ['uk', 'Українська'], ['ar', 'العربية'], ['sq', 'Shqip']];
   const DICTS = /*DICTS*/ {};
   let lang = 'fr', dict = null, tpl = null, obs = null;
-  const SKIP = '#canvas, #poGrafSvg, #schSvg [data-lab], pre, script, style, textarea, .notr';
+  const SKIP = '#canvas, #poGrafSvg, #ldSvg, #schSvg [data-lab], pre, script, style, textarea, .notr';
   const HAS_WORD = /[A-Za-zÀ-ÿ]{2,}/;
   const ID = /^(?:[A-Za-z]{1,4}\d+[+\-−]?|[A-Za-z][+\-−]|—|\d+(?:[.,]\d+)?\s?(?:%|s|ms|L|V|A|px)?)$/;
   const norm = (s) => s.replace(/\s+/g, ' ').trim();
@@ -41,7 +41,7 @@ var I18N = (function () {
       if (r !== null) return r + ' ' + tail.join(' ');
     }
     // ponctuation en tête ou en fin (« : ET », « (ou », « 6 sorties · »)
-    const pm = k.match(/^([\s:·,;(—–-]+)(.*?)([\s:·,;)—–-]*)$/);
+    const pm = k.match(/^([\s:·,;(—–⚠✔-]+)(.*?)([\s:·,;)—–-]*)$/);
     if (pm && (pm[1] || pm[3]) && pm[2] && HAS_WORD.test(pm[2])) { r = look(pm[2]); if (r !== null) return pm[1] + r + pm[3]; }
     const pe = k.match(/^(.*?)([\s:·,;)—–-]+)$/);
     if (pe && pe[1] && HAS_WORD.test(pe[1])) { r = look(pe[1]); if (r !== null) return r + pe[2]; }
