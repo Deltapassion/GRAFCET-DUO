@@ -54,7 +54,9 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
           TARGET: ${{ matrix.target }}
           ARCH: ${{ matrix.arch }}
-        run: npx --no-install electron-builder --"$TARGET" --"$ARCH" --publish never
+        run: |
+          rm -rf dist
+          npx --no-install electron-builder --"$TARGET" --"$ARCH" --publish never
       - name: Vérifier les fichiers produits
         shell: bash
         env:
@@ -66,8 +68,18 @@ jobs:
           target=os.environ['TARGET']; arch=os.environ['ARCH']; dist=pathlib.Path('desktop/dist')
           expected={'win':['GRAFCET-DUO-Windows-Setup.exe','GRAFCET-DUO-Windows-portable.exe',f'GRAFCET-DUO-Windows-{arch}.zip'], 'mac':[f'GRAFCET-DUO-macOS-{arch}.dmg',f'GRAFCET-DUO-macOS-{arch}.zip'], 'linux':[f'GRAFCET-DUO-Linux-{arch}.AppImage',f'GRAFCET-DUO-Linux-{arch}.deb',f'GRAFCET-DUO-Linux-{arch}.tar.gz']}[target]
           out=pathlib.Path('release-files');out.mkdir(exist_ok=True)
+          print('Fichiers produits :', ', '.join(sorted(p.name for p in dist.iterdir() if p.is_file())))
           for name in expected:
               p=dist/name
+              if not p.is_file() and target=='linux':
+                  # One architecture per runner; electron-builder may omit x64 or use x86_64/amd64.
+                  suffix=next(ext for ext in ('.AppImage','.deb','.tar.gz') if name.endswith(ext))
+                  candidates=[f for f in dist.iterdir() if f.is_file() and f.name.lower().endswith(suffix.lower()) and f.stat().st_size>0]
+                  if len(candidates)==1:
+                      p=candidates[0]
+                      print('Normalisation :',p.name,'->',name)
+                  else:
+                      raise SystemExit('Format absent ou ambigu : '+suffix+' ; candidats : '+str([f.name for f in candidates]))
               if not p.is_file() or p.stat().st_size==0: raise SystemExit('Fichier de compilation absent : '+str(p))
               shutil.copy2(p,out/name)
               print(name,p.stat().st_size)
