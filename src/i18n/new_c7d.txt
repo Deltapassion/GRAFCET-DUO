@@ -1,0 +1,233 @@
+fr: vérification des appareils trouvés…
+en: checking the devices found…
+es: comprobando los equipos encontrados…
+pt: a verificar os aparelhos encontrados…
+de: Prüfung der gefundenen Geräte…
+it: verifica dei dispositivi trovati…
+el: έλεγχος των συσκευών που βρέθηκαν…
+zh: 正在检查找到的设备……
+ru: проверка найденных устройств…
+uk: перевірка знайдених пристроїв…
+ar: جارٍ التحقق من الأجهزة التي عُثر عليها…
+sq: po verifikohen pajisjet e gjetura…
+
+fr: Liaison USB coupée.
+en: USB link lost.
+es: Enlace USB cortado.
+pt: Ligação USB cortada.
+de: USB-Verbindung getrennt.
+it: Collegamento USB interrotto.
+el: Η σύνδεση USB διακόπηκε.
+zh: USB 连接已断开。
+ru: Связь USB прервана.
+uk: Зв'язок USB перервано.
+ar: انقطع اتصال USB.
+sq: Lidhja USB u ndërpre.
+
+fr: Nom du système dans la liste « Système prêt » :
+en: Name of the system in the “Ready-made system” list:
+es: Nombre del sistema en la lista «Sistema listo»:
+pt: Nome do sistema na lista «Sistema pronto»:
+de: Name des Systems in der Liste „Fertiges System“:
+it: Nome del sistema nell'elenco «Sistema pronto»:
+el: Όνομα του συστήματος στη λίστα «Έτοιμο σύστημα»:
+zh: 在“现成系统”列表中的系统名称：
+ru: Название системы в списке «Готовая система»:
+uk: Назва системи у списку «Готова система»:
+ar: اسم النظام في قائمة «نظام جاهز»:
+sq: Emri i sistemit në listën «Sistem i gatshëm»:
+
+fr: Un système porte déjà ce nom : le remplacer ?
+en: A system already has this name: replace it?
+es: Ya hay un sistema con este nombre: ¿sustituirlo?
+pt: Já existe um sistema com este nome: substituí-lo?
+de: Ein System mit diesem Namen existiert bereits: ersetzen?
+it: Esiste già un sistema con questo nome: sostituirlo?
+el: Υπάρχει ήδη σύστημα με αυτό το όνομα: αντικατάσταση;
+zh: 已有同名系统：要替换吗？
+ru: Система с таким именем уже есть: заменить?
+uk: Система з такою назвою вже є: замінити?
+ar: يوجد نظام بهذا الاسم: هل تريد استبداله؟
+sq: Një sistem e ka tashmë këtë emër: ta zëvendësoj?
+
+fr: « {} » est ajouté à la liste « Système prêt » (rubrique « Mes systèmes »).
+en: “{}” has been added to the “Ready-made system” list (“My systems” section).
+es: «{}» se ha añadido a la lista «Sistema listo» (sección «Mis sistemas»).
+pt: «{}» foi adicionado à lista «Sistema pronto» (secção «Os meus sistemas»).
+de: „{}“ wurde der Liste „Fertiges System“ hinzugefügt (Rubrik „Meine Systeme“).
+it: «{}» è stato aggiunto all'elenco «Sistema pronto» (sezione «I miei sistemi»).
+el: Το «{}» προστέθηκε στη λίστα «Έτοιμο σύστημα» (ενότητα «Τα συστήματά μου»).
+zh: “{}”已添加到“现成系统”列表（“我的系统”分组）。
+ru: «{}» добавлена в список «Готовая система» (раздел «Мои системы»).
+uk: «{}» додано до списку «Готова система» (розділ «Мої системи»).
+ar: أُضيف «{}» إلى قائمة «نظام جاهز» (قسم «أنظمتي»).
+sq: «{}» u shtua në listën «Sistem i gatshëm» (rubrika «Sistemet e mia»).
+
+fr: Retirer « {} » de la liste ?
+en: Remove “{}” from the list?
+es: ¿Quitar «{}» de la lista?
+pt: Retirar «{}» da lista?
+de: „{}“ aus der Liste entfernen?
+it: Togliere «{}» dall'elenco?
+el: Αφαίρεση του «{}» από τη λίστα;
+zh: 要从列表中移除“{}”吗？
+ru: Убрать «{}» из списка?
+uk: Прибрати «{}» зі списку?
+ar: هل تريد إزالة «{}» من القائمة؟
+sq: Të hiqet «{}» nga lista?
+
+fr: La partie opérative est vide : ajoutez d'abord des appareils.
+en: The operative part is empty: add devices first.
+es: La parte operativa está vacía: añada primero equipos.
+pt: A parte operativa está vazia: adicione primeiro aparelhos.
+de: Der Arbeitsteil ist leer: zuerst Geräte hinzufügen.
+it: La parte operativa è vuota: aggiungete prima dei dispositivi.
+el: Το επιχειρησιακό μέρος είναι κενό: προσθέστε πρώτα συσκευές.
+zh: 操作部分为空：请先添加设备。
+ru: Исполнительная часть пуста: сначала добавьте устройства.
+uk: Виконавча частина порожня: спочатку додайте пристрої.
+ar: الجزء التشغيلي فارغ: أضف أجهزة أولًا.
+sq: Pjesa operative është bosh: shtoni fillimisht pajisje.
+
+fr: Enregistrement impossible (mémoire du navigateur pleine ?) : utilisez « Exporter ».
+en: Cannot save (browser storage full?): use “Export”.
+es: No se puede guardar (¿memoria del navegador llena?): use «Exportar».
+pt: Não é possível guardar (memória do navegador cheia?): use «Exportar».
+de: Speichern nicht möglich (Browserspeicher voll?): „Exportieren“ verwenden.
+it: Salvataggio impossibile (memoria del browser piena?): usate «Esporta».
+el: Αδύνατη η αποθήκευση (γεμάτη μνήμη προγράμματος περιήγησης;): χρησιμοποιήστε «Εξαγωγή».
+zh: 无法保存（浏览器存储已满？）：请使用“导出”。
+ru: Сохранение невозможно (память браузера заполнена?): используйте «Экспорт».
+uk: Збереження неможливе (пам'ять браузера заповнена?): використайте «Експорт».
+ar: تعذّر الحفظ (ذاكرة المتصفح ممتلئة؟): استخدم «تصدير».
+sq: Ruajtja e pamundur (memoria e shfletuesit plot?): përdorni «Eksporto».
+
+fr: Ce fichier n'est pas une partie opérative GRAFCET DUO (.gdpo).
+en: This file is not a GRAFCET DUO operative part (.gdpo).
+es: Este archivo no es una parte operativa de GRAFCET DUO (.gdpo).
+pt: Este ficheiro não é uma parte operativa GRAFCET DUO (.gdpo).
+de: Diese Datei ist kein GRAFCET-DUO-Arbeitsteil (.gdpo).
+it: Questo file non è una parte operativa GRAFCET DUO (.gdpo).
+el: Αυτό το αρχείο δεν είναι επιχειρησιακό μέρος GRAFCET DUO (.gdpo).
+zh: 此文件不是 GRAFCET DUO 操作部分（.gdpo）。
+ru: Этот файл не является исполнительной частью GRAFCET DUO (.gdpo).
+uk: Цей файл не є виконавчою частиною GRAFCET DUO (.gdpo).
+ar: هذا الملف ليس جزءًا تشغيليًا من GRAFCET DUO (.gdpo).
+sq: Ky skedar nuk është pjesë operative GRAFCET DUO (.gdpo).
+
+fr: Ce système a été enregistré sans GRAFCET : GRAFCET vierge.
+en: This system was saved without a GRAFCET: blank GRAFCET.
+es: Este sistema se guardó sin GRAFCET: GRAFCET vacío.
+pt: Este sistema foi guardado sem GRAFCET: GRAFCET vazio.
+de: Dieses System wurde ohne GRAFCET gespeichert: leerer GRAFCET.
+it: Questo sistema è stato salvato senza GRAFCET: GRAFCET vuoto.
+el: Αυτό το σύστημα αποθηκεύτηκε χωρίς GRAFCET: κενό GRAFCET.
+zh: 此系统保存时没有 GRAFCET：GRAFCET 为空。
+ru: Эта система сохранена без GRAFCET: пустой GRAFCET.
+uk: Цю систему збережено без GRAFCET: порожній GRAFCET.
+ar: حُفظ هذا النظام بدون GRAFCET: مخطط GRAFCET فارغ.
+sq: Ky sistem u ruajt pa GRAFCET: GRAFCET bosh.
+
+fr: Mes systèmes
+en: My systems
+es: Mis sistemas
+pt: Os meus sistemas
+de: Meine Systeme
+it: I miei sistemi
+el: Τα συστήματά μου
+zh: 我的系统
+ru: Мои системы
+uk: Мої системи
+ar: أنظمتي
+sq: Sistemet e mia
+
+fr: 💾 Ajouter à la liste
+en: 💾 Add to the list
+es: 💾 Añadir a la lista
+pt: 💾 Adicionar à lista
+de: 💾 Zur Liste hinzufügen
+it: 💾 Aggiungi all'elenco
+el: 💾 Προσθήκη στη λίστα
+zh: 💾 添加到列表
+ru: 💾 Добавить в список
+uk: 💾 Додати до списку
+ar: 💾 إضافة إلى القائمة
+sq: 💾 Shto në listë
+
+fr: ⬇ Exporter
+en: ⬇ Export
+es: ⬇ Exportar
+pt: ⬇ Exportar
+de: ⬇ Exportieren
+it: ⬇ Esporta
+el: ⬇ Εξαγωγή
+zh: ⬇ 导出
+ru: ⬇ Экспорт
+uk: ⬇ Експорт
+ar: ⬇ تصدير
+sq: ⬇ Eksporto
+
+fr: ⬆ Importer
+en: ⬆ Import
+es: ⬆ Importar
+pt: ⬆ Importar
+de: ⬆ Importieren
+it: ⬆ Importa
+el: ⬆ Εισαγωγή
+zh: ⬆ 导入
+ru: ⬆ Импорт
+uk: ⬆ Імпорт
+ar: ⬆ استيراد
+sq: ⬆ Importo
+
+fr: Ajouter cette partie opérative (avec son GRAFCET comme corrigé) à la liste « Système prêt », rubrique « Mes systèmes »
+en: Add this operative part (with its GRAFCET as the answer key) to the “Ready-made system” list, “My systems” section
+es: Añadir esta parte operativa (con su GRAFCET como corrección) a la lista «Sistema listo», sección «Mis sistemas»
+pt: Adicionar esta parte operativa (com o seu GRAFCET como correção) à lista «Sistema pronto», secção «Os meus sistemas»
+de: Diesen Arbeitsteil (mit seinem GRAFCET als Lösung) der Liste „Fertiges System“, Rubrik „Meine Systeme“, hinzufügen
+it: Aggiungere questa parte operativa (con il suo GRAFCET come correzione) all'elenco «Sistema pronto», sezione «I miei sistemi»
+el: Προσθήκη αυτού του επιχειρησιακού μέρους (με το GRAFCET του ως λύση) στη λίστα «Έτοιμο σύστημα», ενότητα «Τα συστήματά μου»
+zh: 将此操作部分（及其 GRAFCET 作为参考答案）添加到“现成系统”列表的“我的系统”分组
+ru: Добавить эту исполнительную часть (с её GRAFCET как решением) в список «Готовая система», раздел «Мои системы»
+uk: Додати цю виконавчу частину (з її GRAFCET як розв'язком) до списку «Готова система», розділ «Мої системи»
+ar: إضافة هذا الجزء التشغيلي (مع GRAFCET الخاص به كحلّ) إلى قائمة «نظام جاهز»، قسم «أنظمتي»
+sq: Shto këtë pjesë operative (me GRAFCET-in e saj si zgjidhje) në listën «Sistem i gatshëm», rubrika «Sistemet e mia»
+
+fr: Enregistrer cette partie opérative dans un fichier .gdpo (pour un autre ordinateur ou un collègue)
+en: Save this operative part in a .gdpo file (for another computer or a colleague)
+es: Guardar esta parte operativa en un archivo .gdpo (para otro ordenador o un colega)
+pt: Guardar esta parte operativa num ficheiro .gdpo (para outro computador ou um colega)
+de: Diesen Arbeitsteil in einer .gdpo-Datei speichern (für einen anderen Computer oder Kollegen)
+it: Salvare questa parte operativa in un file .gdpo (per un altro computer o un collega)
+el: Αποθήκευση αυτού του επιχειρησιακού μέρους σε αρχείο .gdpo (για άλλον υπολογιστή ή συνάδελφο)
+zh: 将此操作部分保存为 .gdpo 文件（供其他电脑或同事使用）
+ru: Сохранить эту исполнительную часть в файл .gdpo (для другого компьютера или коллеги)
+uk: Зберегти цю виконавчу частину у файл .gdpo (для іншого комп'ютера або колеги)
+ar: حفظ هذا الجزء التشغيلي في ملف ‎.gdpo (لحاسوب آخر أو لزميل)
+sq: Ruaj këtë pjesë operative në një skedar .gdpo (për një kompjuter tjetër ose një koleg)
+
+fr: Ajouter à la liste une partie opérative enregistrée dans un fichier .gdpo
+en: Add to the list an operative part saved in a .gdpo file
+es: Añadir a la lista una parte operativa guardada en un archivo .gdpo
+pt: Adicionar à lista uma parte operativa guardada num ficheiro .gdpo
+de: Einen in einer .gdpo-Datei gespeicherten Arbeitsteil der Liste hinzufügen
+it: Aggiungere all'elenco una parte operativa salvata in un file .gdpo
+el: Προσθήκη στη λίστα επιχειρησιακού μέρους αποθηκευμένου σε αρχείο .gdpo
+zh: 将保存在 .gdpo 文件中的操作部分添加到列表
+ru: Добавить в список исполнительную часть, сохранённую в файле .gdpo
+uk: Додати до списку виконавчу частину, збережену у файлі .gdpo
+ar: إضافة جزء تشغيلي محفوظ في ملف ‎.gdpo إلى القائمة
+sq: Shto në listë një pjesë operative të ruajtur në skedar .gdpo
+
+fr: Retirer ce système de « Mes systèmes »
+en: Remove this system from “My systems”
+es: Quitar este sistema de «Mis sistemas»
+pt: Retirar este sistema de «Os meus sistemas»
+de: Dieses System aus „Meine Systeme“ entfernen
+it: Togliere questo sistema da «I miei sistemi»
+el: Αφαίρεση αυτού του συστήματος από «Τα συστήματά μου»
+zh: 从“我的系统”中移除此系统
+ru: Убрать эту систему из «Мои системы»
+uk: Прибрати цю систему з «Мої системи»
+ar: إزالة هذا النظام من «أنظمتي»
+sq: Hiq këtë sistem nga «Sistemet e mia»

@@ -1,0 +1,33 @@
+GRAFCET DUO 1.2.4 — compilation automatique GitHub Actions
+========================================================
+Cette archive est une mise à jour à superposer au dépôt existant, PAS un dépôt complet.
+Conserver docs/index.html, les notices, les sources et les bibliothèques déjà présentes.
+Ne pas déposer ce ZIP tel quel dans le dépôt GitHub : décompresser puis commit/push.
+
+1. Décompresser à la racine du clone local du dépôt GRAFCET-DUO, en remplaçant les fichiers correspondants.
+2. Vérifier la présence de .github/workflows/grafcet-duo-build.yml (dossier caché sur certains systèmes).
+3. Si un ancien workflow de compilation est présent et se déclenche sur les mêmes tags, le désactiver dans Actions, sans toucher au workflow GitHub Pages.
+4. Commit et push sur la branche par défaut du dépôt (main si c'est son nom).
+5. Dans GitHub > Actions > GRAFCET DUO - Compilation et publication > Run workflow,
+   sélectionner la branche mise à jour. Laisser publish décoché pour un essai ou le cocher pour publier la Release.
+6. Pour les versions suivantes, un push du tag vX.Y.Z lance automatiquement les builds et la publication.
+   Les trois HTML et desktop/package.json doivent porter la même version ; les trois HTML doivent être identiques.
+   Si le tag v1.2.4 existe et désigne un ancien commit, le workflow refuse de le déplacer :
+   utiliser un nouveau numéro de version cohérent. Aucun tag n'est supprimé ou déplacé automatiquement.
+
+Formats : Windows x64 (portable, installateur, ZIP), macOS Intel et Apple Silicon (DMG, ZIP),
+Linux x64 et ARM64 (AppImage, DEB, tar.gz ; ARM64 pour Raspberry Pi OS 64 bits), HTML et ZIP web.
+Les exécutables ne sont pas signés par certificat. Les fichiers de la Release gardent les noms prévus par package.json.
+Si la Release du même tag existe déjà et correspond au même commit, les assets homonymes sont remplacés.
+La Release n'est créée/actualisée qu'après réussite de tous les jobs de compilation ; SHA256SUMS.txt est ajouté.
+
+Le workflow installe les dépendances Electron prévues par le package.json existant et utilise le lockfile s'il existe.
+Il ne reconstruit pas le HTML via src/build.js : il empaquette le HTML autonome déjà corrigé.
+Le script de préparation copie le HTML dans desktop/app, extrait ses firmwares et conserve les ressources existantes.
+Si afterpack.js est absent, le script désactive ce hook uniquement sur le runner, avec un avertissement.
+Les icônes de secours viennent du favicon de GRAFCET DUO, et la licence de secours est la GNU GPL v3.
+
+Tests locaux : structure YAML, syntaxe JavaScript, préparation des ressources, concordance de version,
+identité des HTML, extraction de 3 firmwares, rejet d'un tag de version incorrecte.
+Non testé : téléchargement de dépendances, compilation Electron réelle, exécution des binaires et publication distante.
+Le dépôt distant et ses anciens workflows n'ont pas pu être inspectés ; aucun fichier distant n'a été changé.

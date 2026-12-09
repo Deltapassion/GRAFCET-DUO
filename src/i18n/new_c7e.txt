@@ -1,0 +1,64 @@
+fr: À côté
+en: Beside
+es: Al lado
+pt: Ao lado
+de: Daneben
+it: Accanto
+el: Δίπλα
+zh: 旁边显示
+ru: Рядом
+uk: Поруч
+ar: بجانبه
+sq: Anash
+
+fr: Modifier
+en: Edit
+es: Modificar
+pt: Modificar
+de: Bearbeiten
+it: Modifica
+el: Επεξεργασία
+zh: 修改
+ru: Изменить
+uk: Змінити
+ar: تعديل
+sq: Ndrysho
+
+fr: Pas encore de programme ladder dans ce projet.
+en: No ladder program in this project yet.
+es: Todavía no hay programa ladder en este proyecto.
+pt: Ainda não há programa ladder neste projeto.
+de: Noch kein Ladder-Programm in diesem Projekt.
+it: Ancora nessun programma ladder in questo progetto.
+el: Δεν υπάρχει ακόμα πρόγραμμα ladder σε αυτό το έργο.
+zh: 本项目中还没有梯形图程序。
+ru: В этом проекте ещё нет программы ladder.
+uk: У цьому проєкті ще немає програми ladder.
+ar: لا يوجد بعد برنامج ladder في هذا المشروع.
+sq: Ende nuk ka program ladder në këtë projekt.
+
+fr: Le GRAFCET de ce projet est encore vide.
+en: This project's GRAFCET is still empty.
+es: El GRAFCET de este proyecto aún está vacío.
+pt: O GRAFCET deste projeto ainda está vazio.
+de: Der GRAFCET dieses Projekts ist noch leer.
+it: Il GRAFCET di questo progetto è ancora vuoto.
+el: Το GRAFCET αυτού του έργου είναι ακόμα κενό.
+zh: 本项目的 GRAFCET 仍为空。
+ru: GRAFCET этого проекта ещё пуст.
+uk: GRAFCET цього проєкту ще порожній.
+ar: مخطط GRAFCET لهذا المشروع ما زال فارغًا.
+sq: GRAFCET i këtij projekti është ende bosh.
+
+fr: Le programme est déjà la traduction du GRAFCET actuel (GRAFCET affiché à côté) : il suit ses modifications.
+en: The program is already the translation of the current GRAFCET (shown beside it): it follows its changes.
+es: El programa ya es la traducción del GRAFCET actual (mostrado al lado): sigue sus modificaciones.
+pt: O programa já é a tradução do GRAFCET atual (mostrado ao lado): segue as suas modificações.
+de: Das Programm ist bereits die Übersetzung des aktuellen GRAFCET (daneben angezeigt): es folgt seinen Änderungen.
+it: Il programma è già la traduzione del GRAFCET attuale (mostrato accanto): ne segue le modifiche.
+el: Το πρόγραμμα είναι ήδη η μετάφραση του τρέχοντος GRAFCET (εμφανίζεται δίπλα): ακολουθεί τις αλλαγές του.
+zh: 程序已经是当前 GRAFCET 的转换结果（显示在旁边）：会跟随其修改。
+ru: Программа уже является переводом текущего GRAFCET (показан рядом): она следует за его изменениями.
+uk: Програма вже є перекладом поточного GRAFCET (показаний поруч): вона стежить за його змінами.
+ar: البرنامج هو بالفعل ترجمة GRAFCET الحالي (المعروض بجانبه): يتبع تعديلاته.
+sq: Programi është tashmë përkthimi i GRAFCET aktual (shfaqur anash): ndjek ndryshimet e tij.

@@ -1,0 +1,571 @@
+fr: Automates du commerce (supervision)
+en: Commercial PLCs (monitoring)
+es: Autómatas comerciales (supervisión)
+pt: Autómatos comerciais (supervisão)
+de: Handelsübliche Steuerungen (Überwachung)
+it: PLC commerciali (supervisione)
+el: Εμπορικά PLC (εποπτεία)
+zh: 商用 PLC（监控）
+ru: Серийные контроллеры (мониторинг)
+uk: Серійні контролери (моніторинг)
+ar: المتحكمات التجارية (المراقبة)
+sq: Automatet tregtare (mbikëqyrje)
+
+fr: Siemens LOGO! 8 (Ethernet)
+en: Siemens LOGO! 8 (Ethernet)
+es: Siemens LOGO! 8 (Ethernet)
+pt: Siemens LOGO! 8 (Ethernet)
+de: Siemens LOGO! 8 (Ethernet)
+it: Siemens LOGO! 8 (Ethernet)
+el: Siemens LOGO! 8 (Ethernet)
+zh: Siemens LOGO! 8（以太网）
+ru: Siemens LOGO! 8 (Ethernet)
+uk: Siemens LOGO! 8 (Ethernet)
+ar: Siemens LOGO! 8 (إيثرنت)
+sq: Siemens LOGO! 8 (Ethernet)
+
+fr: Siemens LOGO! 0BA4 à 0BA6 (câble PC USB)
+en: Siemens LOGO! 0BA4 to 0BA6 (USB PC cable)
+es: Siemens LOGO! 0BA4 a 0BA6 (cable PC USB)
+pt: Siemens LOGO! 0BA4 a 0BA6 (cabo PC USB)
+de: Siemens LOGO! 0BA4 bis 0BA6 (PC-Kabel USB)
+it: Siemens LOGO! da 0BA4 a 0BA6 (cavo PC USB)
+el: Siemens LOGO! 0BA4 έως 0BA6 (καλώδιο PC USB)
+zh: Siemens LOGO! 0BA4 至 0BA6（USB 编程电缆）
+ru: Siemens LOGO! 0BA4–0BA6 (кабель ПК USB)
+uk: Siemens LOGO! 0BA4–0BA6 (кабель ПК USB)
+ar: Siemens LOGO! 0BA4 إلى 0BA6 (كابل حاسوب USB)
+sq: Siemens LOGO! 0BA4 deri 0BA6 (kabllo PC USB)
+
+fr: Schneider Zelio Logic SR2 / SR3 (câble USB SR2USB01)
+en: Schneider Zelio Logic SR2 / SR3 (SR2USB01 USB cable)
+es: Schneider Zelio Logic SR2 / SR3 (cable USB SR2USB01)
+pt: Schneider Zelio Logic SR2 / SR3 (cabo USB SR2USB01)
+de: Schneider Zelio Logic SR2 / SR3 (USB-Kabel SR2USB01)
+it: Schneider Zelio Logic SR2 / SR3 (cavo USB SR2USB01)
+el: Schneider Zelio Logic SR2 / SR3 (καλώδιο USB SR2USB01)
+zh: Schneider Zelio Logic SR2 / SR3（USB 电缆 SR2USB01）
+ru: Schneider Zelio Logic SR2 / SR3 (USB-кабель SR2USB01)
+uk: Schneider Zelio Logic SR2 / SR3 (USB-кабель SR2USB01)
+ar: Schneider Zelio Logic SR2 / SR3 (كابل USB SR2USB01)
+sq: Schneider Zelio Logic SR2 / SR3 (kabllo USB SR2USB01)
+
+fr: LOGO! : le programme se transfère avec LOGO!Soft Comfort (programme ladder de l'onglet Programme, mêmes repères). GRAFCET DUO supervise ensuite l'automate par le réseau : « 📡 Superviser ».
+en: LOGO!: the program is transferred with LOGO!Soft Comfort (ladder program from the Program tab, same addresses). GRAFCET DUO then monitors the PLC over the network: “📡 Monitor”.
+es: LOGO!: el programa se transfiere con LOGO!Soft Comfort (programa ladder de la pestaña Programa, mismas direcciones). Después GRAFCET DUO supervisa el autómata por la red: «📡 Supervisar».
+pt: LOGO!: o programa é transferido com o LOGO!Soft Comfort (programa ladder do separador Programa, mesmos endereços). Depois o GRAFCET DUO supervisiona o autómato pela rede: «📡 Supervisionar».
+de: LOGO!: Das Programm wird mit LOGO!Soft Comfort übertragen (KOP-Programm aus dem Reiter Programm, gleiche Adressen). GRAFCET DUO überwacht die Steuerung anschließend über das Netzwerk: „📡 Überwachen“.
+it: LOGO!: il programma si trasferisce con LOGO!Soft Comfort (programma ladder della scheda Programma, stessi indirizzi). GRAFCET DUO supervisiona poi il PLC tramite la rete: «📡 Supervisiona».
+el: LOGO!: το πρόγραμμα μεταφέρεται με το LOGO!Soft Comfort (πρόγραμμα ladder από την καρτέλα Πρόγραμμα, ίδιες διευθύνσεις). Στη συνέχεια το GRAFCET DUO εποπτεύει το PLC μέσω δικτύου: «📡 Εποπτεία».
+zh: LOGO!：程序用 LOGO!Soft Comfort 传送（“程序”标签页中的梯形图程序，地址相同）。之后 GRAFCET DUO 通过网络监控 PLC：“📡 监控”。
+ru: LOGO!: программа передаётся с помощью LOGO!Soft Comfort (релейная программа из вкладки «Программа», те же адреса). Затем GRAFCET DUO наблюдает за контроллером по сети: «📡 Мониторинг».
+uk: LOGO!: програма передається за допомогою LOGO!Soft Comfort (релейна програма з вкладки «Програма», ті самі адреси). Потім GRAFCET DUO спостерігає за контролером через мережу: «📡 Моніторинг».
+ar: LOGO!: يُنقل البرنامج باستخدام LOGO!Soft Comfort (برنامج السلم من تبويب البرنامج، بالعناوين نفسها). ثم يراقب GRAFCET DUO المتحكم عبر الشبكة: «📡 مراقبة».
+sq: LOGO!: programi transferohet me LOGO!Soft Comfort (programi ladder nga skeda Programi, të njëjtat adresa). Më pas GRAFCET DUO mbikëqyr automatin përmes rrjetit: «📡 Mbikëqyr».
+
+fr: LOGO! : le programme se transfère avec LOGO!Soft Comfort (programme ladder de l'onglet Programme, mêmes repères). Fermez ensuite LOGO!Soft Comfort et cliquez sur « 📡 Superviser ».
+en: LOGO!: the program is transferred with LOGO!Soft Comfort (ladder program from the Program tab, same addresses). Then close LOGO!Soft Comfort and click “📡 Monitor”.
+es: LOGO!: el programa se transfiere con LOGO!Soft Comfort (programa ladder de la pestaña Programa, mismas direcciones). Después cierre LOGO!Soft Comfort y haga clic en «📡 Supervisar».
+pt: LOGO!: o programa é transferido com o LOGO!Soft Comfort (programa ladder do separador Programa, mesmos endereços). Depois feche o LOGO!Soft Comfort e clique em «📡 Supervisionar».
+de: LOGO!: Das Programm wird mit LOGO!Soft Comfort übertragen (KOP-Programm aus dem Reiter Programm, gleiche Adressen). Schließen Sie dann LOGO!Soft Comfort und klicken Sie auf „📡 Überwachen“.
+it: LOGO!: il programma si trasferisce con LOGO!Soft Comfort (programma ladder della scheda Programma, stessi indirizzi). Chiudete poi LOGO!Soft Comfort e fate clic su «📡 Supervisiona».
+el: LOGO!: το πρόγραμμα μεταφέρεται με το LOGO!Soft Comfort (πρόγραμμα ladder από την καρτέλα Πρόγραμμα, ίδιες διευθύνσεις). Κλείστε μετά το LOGO!Soft Comfort και πατήστε «📡 Εποπτεία».
+zh: LOGO!：程序用 LOGO!Soft Comfort 传送（“程序”标签页中的梯形图程序，地址相同）。然后关闭 LOGO!Soft Comfort，点击“📡 监控”。
+ru: LOGO!: программа передаётся с помощью LOGO!Soft Comfort (релейная программа из вкладки «Программа», те же адреса). Затем закройте LOGO!Soft Comfort и нажмите «📡 Мониторинг».
+uk: LOGO!: програма передається за допомогою LOGO!Soft Comfort (релейна програма з вкладки «Програма», ті самі адреси). Потім закрийте LOGO!Soft Comfort і натисніть «📡 Моніторинг».
+ar: LOGO!: يُنقل البرنامج باستخدام LOGO!Soft Comfort (برنامج السلم من تبويب البرنامج، بالعناوين نفسها). ثم أغلق LOGO!Soft Comfort وانقر «📡 مراقبة».
+sq: LOGO!: programi transferohet me LOGO!Soft Comfort (programi ladder nga skeda Programi, të njëjtat adresa). Më pas mbyllni LOGO!Soft Comfort dhe klikoni «📡 Mbikëqyr».
+
+fr: Zelio : le programme se transfère avec Zelio Soft 2 (programme ladder de l'onglet Programme, mêmes repères). Fermez ensuite Zelio Soft 2 et cliquez sur « 📡 Superviser ».
+en: Zelio: the program is transferred with Zelio Soft 2 (ladder program from the Program tab, same addresses). Then close Zelio Soft 2 and click “📡 Monitor”.
+es: Zelio: el programa se transfiere con Zelio Soft 2 (programa ladder de la pestaña Programa, mismas direcciones). Después cierre Zelio Soft 2 y haga clic en «📡 Supervisar».
+pt: Zelio: o programa é transferido com o Zelio Soft 2 (programa ladder do separador Programa, mesmos endereços). Depois feche o Zelio Soft 2 e clique em «📡 Supervisionar».
+de: Zelio: Das Programm wird mit Zelio Soft 2 übertragen (KOP-Programm aus dem Reiter Programm, gleiche Adressen). Schließen Sie dann Zelio Soft 2 und klicken Sie auf „📡 Überwachen“.
+it: Zelio: il programma si trasferisce con Zelio Soft 2 (programma ladder della scheda Programma, stessi indirizzi). Chiudete poi Zelio Soft 2 e fate clic su «📡 Supervisiona».
+el: Zelio: το πρόγραμμα μεταφέρεται με το Zelio Soft 2 (πρόγραμμα ladder από την καρτέλα Πρόγραμμα, ίδιες διευθύνσεις). Κλείστε μετά το Zelio Soft 2 και πατήστε «📡 Εποπτεία».
+zh: Zelio：程序用 Zelio Soft 2 传送（“程序”标签页中的梯形图程序，地址相同）。然后关闭 Zelio Soft 2，点击“📡 监控”。
+ru: Zelio: программа передаётся с помощью Zelio Soft 2 (релейная программа из вкладки «Программа», те же адреса). Затем закройте Zelio Soft 2 и нажмите «📡 Мониторинг».
+uk: Zelio: програма передається за допомогою Zelio Soft 2 (релейна програма з вкладки «Програма», ті самі адреси). Потім закрийте Zelio Soft 2 і натисніть «📡 Моніторинг».
+ar: Zelio: يُنقل البرنامج باستخدام Zelio Soft 2 (برنامج السلم من تبويب البرنامج، بالعناوين نفسها). ثم أغلق Zelio Soft 2 وانقر «📡 مراقبة».
+sq: Zelio: programi transferohet me Zelio Soft 2 (programi ladder nga skeda Programi, të njëjtat adresa). Më pas mbyllni Zelio Soft 2 dhe klikoni «📡 Mbikëqyr».
+
+fr: Port
+en: Port
+es: Puerto
+pt: Porta
+de: Port
+it: Porta
+el: Θύρα
+zh: 端口
+ru: Порт
+uk: Порт
+ar: المنفذ
+sq: Porta
+
+fr: Choisir un autre port COM
+en: Choose another COM port
+es: Elegir otro puerto COM
+pt: Escolher outra porta COM
+de: Anderen COM-Port wählen
+it: Scegli un'altra porta COM
+el: Επιλογή άλλης θύρας COM
+zh: 选择其他 COM 端口
+ru: Выбрать другой COM-порт
+uk: Вибрати інший COM-порт
+ar: اختيار منفذ COM آخر
+sq: Zgjidh një portë tjetër COM
+
+fr: Autre port…
+en: Other port…
+es: Otro puerto…
+pt: Outra porta…
+de: Anderer Port…
+it: Altra porta…
+el: Άλλη θύρα…
+zh: 其他端口…
+ru: Другой порт…
+uk: Інший порт…
+ar: منفذ آخر…
+sq: Portë tjetër…
+
+fr: LOGO! 8 (0BA8, 8.1 à 8.4) : dans LOGO!Soft Comfort, menu Outils → Connexions Ethernet, ajoutez une connexion « Serveur Modbus » et cochez l'accès en lecture, puis transférez le programme. GRAFCET DUO lit les entrées I1 à I24, les sorties Q1 à Q20 et les mémentos M1 à M64 (Modbus TCP, port 502). Les étapes sont lues dans les mémentos M si le programme vient de GRAFCET DUO (onglet Programme), sinon elles sont déduites des entrées. Version installée de GRAFCET DUO nécessaire.
+en: LOGO! 8 (0BA8, 8.1 to 8.4): in LOGO!Soft Comfort, menu Tools → Ethernet Connections, add a “Modbus server” connection and tick read access, then transfer the program. GRAFCET DUO reads inputs I1 to I24, outputs Q1 to Q20 and flags M1 to M64 (Modbus TCP, port 502). Steps are read from the M flags if the program comes from GRAFCET DUO (Program tab); otherwise they are deduced from the inputs. Requires the installed version of GRAFCET DUO.
+es: LOGO! 8 (0BA8, 8.1 a 8.4): en LOGO!Soft Comfort, menú Herramientas → Conexiones Ethernet, añada una conexión «Servidor Modbus» y marque el acceso de lectura, luego transfiera el programa. GRAFCET DUO lee las entradas I1 a I24, las salidas Q1 a Q20 y las marcas M1 a M64 (Modbus TCP, puerto 502). Las etapas se leen en las marcas M si el programa viene de GRAFCET DUO (pestaña Programa); si no, se deducen de las entradas. Requiere la versión instalada de GRAFCET DUO.
+pt: LOGO! 8 (0BA8, 8.1 a 8.4): no LOGO!Soft Comfort, menu Ferramentas → Ligações Ethernet, adicione uma ligação «Servidor Modbus» e marque o acesso de leitura, depois transfira o programa. O GRAFCET DUO lê as entradas I1 a I24, as saídas Q1 a Q20 e as marcas M1 a M64 (Modbus TCP, porta 502). As etapas são lidas nas marcas M se o programa vier do GRAFCET DUO (separador Programa); caso contrário, são deduzidas das entradas. Requer a versão instalada do GRAFCET DUO.
+de: LOGO! 8 (0BA8, 8.1 bis 8.4): In LOGO!Soft Comfort unter Extras → Ethernet-Verbindungen eine Verbindung „Modbus-Server“ hinzufügen, Lesezugriff aktivieren und das Programm übertragen. GRAFCET DUO liest die Eingänge I1 bis I24, die Ausgänge Q1 bis Q20 und die Merker M1 bis M64 (Modbus TCP, Port 502). Die Schritte werden aus den Merkern M gelesen, wenn das Programm von GRAFCET DUO stammt (Reiter Programm), sonst aus den Eingängen abgeleitet. Erfordert die installierte Version von GRAFCET DUO.
+it: LOGO! 8 (0BA8, da 8.1 a 8.4): in LOGO!Soft Comfort, menu Strumenti → Collegamenti Ethernet, aggiungete un collegamento «Server Modbus» e spuntate l'accesso in lettura, poi trasferite il programma. GRAFCET DUO legge gli ingressi da I1 a I24, le uscite da Q1 a Q20 e i merker da M1 a M64 (Modbus TCP, porta 502). Le fasi sono lette nei merker M se il programma proviene da GRAFCET DUO (scheda Programma), altrimenti sono dedotte dagli ingressi. Serve la versione installata di GRAFCET DUO.
+el: LOGO! 8 (0BA8, 8.1 έως 8.4): στο LOGO!Soft Comfort, μενού Εργαλεία → Συνδέσεις Ethernet, προσθέστε σύνδεση «Διακομιστής Modbus» και επιλέξτε πρόσβαση ανάγνωσης, έπειτα μεταφέρετε το πρόγραμμα. Το GRAFCET DUO διαβάζει τις εισόδους I1 έως I24, τις εξόδους Q1 έως Q20 και τις σημαίες M1 έως M64 (Modbus TCP, θύρα 502). Τα βήματα διαβάζονται από τις σημαίες M αν το πρόγραμμα προέρχεται από το GRAFCET DUO (καρτέλα Πρόγραμμα), αλλιώς συνάγονται από τις εισόδους. Απαιτείται η εγκατεστημένη έκδοση του GRAFCET DUO.
+zh: LOGO! 8（0BA8，8.1 至 8.4）：在 LOGO!Soft Comfort 中，菜单“工具 → 以太网连接”，添加“Modbus 服务器”连接并勾选读取权限，然后传送程序。GRAFCET DUO 读取输入 I1 至 I24、输出 Q1 至 Q20 和标志位 M1 至 M64（Modbus TCP，端口 502）。若程序来自 GRAFCET DUO（“程序”标签页），步从标志位 M 读取，否则根据输入推断。需要安装版 GRAFCET DUO。
+ru: LOGO! 8 (0BA8, 8.1–8.4): в LOGO!Soft Comfort, меню «Сервис → Подключения Ethernet», добавьте подключение «Сервер Modbus» и разрешите чтение, затем передайте программу. GRAFCET DUO читает входы I1–I24, выходы Q1–Q20 и флаги M1–M64 (Modbus TCP, порт 502). Шаги читаются из флагов M, если программа создана в GRAFCET DUO (вкладка «Программа»), иначе они выводятся из входов. Нужна установленная версия GRAFCET DUO.
+uk: LOGO! 8 (0BA8, 8.1–8.4): у LOGO!Soft Comfort, меню «Сервіс → Підключення Ethernet», додайте підключення «Сервер Modbus» і дозвольте читання, потім передайте програму. GRAFCET DUO читає входи I1–I24, виходи Q1–Q20 і прапорці M1–M64 (Modbus TCP, порт 502). Кроки читаються з прапорців M, якщо програму створено в GRAFCET DUO (вкладка «Програма»), інакше вони виводяться з входів. Потрібна встановлена версія GRAFCET DUO.
+ar: LOGO! 8 (0BA8، 8.1 إلى 8.4): في LOGO!Soft Comfort، القائمة أدوات ← اتصالات إيثرنت، أضف اتصال «خادم Modbus» وفعّل صلاحية القراءة، ثم انقل البرنامج. يقرأ GRAFCET DUO المداخل I1 إلى I24 والمخارج Q1 إلى Q20 والأعلام M1 إلى M64 (Modbus TCP، المنفذ 502). تُقرأ المراحل من الأعلام M إذا كان البرنامج من GRAFCET DUO (تبويب البرنامج)، وإلا تُستنتج من المداخل. يتطلب النسخة المثبتة من GRAFCET DUO.
+sq: LOGO! 8 (0BA8, 8.1 deri 8.4): në LOGO!Soft Comfort, menyja Mjetet → Lidhjet Ethernet, shtoni një lidhje «Server Modbus» dhe aktivizoni leximin, pastaj transferoni programin. GRAFCET DUO lexon hyrjet I1 deri I24, daljet Q1 deri Q20 dhe flamujt M1 deri M64 (Modbus TCP, porta 502). Hapat lexohen nga flamujt M nëse programi vjen nga GRAFCET DUO (skeda Programi), përndryshe nxirren nga hyrjet. Kërkohet versioni i instaluar i GRAFCET DUO.
+
+fr: LOGO! 0BA4, 0BA5, 0BA6 : branchez le câble PC (USB : pilote installé avec LOGO!Soft Comfort), mettez le LOGO! en RUN, fermez LOGO!Soft Comfort puis cliquez sur « 📡 Superviser » et choisissez le port COM du câble. GRAFCET DUO lit les entrées, les sorties et les mémentos. Chrome, Edge ou version installée.
+en: LOGO! 0BA4, 0BA5, 0BA6: connect the PC cable (USB: driver installed with LOGO!Soft Comfort), put the LOGO! in RUN, close LOGO!Soft Comfort, then click “📡 Monitor” and choose the cable's COM port. GRAFCET DUO reads the inputs, outputs and flags. Chrome, Edge or the installed version.
+es: LOGO! 0BA4, 0BA5, 0BA6: conecte el cable PC (USB: controlador instalado con LOGO!Soft Comfort), ponga el LOGO! en RUN, cierre LOGO!Soft Comfort y haga clic en «📡 Supervisar»; elija el puerto COM del cable. GRAFCET DUO lee las entradas, las salidas y las marcas. Chrome, Edge o versión instalada.
+pt: LOGO! 0BA4, 0BA5, 0BA6: ligue o cabo PC (USB: controlador instalado com o LOGO!Soft Comfort), coloque o LOGO! em RUN, feche o LOGO!Soft Comfort e clique em «📡 Supervisionar»; escolha a porta COM do cabo. O GRAFCET DUO lê as entradas, as saídas e as marcas. Chrome, Edge ou versão instalada.
+de: LOGO! 0BA4, 0BA5, 0BA6: PC-Kabel anschließen (USB: Treiber wird mit LOGO!Soft Comfort installiert), LOGO! in RUN schalten, LOGO!Soft Comfort schließen, dann auf „📡 Überwachen“ klicken und den COM-Port des Kabels wählen. GRAFCET DUO liest Eingänge, Ausgänge und Merker. Chrome, Edge oder installierte Version.
+it: LOGO! 0BA4, 0BA5, 0BA6: collegate il cavo PC (USB: driver installato con LOGO!Soft Comfort), mettete il LOGO! in RUN, chiudete LOGO!Soft Comfort, poi fate clic su «📡 Supervisiona» e scegliete la porta COM del cavo. GRAFCET DUO legge ingressi, uscite e merker. Chrome, Edge o versione installata.
+el: LOGO! 0BA4, 0BA5, 0BA6: συνδέστε το καλώδιο PC (USB: ο οδηγός εγκαθίσταται με το LOGO!Soft Comfort), βάλτε το LOGO! σε RUN, κλείστε το LOGO!Soft Comfort, πατήστε «📡 Εποπτεία» και επιλέξτε τη θύρα COM του καλωδίου. Το GRAFCET DUO διαβάζει εισόδους, εξόδους και σημαίες. Chrome, Edge ή εγκατεστημένη έκδοση.
+zh: LOGO! 0BA4、0BA5、0BA6：连接 PC 电缆（USB：驱动随 LOGO!Soft Comfort 安装），将 LOGO! 置于 RUN，关闭 LOGO!Soft Comfort，然后点击“📡 监控”并选择电缆的 COM 端口。GRAFCET DUO 读取输入、输出和标志位。Chrome、Edge 或安装版。
+ru: LOGO! 0BA4, 0BA5, 0BA6: подключите кабель ПК (USB: драйвер устанавливается с LOGO!Soft Comfort), переведите LOGO! в RUN, закройте LOGO!Soft Comfort, нажмите «📡 Мониторинг» и выберите COM-порт кабеля. GRAFCET DUO читает входы, выходы и флаги. Chrome, Edge или установленная версия.
+uk: LOGO! 0BA4, 0BA5, 0BA6: під'єднайте кабель ПК (USB: драйвер встановлюється з LOGO!Soft Comfort), переведіть LOGO! у RUN, закрийте LOGO!Soft Comfort, натисніть «📡 Моніторинг» і виберіть COM-порт кабелю. GRAFCET DUO читає входи, виходи й прапорці. Chrome, Edge або встановлена версія.
+ar: LOGO! 0BA4، 0BA5، 0BA6: صِل كابل الحاسوب (USB: يُثبَّت التعريف مع LOGO!Soft Comfort)، ضع LOGO! في وضع RUN، أغلق LOGO!Soft Comfort ثم انقر «📡 مراقبة» واختر منفذ COM الخاص بالكابل. يقرأ GRAFCET DUO المداخل والمخارج والأعلام. Chrome أو Edge أو النسخة المثبتة.
+sq: LOGO! 0BA4, 0BA5, 0BA6: lidhni kabllon PC (USB: drejtuesi instalohet me LOGO!Soft Comfort), vendosni LOGO! në RUN, mbyllni LOGO!Soft Comfort, pastaj klikoni «📡 Mbikëqyr» dhe zgjidhni portën COM të kabllos. GRAFCET DUO lexon hyrjet, daljet dhe flamujt. Chrome, Edge ose versioni i instaluar.
+
+fr: Zelio Logic SR2 / SR3 avec le câble SR2USB01 (pilote installé avec Zelio Soft 2) : fermez Zelio Soft 2, cliquez sur « 📡 Superviser » et choisissez le port COM du câble. Lecture connue à ce jour : les mots de liaison série d'un programme FBD (SL Out 25 = sorties Q1 à Q16, SL Out 26 = entrées I1 à I16, SL Out 27 et 28 = étapes M1 à M32, par des blocs CNA bits → mot). La lecture directe d'un programme ladder demande la description des trames du mode monitoring de Zelio Soft 2.
+en: Zelio Logic SR2 / SR3 with the SR2USB01 cable (driver installed with Zelio Soft 2): close Zelio Soft 2, click “📡 Monitor” and choose the cable's COM port. Currently known reading: the serial-link words of an FBD program (SL Out 25 = outputs Q1 to Q16, SL Out 26 = inputs I1 to I16, SL Out 27 and 28 = steps M1 to M32, through bits → word CNA blocks). Reading a ladder program directly requires a description of the frames of the Zelio Soft 2 monitoring mode.
+es: Zelio Logic SR2 / SR3 con el cable SR2USB01 (controlador instalado con Zelio Soft 2): cierre Zelio Soft 2, haga clic en «📡 Supervisar» y elija el puerto COM del cable. Lectura conocida hasta hoy: las palabras de enlace serie de un programa FBD (SL Out 25 = salidas Q1 a Q16, SL Out 26 = entradas I1 a I16, SL Out 27 y 28 = etapas M1 a M32, mediante bloques CNA bits → palabra). La lectura directa de un programa ladder requiere la descripción de las tramas del modo monitorización de Zelio Soft 2.
+pt: Zelio Logic SR2 / SR3 com o cabo SR2USB01 (controlador instalado com o Zelio Soft 2): feche o Zelio Soft 2, clique em «📡 Supervisionar» e escolha a porta COM do cabo. Leitura conhecida até hoje: as palavras de ligação série de um programa FBD (SL Out 25 = saídas Q1 a Q16, SL Out 26 = entradas I1 a I16, SL Out 27 e 28 = etapas M1 a M32, através de blocos CNA bits → palavra). A leitura direta de um programa ladder requer a descrição das tramas do modo de monitorização do Zelio Soft 2.
+de: Zelio Logic SR2 / SR3 mit dem Kabel SR2USB01 (Treiber wird mit Zelio Soft 2 installiert): Zelio Soft 2 schließen, auf „📡 Überwachen“ klicken und den COM-Port des Kabels wählen. Bisher bekannte Lesung: die Wörter der seriellen Verbindung eines FBD-Programms (SL Out 25 = Ausgänge Q1 bis Q16, SL Out 26 = Eingänge I1 bis I16, SL Out 27 und 28 = Schritte M1 bis M32, über CNA-Bausteine Bits → Wort). Das direkte Lesen eines KOP-Programms erfordert die Beschreibung der Telegramme des Monitoring-Modus von Zelio Soft 2.
+it: Zelio Logic SR2 / SR3 con il cavo SR2USB01 (driver installato con Zelio Soft 2): chiudete Zelio Soft 2, fate clic su «📡 Supervisiona» e scegliete la porta COM del cavo. Lettura nota finora: le parole di collegamento seriale di un programma FBD (SL Out 25 = uscite da Q1 a Q16, SL Out 26 = ingressi da I1 a I16, SL Out 27 e 28 = fasi da M1 a M32, tramite blocchi CNA bit → parola). La lettura diretta di un programma ladder richiede la descrizione delle trame della modalità monitoraggio di Zelio Soft 2.
+el: Zelio Logic SR2 / SR3 με το καλώδιο SR2USB01 (ο οδηγός εγκαθίσταται με το Zelio Soft 2): κλείστε το Zelio Soft 2, πατήστε «📡 Εποπτεία» και επιλέξτε τη θύρα COM του καλωδίου. Γνωστή ανάγνωση μέχρι σήμερα: οι λέξεις σειριακής σύνδεσης ενός προγράμματος FBD (SL Out 25 = έξοδοι Q1 έως Q16, SL Out 26 = είσοδοι I1 έως I16, SL Out 27 και 28 = βήματα M1 έως M32, μέσω μπλοκ CNA bit → λέξη). Η άμεση ανάγνωση προγράμματος ladder απαιτεί την περιγραφή των πλαισίων της λειτουργίας παρακολούθησης του Zelio Soft 2.
+zh: Zelio Logic SR2 / SR3 使用 SR2USB01 电缆（驱动随 Zelio Soft 2 安装）：关闭 Zelio Soft 2，点击“📡 监控”并选择电缆的 COM 端口。目前已知的读取方式：FBD 程序的串行链路字（SL Out 25 = 输出 Q1 至 Q16，SL Out 26 = 输入 I1 至 I16，SL Out 27 和 28 = 步 M1 至 M32，通过 CNA 位 → 字功能块）。直接读取梯形图程序需要 Zelio Soft 2 监控模式的帧说明。
+ru: Zelio Logic SR2 / SR3 с кабелем SR2USB01 (драйвер устанавливается с Zelio Soft 2): закройте Zelio Soft 2, нажмите «📡 Мониторинг» и выберите COM-порт кабеля. Известное на сегодня чтение: слова последовательного канала программы FBD (SL Out 25 = выходы Q1–Q16, SL Out 26 = входы I1–I16, SL Out 27 и 28 = шаги M1–M32, через блоки CNA биты → слово). Прямое чтение релейной программы требует описания кадров режима мониторинга Zelio Soft 2.
+uk: Zelio Logic SR2 / SR3 з кабелем SR2USB01 (драйвер встановлюється з Zelio Soft 2): закрийте Zelio Soft 2, натисніть «📡 Моніторинг» і виберіть COM-порт кабелю. Відоме на сьогодні читання: слова послідовного каналу програми FBD (SL Out 25 = виходи Q1–Q16, SL Out 26 = входи I1–I16, SL Out 27 і 28 = кроки M1–M32, через блоки CNA біти → слово). Пряме читання релейної програми потребує опису кадрів режиму моніторингу Zelio Soft 2.
+ar: Zelio Logic SR2 / SR3 مع الكابل SR2USB01 (يُثبَّت التعريف مع Zelio Soft 2): أغلق Zelio Soft 2، انقر «📡 مراقبة» واختر منفذ COM الخاص بالكابل. القراءة المعروفة حتى الآن: كلمات الوصلة التسلسلية لبرنامج FBD (SL Out 25 = المخارج Q1 إلى Q16، SL Out 26 = المداخل I1 إلى I16، SL Out 27 و28 = المراحل M1 إلى M32، عبر كتل CNA بتات ← كلمة). تتطلب القراءة المباشرة لبرنامج السلم وصف أطر وضع المراقبة في Zelio Soft 2.
+sq: Zelio Logic SR2 / SR3 me kabllon SR2USB01 (drejtuesi instalohet me Zelio Soft 2): mbyllni Zelio Soft 2, klikoni «📡 Mbikëqyr» dhe zgjidhni portën COM të kabllos. Leximi i njohur deri sot: fjalët e lidhjes serike të një programi FBD (SL Out 25 = daljet Q1 deri Q16, SL Out 26 = hyrjet I1 deri I16, SL Out 27 dhe 28 = hapat M1 deri M32, me blloqe CNA bit → fjalë). Leximi i drejtpërdrejtë i një programi ladder kërkon përshkrimin e kornizave të modalitetit të monitorimit të Zelio Soft 2.
+
+fr: Choisir l'automate
+en: Choose the PLC
+es: Elegir el autómata
+pt: Escolher o autómato
+de: Steuerung wählen
+it: Scegliere il PLC
+el: Επιλογή του PLC
+zh: 选择 PLC
+ru: Выбрать контроллер
+uk: Вибрати контролер
+ar: اختيار المتحكم
+sq: Zgjidhni automatin
+
+fr: Transférer le programme avec LOGO!Soft Comfort, serveur Modbus activé
+en: Transfer the program with LOGO!Soft Comfort, Modbus server enabled
+es: Transferir el programa con LOGO!Soft Comfort, servidor Modbus activado
+pt: Transferir o programa com o LOGO!Soft Comfort, servidor Modbus ativado
+de: Programm mit LOGO!Soft Comfort übertragen, Modbus-Server aktiviert
+it: Trasferire il programma con LOGO!Soft Comfort, server Modbus attivato
+el: Μεταφορά του προγράμματος με το LOGO!Soft Comfort, με ενεργό διακομιστή Modbus
+zh: 用 LOGO!Soft Comfort 传送程序，并启用 Modbus 服务器
+ru: Передать программу с помощью LOGO!Soft Comfort, сервер Modbus включён
+uk: Передати програму за допомогою LOGO!Soft Comfort, сервер Modbus увімкнено
+ar: نقل البرنامج باستخدام LOGO!Soft Comfort مع تفعيل خادم Modbus
+sq: Transferoni programin me LOGO!Soft Comfort, me serverin Modbus aktiv
+
+fr: Écrire l'adresse IP du LOGO!
+en: Enter the LOGO!'s IP address
+es: Escribir la dirección IP del LOGO!
+pt: Escrever o endereço IP do LOGO!
+de: IP-Adresse der LOGO! eingeben
+it: Scrivere l'indirizzo IP del LOGO!
+el: Γράψτε τη διεύθυνση IP του LOGO!
+zh: 输入 LOGO! 的 IP 地址
+ru: Ввести IP-адрес LOGO!
+uk: Ввести IP-адресу LOGO!
+ar: اكتب عنوان IP الخاص بـ LOGO!
+sq: Shkruani adresën IP të LOGO!
+
+fr: Cliquer sur « 📡 Superviser »
+en: Click “📡 Monitor”
+es: Hacer clic en «📡 Supervisar»
+pt: Clicar em «📡 Supervisionar»
+de: Auf „📡 Überwachen“ klicken
+it: Fare clic su «📡 Supervisiona»
+el: Πατήστε «📡 Εποπτεία»
+zh: 点击“📡 监控”
+ru: Нажать «📡 Мониторинг»
+uk: Натиснути «📡 Моніторинг»
+ar: انقر «📡 مراقبة»
+sq: Klikoni «📡 Mbikëqyr»
+
+fr: version installée de GRAFCET DUO
+en: installed version of GRAFCET DUO
+es: versión instalada de GRAFCET DUO
+pt: versão instalada do GRAFCET DUO
+de: installierte Version von GRAFCET DUO
+it: versione installata di GRAFCET DUO
+el: εγκατεστημένη έκδοση του GRAFCET DUO
+zh: GRAFCET DUO 安装版
+ru: установленная версия GRAFCET DUO
+uk: встановлена версія GRAFCET DUO
+ar: النسخة المثبتة من GRAFCET DUO
+sq: versioni i instaluar i GRAFCET DUO
+
+fr: Transférer le programme avec Zelio Soft 2, puis fermer Zelio Soft 2
+en: Transfer the program with Zelio Soft 2, then close Zelio Soft 2
+es: Transferir el programa con Zelio Soft 2 y cerrar Zelio Soft 2
+pt: Transferir o programa com o Zelio Soft 2 e fechar o Zelio Soft 2
+de: Programm mit Zelio Soft 2 übertragen, dann Zelio Soft 2 schließen
+it: Trasferire il programma con Zelio Soft 2, poi chiudere Zelio Soft 2
+el: Μεταφορά του προγράμματος με το Zelio Soft 2, μετά κλείσιμο του Zelio Soft 2
+zh: 用 Zelio Soft 2 传送程序，然后关闭 Zelio Soft 2
+ru: Передать программу с помощью Zelio Soft 2, затем закрыть Zelio Soft 2
+uk: Передати програму за допомогою Zelio Soft 2, потім закрити Zelio Soft 2
+ar: نقل البرنامج باستخدام Zelio Soft 2 ثم إغلاق Zelio Soft 2
+sq: Transferoni programin me Zelio Soft 2, pastaj mbyllni Zelio Soft 2
+
+fr: Transférer le programme avec LOGO!Soft Comfort, puis le fermer
+en: Transfer the program with LOGO!Soft Comfort, then close it
+es: Transferir el programa con LOGO!Soft Comfort y cerrarlo
+pt: Transferir o programa com o LOGO!Soft Comfort e fechá-lo
+de: Programm mit LOGO!Soft Comfort übertragen, dann schließen
+it: Trasferire il programma con LOGO!Soft Comfort, poi chiuderlo
+el: Μεταφορά του προγράμματος με το LOGO!Soft Comfort, μετά κλείσιμό του
+zh: 用 LOGO!Soft Comfort 传送程序，然后关闭该软件
+ru: Передать программу с помощью LOGO!Soft Comfort, затем закрыть его
+uk: Передати програму за допомогою LOGO!Soft Comfort, потім закрити його
+ar: نقل البرنامج باستخدام LOGO!Soft Comfort ثم إغلاقه
+sq: Transferoni programin me LOGO!Soft Comfort, pastaj mbylleni
+
+fr: Brancher le câble USB de l'automate
+en: Connect the PLC's USB cable
+es: Conectar el cable USB del autómata
+pt: Ligar o cabo USB do autómato
+de: USB-Kabel der Steuerung anschließen
+it: Collegare il cavo USB del PLC
+el: Συνδέστε το καλώδιο USB του PLC
+zh: 连接 PLC 的 USB 电缆
+ru: Подключить USB-кабель контроллера
+uk: Під'єднати USB-кабель контролера
+ar: صِل كابل USB الخاص بالمتحكم
+sq: Lidhni kabllon USB të automatit
+
+fr: pilote installé avec le logiciel du fabricant
+en: driver installed with the manufacturer's software
+es: controlador instalado con el software del fabricante
+pt: controlador instalado com o software do fabricante
+de: Treiber wird mit der Herstellersoftware installiert
+it: driver installato con il software del costruttore
+el: ο οδηγός εγκαθίσταται με το λογισμικό του κατασκευαστή
+zh: 驱动随厂商软件安装
+ru: драйвер устанавливается вместе с ПО производителя
+uk: драйвер встановлюється разом із ПЗ виробника
+ar: يُثبَّت التعريف مع برنامج الشركة المصنّعة
+sq: drejtuesi instalohet me programin e prodhuesit
+
+fr: Cliquer sur « 📡 Superviser » et choisir le port COM du câble
+en: Click “📡 Monitor” and choose the cable's COM port
+es: Hacer clic en «📡 Supervisar» y elegir el puerto COM del cable
+pt: Clicar em «📡 Supervisionar» e escolher a porta COM do cabo
+de: Auf „📡 Überwachen“ klicken und den COM-Port des Kabels wählen
+it: Fare clic su «📡 Supervisiona» e scegliere la porta COM del cavo
+el: Πατήστε «📡 Εποπτεία» και επιλέξτε τη θύρα COM του καλωδίου
+zh: 点击“📡 监控”并选择电缆的 COM 端口
+ru: Нажать «📡 Мониторинг» и выбрать COM-порт кабеля
+uk: Натиснути «📡 Моніторинг» і вибрати COM-порт кабелю
+ar: انقر «📡 مراقبة» واختر منفذ COM الخاص بالكابل
+sq: Klikoni «📡 Mbikëqyr» dhe zgjidhni portën COM të kabllos
+
+fr: Supervision : l'automate envoie son état
+en: Monitoring: the PLC sends its state
+es: Supervisión: el autómata envía su estado
+pt: Supervisão: o autómato envia o seu estado
+de: Überwachung: Die Steuerung sendet ihren Zustand
+it: Supervisione: il PLC invia il suo stato
+el: Εποπτεία: το PLC στέλνει την κατάστασή του
+zh: 监控：PLC 发送其状态
+ru: Мониторинг: контроллер передаёт своё состояние
+uk: Моніторинг: контролер передає свій стан
+ar: المراقبة: يرسل المتحكم حالته
+sq: Mbikëqyrje: automati dërgon gjendjen e tij
+
+fr: étapes lues dans les mémentos M
+en: steps read from the M flags
+es: etapas leídas en las marcas M
+pt: etapas lidas nas marcas M
+de: Schritte aus den Merkern M gelesen
+it: fasi lette nei merker M
+el: βήματα από τις σημαίες M
+zh: 步从标志位 M 读取
+ru: шаги прочитаны из флагов M
+uk: кроки прочитано з прапорців M
+ar: المراحل مقروءة من الأعلام M
+sq: hapat lexohen nga flamujt M
+
+fr: étapes déduites des entrées
+en: steps deduced from the inputs
+es: etapas deducidas de las entradas
+pt: etapas deduzidas das entradas
+de: Schritte aus den Eingängen abgeleitet
+it: fasi dedotte dagli ingressi
+el: βήματα που συνάγονται από τις εισόδους
+zh: 步根据输入推断
+ru: шаги выведены из входов
+uk: кроки виведено з входів
+ar: المراحل مستنتجة من المداخل
+sq: hapat nxirren nga hyrjet
+
+fr: La liaison Ethernet avec le LOGO! demande la version installée de GRAFCET DUO (Windows, Mac, Linux).
+en: The Ethernet link with the LOGO! requires the installed version of GRAFCET DUO (Windows, Mac, Linux).
+es: El enlace Ethernet con el LOGO! requiere la versión instalada de GRAFCET DUO (Windows, Mac, Linux).
+pt: A ligação Ethernet com o LOGO! requer a versão instalada do GRAFCET DUO (Windows, Mac, Linux).
+de: Die Ethernet-Verbindung zur LOGO! erfordert die installierte Version von GRAFCET DUO (Windows, Mac, Linux).
+it: Il collegamento Ethernet con il LOGO! richiede la versione installata di GRAFCET DUO (Windows, Mac, Linux).
+el: Η σύνδεση Ethernet με το LOGO! απαιτεί την εγκατεστημένη έκδοση του GRAFCET DUO (Windows, Mac, Linux).
+zh: 与 LOGO! 的以太网连接需要 GRAFCET DUO 安装版（Windows、Mac、Linux）。
+ru: Связь с LOGO! по Ethernet требует установленной версии GRAFCET DUO (Windows, Mac, Linux).
+uk: Зв'язок із LOGO! через Ethernet потребує встановленої версії GRAFCET DUO (Windows, Mac, Linux).
+ar: يتطلب اتصال الإيثرنت مع LOGO! النسخة المثبتة من GRAFCET DUO (Windows وMac وLinux).
+sq: Lidhja Ethernet me LOGO! kërkon versionin e instaluar të GRAFCET DUO (Windows, Mac, Linux).
+
+fr: Le LOGO! ne répond pas à l'adresse {} : vérifiez l'adresse IP (affichée sur l'écran du LOGO!) et que cet ordinateur est sur le même réseau.
+en: The LOGO! does not respond at address {}: check the IP address (shown on the LOGO! display) and that this computer is on the same network.
+es: El LOGO! no responde en la dirección {}: compruebe la dirección IP (visible en la pantalla del LOGO!) y que este ordenador esté en la misma red.
+pt: O LOGO! não responde no endereço {}: verifique o endereço IP (mostrado no ecrã do LOGO!) e se este computador está na mesma rede.
+de: Die LOGO! antwortet nicht unter der Adresse {}: Prüfen Sie die IP-Adresse (im LOGO!-Display angezeigt) und ob dieser Computer im selben Netzwerk ist.
+it: Il LOGO! non risponde all'indirizzo {}: controllate l'indirizzo IP (visualizzato sul display del LOGO!) e che questo computer sia sulla stessa rete.
+el: Το LOGO! δεν απαντά στη διεύθυνση {}: ελέγξτε τη διεύθυνση IP (εμφανίζεται στην οθόνη του LOGO!) και ότι ο υπολογιστής είναι στο ίδιο δίκτυο.
+zh: LOGO! 在地址 {} 无响应：请检查 IP 地址（显示在 LOGO! 屏幕上），并确认本电脑在同一网络中。
+ru: LOGO! не отвечает по адресу {}: проверьте IP-адрес (показан на экране LOGO!) и что этот компьютер находится в той же сети.
+uk: LOGO! не відповідає за адресою {}: перевірте IP-адресу (показано на екрані LOGO!) і що цей комп'ютер у тій самій мережі.
+ar: لا يستجيب LOGO! على العنوان {}: تحقق من عنوان IP (المعروض على شاشة LOGO!) ومن أن هذا الحاسوب على الشبكة نفسها.
+sq: LOGO! nuk përgjigjet në adresën {}: kontrolloni adresën IP (shfaqet në ekranin e LOGO!) dhe që ky kompjuter është në të njëjtin rrjet.
+
+fr: Le LOGO! refuse la connexion Modbus : ajoutez un « Serveur Modbus » dans LOGO!Soft Comfort (Outils → Connexions Ethernet), transférez le programme, puis réessayez. Vérifiez aussi le port (502).
+en: The LOGO! refuses the Modbus connection: add a “Modbus server” in LOGO!Soft Comfort (Tools → Ethernet Connections), transfer the program, then try again. Also check the port (502).
+es: El LOGO! rechaza la conexión Modbus: añada un «Servidor Modbus» en LOGO!Soft Comfort (Herramientas → Conexiones Ethernet), transfiera el programa y vuelva a intentarlo. Compruebe también el puerto (502).
+pt: O LOGO! recusa a ligação Modbus: adicione um «Servidor Modbus» no LOGO!Soft Comfort (Ferramentas → Ligações Ethernet), transfira o programa e tente de novo. Verifique também a porta (502).
+de: Die LOGO! verweigert die Modbus-Verbindung: Fügen Sie in LOGO!Soft Comfort einen „Modbus-Server“ hinzu (Extras → Ethernet-Verbindungen), übertragen Sie das Programm und versuchen Sie es erneut. Prüfen Sie auch den Port (502).
+it: Il LOGO! rifiuta la connessione Modbus: aggiungete un «Server Modbus» in LOGO!Soft Comfort (Strumenti → Collegamenti Ethernet), trasferite il programma, poi riprovate. Controllate anche la porta (502).
+el: Το LOGO! αρνείται τη σύνδεση Modbus: προσθέστε «Διακομιστή Modbus» στο LOGO!Soft Comfort (Εργαλεία → Συνδέσεις Ethernet), μεταφέρετε το πρόγραμμα και δοκιμάστε ξανά. Ελέγξτε και τη θύρα (502).
+zh: LOGO! 拒绝 Modbus 连接：请在 LOGO!Soft Comfort 中添加“Modbus 服务器”（工具 → 以太网连接），传送程序后重试。另请检查端口（502）。
+ru: LOGO! отклоняет подключение Modbus: добавьте «Сервер Modbus» в LOGO!Soft Comfort («Сервис → Подключения Ethernet»), передайте программу и повторите попытку. Проверьте также порт (502).
+uk: LOGO! відхиляє підключення Modbus: додайте «Сервер Modbus» у LOGO!Soft Comfort («Сервіс → Підключення Ethernet»), передайте програму й спробуйте ще раз. Перевірте також порт (502).
+ar: يرفض LOGO! اتصال Modbus: أضف «خادم Modbus» في LOGO!Soft Comfort (أدوات ← اتصالات إيثرنت)، وانقل البرنامج ثم أعد المحاولة. تحقق أيضًا من المنفذ (502).
+sq: LOGO! refuzon lidhjen Modbus: shtoni një «Server Modbus» në LOGO!Soft Comfort (Mjetet → Lidhjet Ethernet), transferoni programin dhe provoni përsëri. Kontrolloni edhe portën (502).
+
+fr: Le LOGO! répond mais refuse la lecture Modbus : vérifiez que l'accès en lecture est autorisé dans la connexion « Serveur Modbus » de LOGO!Soft Comfort.
+en: The LOGO! responds but refuses Modbus reading: check that read access is allowed in the “Modbus server” connection in LOGO!Soft Comfort.
+es: El LOGO! responde pero rechaza la lectura Modbus: compruebe que el acceso de lectura está permitido en la conexión «Servidor Modbus» de LOGO!Soft Comfort.
+pt: O LOGO! responde mas recusa a leitura Modbus: verifique se o acesso de leitura está autorizado na ligação «Servidor Modbus» do LOGO!Soft Comfort.
+de: Die LOGO! antwortet, verweigert aber das Lesen über Modbus: Prüfen Sie, ob der Lesezugriff in der Verbindung „Modbus-Server“ in LOGO!Soft Comfort erlaubt ist.
+it: Il LOGO! risponde ma rifiuta la lettura Modbus: controllate che l'accesso in lettura sia consentito nel collegamento «Server Modbus» di LOGO!Soft Comfort.
+el: Το LOGO! απαντά αλλά αρνείται την ανάγνωση Modbus: ελέγξτε ότι επιτρέπεται η ανάγνωση στη σύνδεση «Διακομιστής Modbus» του LOGO!Soft Comfort.
+zh: LOGO! 有响应但拒绝 Modbus 读取：请检查 LOGO!Soft Comfort 的“Modbus 服务器”连接中是否允许读取。
+ru: LOGO! отвечает, но отклоняет чтение Modbus: проверьте, что в подключении «Сервер Modbus» в LOGO!Soft Comfort разрешено чтение.
+uk: LOGO! відповідає, але відхиляє читання Modbus: перевірте, що в підключенні «Сервер Modbus» у LOGO!Soft Comfort дозволено читання.
+ar: يستجيب LOGO! لكنه يرفض قراءة Modbus: تحقق من السماح بالقراءة في اتصال «خادم Modbus» في LOGO!Soft Comfort.
+sq: LOGO! përgjigjet, por refuzon leximin Modbus: kontrolloni që leximi lejohet në lidhjen «Server Modbus» të LOGO!Soft Comfort.
+
+fr: Le Zelio ne répond pas sur ce port : vérifiez le câble SR2USB01, que Zelio Soft 2 est fermé et que le bon port COM est choisi.
+en: The Zelio does not respond on this port: check the SR2USB01 cable, that Zelio Soft 2 is closed and that the right COM port is chosen.
+es: El Zelio no responde en este puerto: compruebe el cable SR2USB01, que Zelio Soft 2 está cerrado y que se ha elegido el puerto COM correcto.
+pt: O Zelio não responde nesta porta: verifique o cabo SR2USB01, se o Zelio Soft 2 está fechado e se a porta COM correta foi escolhida.
+de: Die Zelio antwortet an diesem Port nicht: Prüfen Sie das Kabel SR2USB01, ob Zelio Soft 2 geschlossen ist und ob der richtige COM-Port gewählt ist.
+it: Lo Zelio non risponde su questa porta: controllate il cavo SR2USB01, che Zelio Soft 2 sia chiuso e che sia scelta la porta COM giusta.
+el: Το Zelio δεν απαντά σε αυτή τη θύρα: ελέγξτε το καλώδιο SR2USB01, ότι το Zelio Soft 2 είναι κλειστό και ότι έχει επιλεγεί η σωστή θύρα COM.
+zh: Zelio 在此端口无响应：请检查 SR2USB01 电缆、Zelio Soft 2 是否已关闭，以及是否选择了正确的 COM 端口。
+ru: Zelio не отвечает на этом порту: проверьте кабель SR2USB01, что Zelio Soft 2 закрыт и выбран правильный COM-порт.
+uk: Zelio не відповідає на цьому порту: перевірте кабель SR2USB01, що Zelio Soft 2 закрито і вибрано правильний COM-порт.
+ar: لا يستجيب Zelio على هذا المنفذ: تحقق من الكابل SR2USB01 ومن إغلاق Zelio Soft 2 واختيار منفذ COM الصحيح.
+sq: Zelio nuk përgjigjet në këtë portë: kontrolloni kabllon SR2USB01, që Zelio Soft 2 është i mbyllur dhe që është zgjedhur porta e duhur COM.
+
+fr: Le LOGO! ne répond pas sur ce port : vérifiez le câble, que LOGO!Soft Comfort est fermé, que le LOGO! est en RUN et que le bon port COM est choisi.
+en: The LOGO! does not respond on this port: check the cable, that LOGO!Soft Comfort is closed, that the LOGO! is in RUN and that the right COM port is chosen.
+es: El LOGO! no responde en este puerto: compruebe el cable, que LOGO!Soft Comfort está cerrado, que el LOGO! está en RUN y que se ha elegido el puerto COM correcto.
+pt: O LOGO! não responde nesta porta: verifique o cabo, se o LOGO!Soft Comfort está fechado, se o LOGO! está em RUN e se a porta COM correta foi escolhida.
+de: Die LOGO! antwortet an diesem Port nicht: Prüfen Sie das Kabel, ob LOGO!Soft Comfort geschlossen ist, ob die LOGO! in RUN ist und ob der richtige COM-Port gewählt ist.
+it: Il LOGO! non risponde su questa porta: controllate il cavo, che LOGO!Soft Comfort sia chiuso, che il LOGO! sia in RUN e che sia scelta la porta COM giusta.
+el: Το LOGO! δεν απαντά σε αυτή τη θύρα: ελέγξτε το καλώδιο, ότι το LOGO!Soft Comfort είναι κλειστό, ότι το LOGO! είναι σε RUN και ότι έχει επιλεγεί η σωστή θύρα COM.
+zh: LOGO! 在此端口无响应：请检查电缆、LOGO!Soft Comfort 是否已关闭、LOGO! 是否处于 RUN，以及是否选择了正确的 COM 端口。
+ru: LOGO! не отвечает на этом порту: проверьте кабель, что LOGO!Soft Comfort закрыт, LOGO! в режиме RUN и выбран правильный COM-порт.
+uk: LOGO! не відповідає на цьому порту: перевірте кабель, що LOGO!Soft Comfort закрито, LOGO! у режимі RUN і вибрано правильний COM-порт.
+ar: لا يستجيب LOGO! على هذا المنفذ: تحقق من الكابل ومن إغلاق LOGO!Soft Comfort ومن أن LOGO! في وضع RUN ومن اختيار منفذ COM الصحيح.
+sq: LOGO! nuk përgjigjet në këtë portë: kontrolloni kabllon, që LOGO!Soft Comfort është i mbyllur, që LOGO! është në RUN dhe që është zgjedhur porta e duhur COM.
+
+fr: L'automate ne répond plus (câble débranché ?).
+en: The PLC no longer responds (cable unplugged?).
+es: El autómata ya no responde (¿cable desconectado?).
+pt: O autómato deixou de responder (cabo desligado?).
+de: Die Steuerung antwortet nicht mehr (Kabel abgezogen?).
+it: Il PLC non risponde più (cavo scollegato?).
+el: Το PLC δεν απαντά πια (αποσυνδεδεμένο καλώδιο;).
+zh: PLC 不再响应（电缆已拔出？）。
+ru: Контроллер больше не отвечает (кабель отключён?).
+uk: Контролер більше не відповідає (кабель від'єднано?).
+ar: لم يعد المتحكم يستجيب (هل فُصل الكابل؟).
+sq: Automati nuk përgjigjet më (kabllo e shkëputur?).
+
+fr: Le port est déjà utilisé par un autre programme : fermez le logiciel du fabricant (LOGO!Soft Comfort, Zelio Soft 2), puis recommencez.
+en: The port is already used by another program: close the manufacturer's software (LOGO!Soft Comfort, Zelio Soft 2), then try again.
+es: El puerto ya lo usa otro programa: cierre el software del fabricante (LOGO!Soft Comfort, Zelio Soft 2) y vuelva a empezar.
+pt: A porta já está a ser usada por outro programa: feche o software do fabricante (LOGO!Soft Comfort, Zelio Soft 2) e recomece.
+de: Der Port wird bereits von einem anderen Programm verwendet: Schließen Sie die Herstellersoftware (LOGO!Soft Comfort, Zelio Soft 2) und versuchen Sie es erneut.
+it: La porta è già usata da un altro programma: chiudete il software del costruttore (LOGO!Soft Comfort, Zelio Soft 2), poi ricominciate.
+el: Η θύρα χρησιμοποιείται ήδη από άλλο πρόγραμμα: κλείστε το λογισμικό του κατασκευαστή (LOGO!Soft Comfort, Zelio Soft 2) και ξαναδοκιμάστε.
+zh: 该端口已被其他程序占用：请关闭厂商软件（LOGO!Soft Comfort、Zelio Soft 2）后重试。
+ru: Порт уже используется другой программой: закройте ПО производителя (LOGO!Soft Comfort, Zelio Soft 2) и повторите.
+uk: Порт уже використовується іншою програмою: закрийте ПЗ виробника (LOGO!Soft Comfort, Zelio Soft 2) і повторіть.
+ar: المنفذ مستخدم بالفعل من برنامج آخر: أغلق برنامج الشركة المصنّعة (LOGO!Soft Comfort، Zelio Soft 2) ثم أعد المحاولة.
+sq: Porta përdoret tashmë nga një program tjetër: mbyllni programin e prodhuesit (LOGO!Soft Comfort, Zelio Soft 2), pastaj provoni përsëri.
+
+fr: Écrivez l'adresse IP du LOGO! (menu du LOGO! : Réseau → Adresse IP).
+en: Enter the LOGO!'s IP address (LOGO! menu: Network → IP address).
+es: Escriba la dirección IP del LOGO! (menú del LOGO!: Red → Dirección IP).
+pt: Escreva o endereço IP do LOGO! (menu do LOGO!: Rede → Endereço IP).
+de: Geben Sie die IP-Adresse der LOGO! ein (LOGO!-Menü: Netzwerk → IP-Adresse).
+it: Scrivete l'indirizzo IP del LOGO! (menu del LOGO!: Rete → Indirizzo IP).
+el: Γράψτε τη διεύθυνση IP του LOGO! (μενού LOGO!: Δίκτυο → Διεύθυνση IP).
+zh: 请输入 LOGO! 的 IP 地址（LOGO! 菜单：网络 → IP 地址）。
+ru: Введите IP-адрес LOGO! (меню LOGO!: Сеть → IP-адрес).
+uk: Введіть IP-адресу LOGO! (меню LOGO!: Мережа → IP-адреса).
+ar: اكتب عنوان IP الخاص بـ LOGO! (قائمة LOGO!: الشبكة ← عنوان IP).
+sq: Shkruani adresën IP të LOGO! (menyja e LOGO!: Rrjeti → Adresa IP).
+
+fr: Aucun port choisi : cliquez sur « 📡 Superviser » et choisissez le port COM du câble de l'automate.
+en: No port chosen: click “📡 Monitor” and choose the COM port of the PLC cable.
+es: Ningún puerto elegido: haga clic en «📡 Supervisar» y elija el puerto COM del cable del autómata.
+pt: Nenhuma porta escolhida: clique em «📡 Supervisionar» e escolha a porta COM do cabo do autómato.
+de: Kein Port gewählt: Klicken Sie auf „📡 Überwachen“ und wählen Sie den COM-Port des Steuerungskabels.
+it: Nessuna porta scelta: fate clic su «📡 Supervisiona» e scegliete la porta COM del cavo del PLC.
+el: Δεν επιλέχθηκε θύρα: πατήστε «📡 Εποπτεία» και επιλέξτε τη θύρα COM του καλωδίου του PLC.
+zh: 未选择端口：请点击“📡 监控”并选择 PLC 电缆的 COM 端口。
+ru: Порт не выбран: нажмите «📡 Мониторинг» и выберите COM-порт кабеля контроллера.
+uk: Порт не вибрано: натисніть «📡 Моніторинг» і виберіть COM-порт кабелю контролера.
+ar: لم يُختر أي منفذ: انقر «📡 مراقبة» واختر منفذ COM لكابل المتحكم.
+sq: Asnjë portë e zgjedhur: klikoni «📡 Mbikëqyr» dhe zgjidhni portën COM të kabllos së automatit.
+
+fr: Connexion à l'automate…
+en: Connecting to the PLC…
+es: Conectando con el autómata…
+pt: A ligar ao autómato…
+de: Verbindung zur Steuerung…
+it: Connessione al PLC…
+el: Σύνδεση με το PLC…
+zh: 正在连接 PLC…
+ru: Подключение к контроллеру…
+uk: Підключення до контролера…
+ar: جارٍ الاتصال بالمتحكم…
+sq: Lidhja me automatin…
+
+fr: Connecté : lecture de l'état de l'automate…
+en: Connected: reading the PLC state…
+es: Conectado: leyendo el estado del autómata…
+pt: Ligado: a ler o estado do autómato…
+de: Verbunden: Zustand der Steuerung wird gelesen…
+it: Connesso: lettura dello stato del PLC…
+el: Συνδέθηκε: ανάγνωση της κατάστασης του PLC…
+zh: 已连接：正在读取 PLC 状态…
+ru: Подключено: чтение состояния контроллера…
+uk: Підключено: читання стану контролера…
+ar: متصل: جارٍ قراءة حالة المتحكم…
+sq: I lidhur: po lexohet gjendja e automatit…
+
+fr: entrées, sorties et mémentos lus dans l'automate
+en: inputs, outputs and flags read from the PLC
+es: entradas, salidas y marcas leídas en el autómata
+pt: entradas, saídas e marcas lidas no autómato
+de: Eingänge, Ausgänge und Merker aus der Steuerung gelesen
+it: ingressi, uscite e merker letti nel PLC
+el: είσοδοι, έξοδοι και σημαίες από το PLC
+zh: 从 PLC 读取输入、输出和标志位
+ru: входы, выходы и флаги прочитаны из контроллера
+uk: входи, виходи й прапорці прочитано з контролера
+ar: المداخل والمخارج والأعلام مقروءة من المتحكم
+sq: hyrjet, daljet dhe flamujt lexohen nga automati
+
+fr: mots SL Out lus (programme FBD)
+en: SL Out words read (FBD program)
+es: palabras SL Out leídas (programa FBD)
+pt: palavras SL Out lidas (programa FBD)
+de: SL-Out-Wörter gelesen (FBD-Programm)
+it: parole SL Out lette (programma FBD)
+el: λέξεις SL Out (πρόγραμμα FBD)
+zh: 已读取 SL Out 字（FBD 程序）
+ru: слова SL Out прочитаны (программа FBD)
+uk: слова SL Out прочитано (програма FBD)
+ar: كلمات SL Out مقروءة (برنامج FBD)
+sq: fjalët SL Out të lexuara (programi FBD)
+
+fr: étapes déduites des entrées (le programme de l'automate n'est pas lu)
+en: steps deduced from the inputs (the PLC program is not read)
+es: etapas deducidas de las entradas (el programa del autómata no se lee)
+pt: etapas deduzidas das entradas (o programa do autómato não é lido)
+de: Schritte aus den Eingängen abgeleitet (das Steuerungsprogramm wird nicht gelesen)
+it: fasi dedotte dagli ingressi (il programma del PLC non viene letto)
+el: βήματα που συνάγονται από τις εισόδους (το πρόγραμμα του PLC δεν διαβάζεται)
+zh: 步根据输入推断（不读取 PLC 程序）
+ru: шаги выведены из входов (программа контроллера не читается)
+uk: кроки виведено з входів (програма контролера не читається)
+ar: المراحل مستنتجة من المداخل (لا يُقرأ برنامج المتحكم)
+sq: hapat nxirren nga hyrjet (programi i automatit nuk lexohet)
+
+fr: Siemens LOGO! 24RCE — 24 V AC/DC, 8 entrées 24 V AC/DC, 4 sorties relais 10 A
+en: Siemens LOGO! 24RCE — 24 V AC/DC, 8 inputs 24 V AC/DC, 4 relay outputs 10 A
+es: Siemens LOGO! 24RCE — 24 V CA/CC, 8 entradas 24 V CA/CC, 4 salidas de relé 10 A
+pt: Siemens LOGO! 24RCE — 24 V CA/CC, 8 entradas 24 V CA/CC, 4 saídas a relé 10 A
+de: Siemens LOGO! 24RCE — 24 V AC/DC, 8 Eingänge 24 V AC/DC, 4 Relaisausgänge 10 A
+it: Siemens LOGO! 24RCE — 24 V AC/DC, 8 ingressi 24 V AC/DC, 4 uscite a relè 10 A
+el: Siemens LOGO! 24RCE — 24 V AC/DC, 8 είσοδοι 24 V AC/DC, 4 έξοδοι ρελέ 10 A
+zh: Siemens LOGO! 24RCE — 24 V AC/DC，8 个 24 V AC/DC 输入，4 个 10 A 继电器输出
+ru: Siemens LOGO! 24RCE — 24 В AC/DC, 8 входов 24 В AC/DC, 4 релейных выхода 10 А
+uk: Siemens LOGO! 24RCE — 24 В AC/DC, 8 входів 24 В AC/DC, 4 релейні виходи 10 А
+ar: Siemens LOGO! 24RCE — 24 V تيار متردد/مستمر، 8 مداخل 24 V تيار متردد/مستمر، 4 مخارج مرحّل 10 A
+sq: Siemens LOGO! 24RCE — 24 V AC/DC, 8 hyrje 24 V AC/DC, 4 dalje rele 10 A
+
+fr: Siemens LOGO! 24RCE + module DM8 24R — 24 V AC/DC, 12 entrées, 8 sorties relais (Q5 à Q8 : 5 A)
+en: Siemens LOGO! 24RCE + DM8 24R module — 24 V AC/DC, 12 inputs, 8 relay outputs (Q5 to Q8: 5 A)
+es: Siemens LOGO! 24RCE + módulo DM8 24R — 24 V CA/CC, 12 entradas, 8 salidas de relé (Q5 a Q8: 5 A)
+pt: Siemens LOGO! 24RCE + módulo DM8 24R — 24 V CA/CC, 12 entradas, 8 saídas a relé (Q5 a Q8: 5 A)
+de: Siemens LOGO! 24RCE + Modul DM8 24R — 24 V AC/DC, 12 Eingänge, 8 Relaisausgänge (Q5 bis Q8: 5 A)
+it: Siemens LOGO! 24RCE + modulo DM8 24R — 24 V AC/DC, 12 ingressi, 8 uscite a relè (da Q5 a Q8: 5 A)
+el: Siemens LOGO! 24RCE + μονάδα DM8 24R — 24 V AC/DC, 12 είσοδοι, 8 έξοδοι ρελέ (Q5 έως Q8: 5 A)
+zh: Siemens LOGO! 24RCE + DM8 24R 模块 — 24 V AC/DC，12 个输入，8 个继电器输出（Q5 至 Q8：5 A）
+ru: Siemens LOGO! 24RCE + модуль DM8 24R — 24 В AC/DC, 12 входов, 8 релейных выходов (Q5–Q8: 5 А)
+uk: Siemens LOGO! 24RCE + модуль DM8 24R — 24 В AC/DC, 12 входів, 8 релейних виходів (Q5–Q8: 5 А)
+ar: Siemens LOGO! 24RCE + وحدة DM8 24R — 24 V تيار متردد/مستمر، 12 مدخلًا، 8 مخارج مرحّل (Q5 إلى Q8: 5 A)
+sq: Siemens LOGO! 24RCE + moduli DM8 24R — 24 V AC/DC, 12 hyrje, 8 dalje rele (Q5 deri Q8: 5 A)
+
+fr: Schneider SR2B201BD — 24 V DC, 12 entrées (IB à IG : aussi analogiques 0-10 V), 8 sorties relais 8 A
+en: Schneider SR2B201BD — 24 V DC, 12 inputs (IB to IG: also analogue 0-10 V), 8 relay outputs 8 A
+es: Schneider SR2B201BD — 24 V CC, 12 entradas (IB a IG: también analógicas 0-10 V), 8 salidas de relé 8 A
+pt: Schneider SR2B201BD — 24 V CC, 12 entradas (IB a IG: também analógicas 0-10 V), 8 saídas a relé 8 A
+de: Schneider SR2B201BD — 24 V DC, 12 Eingänge (IB bis IG: auch analog 0-10 V), 8 Relaisausgänge 8 A
+it: Schneider SR2B201BD — 24 V DC, 12 ingressi (da IB a IG: anche analogici 0-10 V), 8 uscite a relè 8 A
+el: Schneider SR2B201BD — 24 V DC, 12 είσοδοι (IB έως IG: και αναλογικές 0-10 V), 8 έξοδοι ρελέ 8 A
+zh: Schneider SR2B201BD — 24 V DC，12 个输入（IB 至 IG：也可作 0-10 V 模拟量），8 个 8 A 继电器输出
+ru: Schneider SR2B201BD — 24 В DC, 12 входов (IB–IG: также аналоговые 0-10 В), 8 релейных выходов 8 А
+uk: Schneider SR2B201BD — 24 В DC, 12 входів (IB–IG: також аналогові 0-10 В), 8 релейних виходів 8 А
+ar: Schneider SR2B201BD — 24 V تيار مستمر، 12 مدخلًا (IB إلى IG: تناظرية أيضًا 0-10 V)، 8 مخارج مرحّل 8 A
+sq: Schneider SR2B201BD — 24 V DC, 12 hyrje (IB deri IG: edhe analoge 0-10 V), 8 dalje rele 8 A

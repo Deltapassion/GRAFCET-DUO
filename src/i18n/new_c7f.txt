@@ -1,0 +1,740 @@
+fr: Zoom arrière (Ctrl + molette)
+en: Zoom out (Ctrl + wheel)
+es: Alejar (Ctrl + rueda)
+pt: Afastar (Ctrl + roda)
+de: Verkleinern (Strg + Mausrad)
+it: Rimpicciolisci (Ctrl + rotella)
+el: Σμίκρυνση (Ctrl + ροδέλα)
+zh: 缩小（Ctrl + 滚轮）
+ru: Уменьшить (Ctrl + колесо)
+uk: Зменшити (Ctrl + коліщатко)
+ar: تصغير (Ctrl + العجلة)
+sq: Zvogëlo (Ctrl + rrota)
+
+fr: Zoom avant (Ctrl + molette)
+en: Zoom in (Ctrl + wheel)
+es: Acercar (Ctrl + rueda)
+pt: Aproximar (Ctrl + roda)
+de: Vergrößern (Strg + Mausrad)
+it: Ingrandisci (Ctrl + rotella)
+el: Μεγέθυνση (Ctrl + ροδέλα)
+zh: 放大（Ctrl + 滚轮）
+ru: Увеличить (Ctrl + колесо)
+uk: Збільшити (Ctrl + коліщатко)
+ar: تكبير (Ctrl + العجلة)
+sq: Zmadho (Ctrl + rrota)
+
+fr: Wagonnet et 4 trémies
+en: Mine cart and 4 hoppers
+es: Vagoneta y 4 tolvas
+pt: Vagonete e 4 tremonhas
+de: Lore und 4 Trichter
+it: Carrello e 4 tramogge
+el: Βαγονέτο και 4 χοάνες
+zh: 矿车与 4 个料斗
+ru: Вагонетка и 4 бункера
+uk: Вагонетка і 4 бункери
+ar: عربة منجم و4 قواديس
+sq: Vagon dhe 4 hinka
+
+fr: Wagonnet sur rail au sol (2 à 5 postes)
+en: Mine cart on a floor rail (2 to 5 stations)
+es: Vagoneta sobre raíl en el suelo (2 a 5 puestos)
+pt: Vagonete sobre carril no chão (2 a 5 postos)
+de: Lore auf Bodenschiene (2 bis 5 Stationen)
+it: Carrello su rotaia a terra (da 2 a 5 postazioni)
+el: Βαγονέτο σε ράγα δαπέδου (2 έως 5 θέσεις)
+zh: 地面轨道矿车（2 至 5 个工位）
+ru: Вагонетка на напольном рельсе (2–5 постов)
+uk: Вагонетка на підлоговій рейці (2–5 постів)
+ar: عربة منجم على سكة أرضية (من 2 إلى 5 محطات)
+sq: Vagon mbi shina në tokë (2 deri 5 poste)
+
+fr: Trémie à ouverture motorisée
+en: Hopper with motorised opening
+es: Tolva con apertura motorizada
+pt: Tremonha com abertura motorizada
+de: Trichter mit motorischer Öffnung
+it: Tramoggia con apertura motorizzata
+el: Χοάνη με μηχανοκίνητο άνοιγμα
+zh: 电动开口料斗
+ru: Бункер с моторизованным открытием
+uk: Бункер з моторизованим відкриттям
+ar: قادوس بفتحة آلية
+sq: Hinkë me hapje të motorizuar
+
+fr: Un wagonnet roule sur un rail au sol (moteur M1 : KM1 vers la droite, KM2 vers la gauche). Quatre trémies remplissent le wagonnet aux postes 1 à 4 : trappes à électrovanne (EV1, EV2) et vis sans fin motorisées (KM4, KM5). Au poste 5, la benne bascule (KM3) pour vider le wagonnet.
+en: A mine cart runs on a floor rail (motor M1: KM1 to the right, KM2 to the left). Four hoppers fill the cart at stations 1 to 4: solenoid-valve gates (EV1, EV2) and motorised screw conveyors (KM4, KM5). At station 5, the bucket tips (KM3) to empty the cart.
+es: Una vagoneta circula sobre un raíl en el suelo (motor M1: KM1 hacia la derecha, KM2 hacia la izquierda). Cuatro tolvas llenan la vagoneta en los puestos 1 a 4: compuertas con electroválvula (EV1, EV2) y tornillos sin fin motorizados (KM4, KM5). En el puesto 5, la caja bascula (KM3) para vaciar la vagoneta.
+pt: Um vagonete circula sobre um carril no chão (motor M1: KM1 para a direita, KM2 para a esquerda). Quatro tremonhas enchem o vagonete nos postos 1 a 4: comportas com eletroválvula (EV1, EV2) e parafusos sem-fim motorizados (KM4, KM5). No posto 5, a caixa bascula (KM3) para esvaziar o vagonete.
+de: Eine Lore fährt auf einer Bodenschiene (Motor M1: KM1 nach rechts, KM2 nach links). Vier Trichter füllen die Lore an den Stationen 1 bis 4: Klappen mit Magnetventil (EV1, EV2) und motorische Förderschnecken (KM4, KM5). An Station 5 kippt die Mulde (KM3), um die Lore zu leeren.
+it: Un carrello scorre su una rotaia a terra (motore M1: KM1 verso destra, KM2 verso sinistra). Quattro tramogge riempiono il carrello alle postazioni da 1 a 4: serrande a elettrovalvola (EV1, EV2) e coclee motorizzate (KM4, KM5). Alla postazione 5 il cassone si ribalta (KM3) per svuotare il carrello.
+el: Ένα βαγονέτο κινείται σε ράγα δαπέδου (κινητήρας M1: KM1 δεξιά, KM2 αριστερά). Τέσσερις χοάνες γεμίζουν το βαγονέτο στις θέσεις 1 έως 4: θυρίδες με ηλεκτροβαλβίδα (EV1, EV2) και μηχανοκίνητοι κοχλίες (KM4, KM5). Στη θέση 5 η καρότσα ανατρέπεται (KM3) για να αδειάσει το βαγονέτο.
+zh: 矿车在地面轨道上行驶（电机 M1：KM1 向右，KM2 向左）。四个料斗在工位 1 至 4 为矿车装料：电磁阀闸门（EV1、EV2）和电动螺旋输送机（KM4、KM5）。在工位 5，车斗翻转（KM3）将矿车倒空。
+ru: Вагонетка движется по напольному рельсу (двигатель M1: KM1 вправо, KM2 влево). Четыре бункера загружают вагонетку на постах 1–4: заслонки с электроклапаном (EV1, EV2) и моторизованные шнеки (KM4, KM5). На посту 5 кузов опрокидывается (KM3), чтобы разгрузить вагонетку.
+uk: Вагонетка рухається підлоговою рейкою (двигун M1: KM1 праворуч, KM2 ліворуч). Чотири бункери завантажують вагонетку на постах 1–4: засувки з електроклапаном (EV1, EV2) і моторизовані шнеки (KM4, KM5). На посту 5 кузов перекидається (KM3), щоб розвантажити вагонетку.
+ar: تسير عربة منجم على سكة أرضية (المحرك M1: ‏KM1 نحو اليمين، KM2 نحو اليسار). تملأ أربعة قواديس العربة في المحطات من 1 إلى 4: بوابات بصمام كهربائي (EV1، EV2) وبراغٍ لولبية آلية (KM4، KM5). في المحطة 5 ينقلب الصندوق (KM3) لتفريغ العربة.
+sq: Një vagon lëviz mbi një shinë në tokë (motori M1: KM1 djathtas, KM2 majtas). Katër hinka e mbushin vagonin në postet 1 deri 4: kapakë me elektrovalvul (EV1, EV2) dhe vida pa fund të motorizuara (KM4, KM5). Në postin 5 kova përmbyset (KM3) për të zbrazur vagonin.
+
+fr: Wagonnet vide, benne en position de transport (rp), au poste 1 (p1) : appui sur Dcy.
+en: Cart empty, bucket in transport position (rp), at station 1 (p1): press Dcy.
+es: Vagoneta vacía, caja en posición de transporte (rp), en el puesto 1 (p1): pulsar Dcy.
+pt: Vagonete vazio, caixa em posição de transporte (rp), no posto 1 (p1): premir Dcy.
+de: Lore leer, Mulde in Transportstellung (rp), an Station 1 (p1): Dcy drücken.
+it: Carrello vuoto, cassone in posizione di trasporto (rp), alla postazione 1 (p1): premere Dcy.
+el: Άδειο βαγονέτο, καρότσα σε θέση μεταφοράς (rp), στη θέση 1 (p1): πάτημα του Dcy.
+zh: 矿车为空，车斗处于运输位置（rp），位于工位 1（p1）：按下 Dcy。
+ru: Вагонетка пуста, кузов в транспортном положении (rp), на посту 1 (p1): нажатие Dcy.
+uk: Вагонетка порожня, кузов у транспортному положенні (rp), на посту 1 (p1): натискання Dcy.
+ar: العربة فارغة، والصندوق في وضع النقل (rp)، عند المحطة 1 (p1): الضغط على Dcy.
+sq: Vagoni bosh, kova në pozicion transporti (rp), në postin 1 (p1): shtypni Dcy.
+
+fr: Remplissage au poste 1 pendant 3 s (EV1), puis déplacement vers le poste 2 (p2).
+en: Filling at station 1 for 3 s (EV1), then move to station 2 (p2).
+es: Llenado en el puesto 1 durante 3 s (EV1), luego desplazamiento al puesto 2 (p2).
+pt: Enchimento no posto 1 durante 3 s (EV1), depois deslocação para o posto 2 (p2).
+de: Befüllen an Station 1 für 3 s (EV1), dann Fahrt zu Station 2 (p2).
+it: Riempimento alla postazione 1 per 3 s (EV1), poi spostamento alla postazione 2 (p2).
+el: Γέμισμα στη θέση 1 για 3 s (EV1), μετά μετακίνηση στη θέση 2 (p2).
+zh: 在工位 1 装料 3 秒（EV1），然后移动到工位 2（p2）。
+ru: Загрузка на посту 1 в течение 3 с (EV1), затем перемещение к посту 2 (p2).
+uk: Завантаження на посту 1 протягом 3 с (EV1), потім переміщення до посту 2 (p2).
+ar: التعبئة عند المحطة 1 لمدة 3 ثوانٍ (EV1)، ثم الانتقال إلى المحطة 2 (p2).
+sq: Mbushje në postin 1 për 3 s (EV1), pastaj zhvendosje te posti 2 (p2).
+
+fr: Remplissage 3 s au poste 2 (EV2), puis poste 3 (vis KM4, 3 s), puis poste 4 (vis KM5, 3 s).
+en: Filling 3 s at station 2 (EV2), then station 3 (screw KM4, 3 s), then station 4 (screw KM5, 3 s).
+es: Llenado 3 s en el puesto 2 (EV2), luego puesto 3 (tornillo KM4, 3 s), luego puesto 4 (tornillo KM5, 3 s).
+pt: Enchimento 3 s no posto 2 (EV2), depois posto 3 (parafuso KM4, 3 s), depois posto 4 (parafuso KM5, 3 s).
+de: Befüllen 3 s an Station 2 (EV2), dann Station 3 (Schnecke KM4, 3 s), dann Station 4 (Schnecke KM5, 3 s).
+it: Riempimento 3 s alla postazione 2 (EV2), poi postazione 3 (coclea KM4, 3 s), poi postazione 4 (coclea KM5, 3 s).
+el: Γέμισμα 3 s στη θέση 2 (EV2), μετά θέση 3 (κοχλίας KM4, 3 s), μετά θέση 4 (κοχλίας KM5, 3 s).
+zh: 在工位 2 装料 3 秒（EV2），然后工位 3（螺旋 KM4，3 秒），然后工位 4（螺旋 KM5，3 秒）。
+ru: Загрузка 3 с на посту 2 (EV2), затем пост 3 (шнек KM4, 3 с), затем пост 4 (шнек KM5, 3 с).
+uk: Завантаження 3 с на посту 2 (EV2), потім пост 3 (шнек KM4, 3 с), потім пост 4 (шнек KM5, 3 с).
+ar: التعبئة 3 ثوانٍ عند المحطة 2 (EV2)، ثم المحطة 3 (البرغي KM4، 3 ثوانٍ)، ثم المحطة 4 (البرغي KM5، 3 ثوانٍ).
+sq: Mbushje 3 s në postin 2 (EV2), pastaj posti 3 (vida KM4, 3 s), pastaj posti 4 (vida KM5, 3 s).
+
+fr: Déplacement jusqu'au poste 5 (p5) et basculement (KM3) jusqu'à ce que le wagonnet soit vide.
+en: Move to station 5 (p5) and tip (KM3) until the cart is empty.
+es: Desplazamiento hasta el puesto 5 (p5) y basculado (KM3) hasta que la vagoneta esté vacía.
+pt: Deslocação até ao posto 5 (p5) e basculamento (KM3) até o vagonete ficar vazio.
+de: Fahrt bis Station 5 (p5) und Kippen (KM3), bis die Lore leer ist.
+it: Spostamento fino alla postazione 5 (p5) e ribaltamento (KM3) finché il carrello è vuoto.
+el: Μετακίνηση ως τη θέση 5 (p5) και ανατροπή (KM3) μέχρι να αδειάσει το βαγονέτο.
+zh: 移动到工位 5（p5）并翻转（KM3），直到矿车倒空。
+ru: Перемещение до поста 5 (p5) и опрокидывание (KM3), пока вагонетка не опустеет.
+uk: Переміщення до посту 5 (p5) і перекидання (KM3), доки вагонетка не спорожніє.
+ar: الانتقال حتى المحطة 5 (p5) والقلب (KM3) حتى تفرغ العربة.
+sq: Zhvendosje deri te posti 5 (p5) dhe përmbysje (KM3) derisa vagoni të zbrazet.
+
+fr: Retour de la benne (rp), puis retour au poste 1.
+en: Bucket back (rp), then return to station 1.
+es: Retorno de la caja (rp), luego vuelta al puesto 1.
+pt: Regresso da caixa (rp), depois regresso ao posto 1.
+de: Mulde zurück (rp), dann zurück zu Station 1.
+it: Ritorno del cassone (rp), poi ritorno alla postazione 1.
+el: Επιστροφή της καρότσας (rp), μετά επιστροφή στη θέση 1.
+zh: 车斗复位（rp），然后返回工位 1。
+ru: Возврат кузова (rp), затем возврат к посту 1.
+uk: Повернення кузова (rp), потім повернення до посту 1.
+ar: عودة الصندوق (rp)، ثم العودة إلى المحطة 1.
+sq: Kthim i kovës (rp), pastaj kthim te posti 1.
+
+fr: En simulation, cliquez sur une trémie pour la remplir, et sur la benne pour la vider à la main.
+en: In simulation, click a hopper to fill it, and the bucket to empty it by hand.
+es: En simulación, haga clic en una tolva para llenarla y en la caja para vaciarla a mano.
+pt: Em simulação, clique numa tremonha para a encher e na caixa para a esvaziar à mão.
+de: In der Simulation einen Trichter anklicken, um ihn zu füllen, und die Mulde, um sie von Hand zu leeren.
+it: In simulazione, cliccate su una tramoggia per riempirla e sul cassone per svuotarlo a mano.
+el: Στην προσομοίωση, κάντε κλικ σε μια χοάνη για να τη γεμίσετε και στην καρότσα για να την αδειάσετε με το χέρι.
+zh: 仿真时，点击料斗可将其装满，点击车斗可手动倒空。
+ru: В симуляции нажмите на бункер, чтобы заполнить его, и на кузов, чтобы опорожнить вручную.
+uk: У симуляції натисніть на бункер, щоб заповнити його, і на кузов, щоб спорожнити вручну.
+ar: في المحاكاة، انقر على قادوس لملئه، وعلى الصندوق لتفريغه يدويًا.
+sq: Në simulim, klikoni mbi një hinkë për ta mbushur dhe mbi kovën për ta zbrazur me dorë.
+
+fr: Wagonnet vide (facultatif)
+en: Cart empty (optional)
+es: Vagoneta vacía (opcional)
+pt: Vagonete vazio (opcional)
+de: Lore leer (optional)
+it: Carrello vuoto (facoltativo)
+el: Άδειο βαγονέτο (προαιρετικό)
+zh: 矿车空（可选）
+ru: Вагонетка пуста (необязательно)
+uk: Вагонетка порожня (необов'язково)
+ar: العربة فارغة (اختياري)
+sq: Vagoni bosh (opsional)
+
+fr: Wagonnet plein (facultatif)
+en: Cart full (optional)
+es: Vagoneta llena (opcional)
+pt: Vagonete cheio (opcional)
+de: Lore voll (optional)
+it: Carrello pieno (facoltativo)
+el: Γεμάτο βαγονέτο (προαιρετικό)
+zh: 矿车满（可选）
+ru: Вагонетка полна (необязательно)
+uk: Вагонетка повна (необов'язково)
+ar: العربة ممتلئة (اختياري)
+sq: Vagoni plot (opsional)
+
+fr: Benne en position de transport (facultatif)
+en: Bucket in transport position (optional)
+es: Caja en posición de transporte (opcional)
+pt: Caixa em posição de transporte (opcional)
+de: Mulde in Transportstellung (optional)
+it: Cassone in posizione di trasporto (facoltativo)
+el: Καρότσα σε θέση μεταφοράς (προαιρετικό)
+zh: 车斗处于运输位置（可选）
+ru: Кузов в транспортном положении (необязательно)
+uk: Кузов у транспортному положенні (необов'язково)
+ar: الصندوق في وضع النقل (اختياري)
+sq: Kova në pozicion transporti (opsional)
+
+fr: Basculement pour vider (facultatif)
+en: Tipping to empty (optional)
+es: Basculado para vaciar (opcional)
+pt: Basculamento para esvaziar (opcional)
+de: Kippen zum Leeren (optional)
+it: Ribaltamento per svuotare (facoltativo)
+el: Ανατροπή για άδειασμα (προαιρετικό)
+zh: 翻转倒料（可选）
+ru: Опрокидывание для разгрузки (необязательно)
+uk: Перекидання для розвантаження (необов'язково)
+ar: القلب للتفريغ (اختياري)
+sq: Përmbysje për zbrazje (opsional)
+
+fr: Ouverture (électrovanne) ou moteur de la vis
+en: Opening (solenoid valve) or screw motor
+es: Apertura (electroválvula) o motor del tornillo
+pt: Abertura (eletroválvula) ou motor do parafuso
+de: Öffnung (Magnetventil) oder Schneckenmotor
+it: Apertura (elettrovalvola) o motore della coclea
+el: Άνοιγμα (ηλεκτροβαλβίδα) ή κινητήρας κοχλία
+zh: 开口（电磁阀）或螺旋电机
+ru: Открытие (электроклапан) или двигатель шнека
+uk: Відкриття (електроклапан) або двигун шнека
+ar: الفتح (صمام كهربائي) أو محرك البرغي
+sq: Hapje (elektrovalvul) ose motori i vidës
+
+fr: Choisir une entrée ou une sortie déjà présente
+en: Choose an input or output already present
+es: Elegir una entrada o salida ya presente
+pt: Escolher uma entrada ou saída já presente
+de: Einen bereits vorhandenen Ein- oder Ausgang wählen
+it: Scegliere un ingresso o un'uscita già presente
+el: Επιλογή υπάρχουσας εισόδου ή εξόδου
+zh: 选择已有的输入或输出
+ru: Выбрать уже существующий вход или выход
+uk: Вибрати наявний вхід або вихід
+ar: اختيار مدخل أو مخرج موجود
+sq: Zgjidhni një hyrje ose dalje ekzistuese
+
+fr: Sorties du GRAFCET
+en: GRAFCET outputs
+es: Salidas del GRAFCET
+pt: Saídas do GRAFCET
+de: Ausgänge des GRAFCET
+it: Uscite del GRAFCET
+el: Έξοδοι του GRAFCET
+zh: GRAFCET 输出
+ru: Выходы GRAFCET
+uk: Виходи GRAFCET
+ar: مخارج GRAFCET
+sq: Daljet e GRAFCET
+
+fr: Sorties de la carte
+en: Board outputs
+es: Salidas de la placa
+pt: Saídas da placa
+de: Ausgänge der Platine
+it: Uscite della scheda
+el: Έξοδοι της πλακέτας
+zh: 开发板输出
+ru: Выходы платы
+uk: Виходи плати
+ar: مخارج اللوحة
+sq: Daljet e pllakës
+
+fr: Entrées du GRAFCET
+en: GRAFCET inputs
+es: Entradas del GRAFCET
+pt: Entradas do GRAFCET
+de: Eingänge des GRAFCET
+it: Ingressi del GRAFCET
+el: Είσοδοι του GRAFCET
+zh: GRAFCET 输入
+ru: Входы GRAFCET
+uk: Входи GRAFCET
+ar: مداخل GRAFCET
+sq: Hyrjet e GRAFCET
+
+fr: Entrées de la carte
+en: Board inputs
+es: Entradas de la placa
+pt: Entradas da placa
+de: Eingänge der Platine
+it: Ingressi della scheda
+el: Είσοδοι της πλακέτας
+zh: 开发板输入
+ru: Входы платы
+uk: Входи плати
+ar: مداخل اللوحة
+sq: Hyrjet e pllakës
+
+fr: Déjà dans la partie opérative
+en: Already in the operative part
+es: Ya en la parte operativa
+pt: Já na parte operativa
+de: Bereits im Arbeitsteil
+it: Già nella parte operativa
+el: Ήδη στο επιχειρησιακό μέρος
+zh: 操作部分中已有
+ru: Уже в исполнительной части
+uk: Уже у виконавчій частині
+ar: موجود في الجزء التشغيلي
+sq: Tashmë në pjesën operative
+
+fr: Nom du poste 1
+en: Name of station 1
+es: Nombre del puesto 1
+pt: Nome do posto 1
+de: Name von Station 1
+it: Nome della postazione 1
+el: Όνομα της θέσης 1
+zh: 工位 1 名称
+ru: Название поста 1
+uk: Назва посту 1
+ar: اسم المحطة 1
+sq: Emri i postit 1
+
+fr: Nom du poste 2
+en: Name of station 2
+es: Nombre del puesto 2
+pt: Nome do posto 2
+de: Name von Station 2
+it: Nome della postazione 2
+el: Όνομα της θέσης 2
+zh: 工位 2 名称
+ru: Название поста 2
+uk: Назва посту 2
+ar: اسم المحطة 2
+sq: Emri i postit 2
+
+fr: Nom du poste 3
+en: Name of station 3
+es: Nombre del puesto 3
+pt: Nome do posto 3
+de: Name von Station 3
+it: Nome della postazione 3
+el: Όνομα της θέσης 3
+zh: 工位 3 名称
+ru: Название поста 3
+uk: Назва посту 3
+ar: اسم المحطة 3
+sq: Emri i postit 3
+
+fr: Nom du poste 4
+en: Name of station 4
+es: Nombre del puesto 4
+pt: Nome do posto 4
+de: Name von Station 4
+it: Nome della postazione 4
+el: Όνομα της θέσης 4
+zh: 工位 4 名称
+ru: Название поста 4
+uk: Назва посту 4
+ar: اسم المحطة 4
+sq: Emri i postit 4
+
+fr: Nom du poste 5
+en: Name of station 5
+es: Nombre del puesto 5
+pt: Nome do posto 5
+de: Name von Station 5
+it: Nome della postazione 5
+el: Όνομα της θέσης 5
+zh: 工位 5 名称
+ru: Название поста 5
+uk: Назва посту 5
+ar: اسم المحطة 5
+sq: Emri i postit 5
+
+fr: Capteurs et moteurs du système
+en: System sensors and motors
+es: Sensores y motores del sistema
+pt: Sensores e motores do sistema
+de: Sensoren und Motoren des Systems
+it: Sensori e motori del sistema
+el: Αισθητήρες και κινητήρες του συστήματος
+zh: 系统的传感器与电机
+ru: Датчики и двигатели системы
+uk: Датчики та двигуни системи
+ar: حساسات ومحركات النظام
+sq: Sensorët dhe motorët e sistemit
+
+fr: Décochez pour retirer un capteur ou un moteur, cochez pour le remettre ou l'ajouter.
+en: Untick to remove a sensor or motor, tick to put it back or add it.
+es: Desmarque para quitar un sensor o un motor, marque para volver a ponerlo o añadirlo.
+pt: Desmarque para retirar um sensor ou motor, marque para o repor ou adicionar.
+de: Abhaken zum Entfernen eines Sensors oder Motors, anhaken zum Wiederherstellen oder Hinzufügen.
+it: Togliete la spunta per rimuovere un sensore o un motore, mettetela per rimetterlo o aggiungerlo.
+el: Αποεπιλέξτε για να αφαιρέσετε αισθητήρα ή κινητήρα, επιλέξτε για να τον επαναφέρετε ή να τον προσθέσετε.
+zh: 取消勾选可移除传感器或电机，勾选可恢复或添加。
+ru: Снимите флажок, чтобы убрать датчик или двигатель, установите — чтобы вернуть или добавить.
+uk: Зніміть позначку, щоб прибрати датчик або двигун, позначте — щоб повернути чи додати.
+ar: ألغِ التحديد لإزالة حساس أو محرك، وحدِّده لإعادته أو إضافته.
+sq: Hiqni shenjën për të hequr një sensor ose motor, vendoseni për ta rikthyer ose shtuar.
+
+fr: Niveau bas de la trémie (facultatif)
+en: Hopper low level (optional)
+es: Nivel bajo de la tolva (opcional)
+pt: Nível baixo da tremonha (opcional)
+de: Trichter-Mindeststand (optional)
+it: Livello basso della tramoggia (facoltativo)
+el: Χαμηλή στάθμη χοάνης (προαιρετικό)
+zh: 料斗低料位（可选）
+ru: Нижний уровень бункера (необязательно)
+uk: Нижній рівень бункера (необов'язково)
+ar: المستوى المنخفض للقادوس (اختياري)
+sq: Niveli i ulët i hinkës (opsional)
+
+fr: Ouverture
+en: Opening
+es: Apertura
+pt: Abertura
+de: Öffnung
+it: Apertura
+el: Άνοιγμα
+zh: 开口
+ru: Открытие
+uk: Відкриття
+ar: الفتح
+sq: Hapja
+
+fr: trappe à électrovanne
+en: solenoid-valve gate
+es: compuerta con electroválvula
+pt: comporta com eletroválvula
+de: Klappe mit Magnetventil
+it: serranda a elettrovalvola
+el: θυρίδα με ηλεκτροβαλβίδα
+zh: 电磁阀闸门
+ru: заслонка с электроклапаном
+uk: засувка з електроклапаном
+ar: بوابة بصمام كهربائي
+sq: kapak me elektrovalvul
+
+fr: vis sans fin motorisée
+en: motorised screw conveyor
+es: tornillo sin fin motorizado
+pt: parafuso sem-fim motorizado
+de: motorische Förderschnecke
+it: coclea motorizzata
+el: μηχανοκίνητος κοχλίας
+zh: 电动螺旋输送机
+ru: моторизованный шнек
+uk: моторизований шнек
+ar: برغي لولبي آلي
+sq: vidë pa fund e motorizuar
+
+fr: Contenu
+en: Contents
+es: Contenido
+pt: Conteúdo
+de: Inhalt
+it: Contenuto
+el: Περιεχόμενο
+zh: 内容物
+ru: Содержимое
+uk: Вміст
+ar: المحتوى
+sq: Përmbajtja
+
+fr: sable
+en: sand
+es: arena
+pt: areia
+de: Sand
+it: sabbia
+el: άμμος
+zh: 沙
+ru: песок
+uk: пісок
+ar: رمل
+sq: rërë
+
+fr: gravier
+en: gravel
+es: grava
+pt: gravilha
+de: Kies
+it: ghiaia
+el: χαλίκι
+zh: 砾石
+ru: гравий
+uk: гравій
+ar: حصى
+sq: zhavorr
+
+fr: ciment
+en: cement
+es: cemento
+pt: cimento
+de: Zement
+it: cemento
+el: τσιμέντο
+zh: 水泥
+ru: цемент
+uk: цемент
+ar: إسمنت
+sq: çimento
+
+fr: grain
+en: grain
+es: grano
+pt: grão
+de: Getreide
+it: grano
+el: σιτηρά
+zh: 谷物
+ru: зерно
+uk: зерно
+ar: حبوب
+sq: drithë
+
+fr: charbon
+en: coal
+es: carbón
+pt: carvão
+de: Kohle
+it: carbone
+el: άνθρακας
+zh: 煤
+ru: уголь
+uk: вугілля
+ar: فحم
+sq: qymyr
+
+fr: minerai
+en: ore
+es: mineral
+pt: minério
+de: Erz
+it: minerale
+el: μετάλλευμα
+zh: 矿石
+ru: руда
+uk: руда
+ar: خام
+sq: mineral
+
+fr: Débit (part du wagonnet par seconde)
+en: Flow (share of the cart per second)
+es: Caudal (parte de la vagoneta por segundo)
+pt: Caudal (parte do vagonete por segundo)
+de: Durchfluss (Anteil der Lore pro Sekunde)
+it: Portata (parte del carrello al secondo)
+el: Παροχή (μέρος του βαγονέτου ανά δευτερόλεπτο)
+zh: 流量（每秒装满矿车的比例）
+ru: Расход (доля вагонетки в секунду)
+uk: Витрата (частка вагонетки за секунду)
+ar: التدفق (جزء العربة في الثانية)
+sq: Prurja (pjesë e vagonit në sekondë)
+
+fr: Capteur supplémentaire (à placer en le glissant)
+en: Extra sensor (place it by dragging)
+es: Sensor adicional (colóquelo arrastrándolo)
+pt: Sensor adicional (coloque-o arrastando)
+de: Zusätzlicher Sensor (durch Ziehen platzieren)
+it: Sensore supplementare (da posizionare trascinandolo)
+el: Πρόσθετος αισθητήρας (τοποθετήστε τον σύροντας)
+zh: 附加传感器（拖动放置）
+ru: Дополнительный датчик (перетащите, чтобы разместить)
+uk: Додатковий датчик (перетягніть, щоб розмістити)
+ar: حساس إضافي (ضعه بالسحب)
+sq: Sensor shtesë (vendoseni duke e tërhequr)
+
+fr: Nom du poste de gauche
+en: Name of the left station
+es: Nombre del puesto de la izquierda
+pt: Nome do posto da esquerda
+de: Name der linken Station
+it: Nome della postazione di sinistra
+el: Όνομα της αριστερής θέσης
+zh: 左侧工位名称
+ru: Название левого поста
+uk: Назва лівого посту
+ar: اسم المحطة اليسرى
+sq: Emri i postit majtas
+
+fr: Nom du bac
+en: Name of the tank
+es: Nombre de la cuba
+pt: Nome da tina
+de: Name des Beckens
+it: Nome della vasca
+el: Όνομα της δεξαμενής
+zh: 槽名称
+ru: Название ванны
+uk: Назва ванни
+ar: اسم الحوض
+sq: Emri i vaskës
+
+fr: Nom du poste de droite
+en: Name of the right station
+es: Nombre del puesto de la derecha
+pt: Nome do posto da direita
+de: Name der rechten Station
+it: Nome della postazione di destra
+el: Όνομα της δεξιάς θέσης
+zh: 右侧工位名称
+ru: Название правого поста
+uk: Назва правого посту
+ar: اسم المحطة اليمنى
+sq: Emri i postit djathtas
+
+fr: ✂ Décomposer en éléments séparés
+en: ✂ Split into separate elements
+es: ✂ Descomponer en elementos separados
+pt: ✂ Decompor em elementos separados
+de: ✂ In einzelne Elemente zerlegen
+it: ✂ Scomporre in elementi separati
+el: ✂ Διάσπαση σε ξεχωριστά στοιχεία
+zh: ✂ 拆分为独立元件
+ru: ✂ Разделить на отдельные элементы
+uk: ✂ Розділити на окремі елементи
+ar: ✂ التفكيك إلى عناصر منفصلة
+sq: ✂ Ndaje në elemente të veçanta
+
+fr: Le système devient des éléments séparés (rail et chariot, bac, postes) que l'on déplace, renomme, supprime ou complète un par un.
+en: The system becomes separate elements (rail and carriage, tank, stations) that you move, rename, delete or add to one by one.
+es: El sistema se convierte en elementos separados (raíl y carro, cuba, puestos) que se mueven, renombran, eliminan o completan uno a uno.
+pt: O sistema torna-se elementos separados (carril e carro, tina, postos) que se deslocam, renomeiam, apagam ou completam um a um.
+de: Das System wird zu einzelnen Elementen (Schiene und Wagen, Becken, Stationen), die man einzeln verschiebt, umbenennt, löscht oder ergänzt.
+it: Il sistema diventa elementi separati (rotaia e carrello, vasca, postazioni) da spostare, rinominare, eliminare o completare uno a uno.
+el: Το σύστημα γίνεται ξεχωριστά στοιχεία (ράγα και φορείο, δεξαμενή, θέσεις) που μετακινούνται, μετονομάζονται, διαγράφονται ή συμπληρώνονται ένα-ένα.
+zh: 系统变为独立元件（轨道与小车、槽、工位），可逐个移动、重命名、删除或补充。
+ru: Система превращается в отдельные элементы (рельс и тележка, ванна, посты), которые можно по одному перемещать, переименовывать, удалять или дополнять.
+uk: Система перетворюється на окремі елементи (рейка й візок, ванна, пости), які можна по одному переміщати, перейменовувати, видаляти чи доповнювати.
+ar: يصبح النظام عناصر منفصلة (سكة وعربة، حوض، محطات) تُنقل أو يُعاد تسميتها أو تُحذف أو تُستكمل واحدًا تلو الآخر.
+sq: Sistemi bëhet elemente të veçanta (shinë dhe karrocë, vaskë, poste) që zhvendosen, riemërtohen, fshihen ose plotësohen një nga një.
+
+fr: Système décomposé : chaque élément se déplace, se règle ou se supprime séparément (Ctrl+Z pour revenir).
+en: System split: each element is moved, set or deleted separately (Ctrl+Z to go back).
+es: Sistema descompuesto: cada elemento se mueve, se ajusta o se elimina por separado (Ctrl+Z para volver).
+pt: Sistema decomposto: cada elemento desloca-se, ajusta-se ou apaga-se separadamente (Ctrl+Z para voltar).
+de: System zerlegt: jedes Element wird einzeln verschoben, eingestellt oder gelöscht (Strg+Z zum Zurücknehmen).
+it: Sistema scomposto: ogni elemento si sposta, si regola o si elimina separatamente (Ctrl+Z per tornare indietro).
+el: Το σύστημα διασπάστηκε: κάθε στοιχείο μετακινείται, ρυθμίζεται ή διαγράφεται ξεχωριστά (Ctrl+Z για επιστροφή).
+zh: 系统已拆分：每个元件可单独移动、设置或删除（Ctrl+Z 可撤销）。
+ru: Система разделена: каждый элемент перемещается, настраивается или удаляется отдельно (Ctrl+Z — отменить).
+uk: Систему розділено: кожен елемент переміщується, налаштовується чи видаляється окремо (Ctrl+Z — скасувати).
+ar: تم تفكيك النظام: يُنقل كل عنصر أو يُضبط أو يُحذف بشكل منفصل (Ctrl+Z للتراجع).
+sq: Sistemi u nda: çdo element zhvendoset, rregullohet ose fshihet veçmas (Ctrl+Z për t'u kthyer).
+
+fr: La mécanique de ce système est d'un seul bloc : il ne se décompose pas, mais ses capteurs et moteurs se déplacent, se retirent ou s'ajoutent.
+en: This system's mechanics are a single block: it cannot be split, but its sensors and motors can be moved, removed or added.
+es: La mecánica de este sistema es de una sola pieza: no se descompone, pero sus sensores y motores se mueven, se quitan o se añaden.
+pt: A mecânica deste sistema é de um só bloco: não se decompõe, mas os sensores e motores deslocam-se, retiram-se ou adicionam-se.
+de: Die Mechanik dieses Systems ist ein einziger Block: es lässt sich nicht zerlegen, aber seine Sensoren und Motoren lassen sich verschieben, entfernen oder hinzufügen.
+it: La meccanica di questo sistema è in un unico blocco: non si scompone, ma i suoi sensori e motori si spostano, si tolgono o si aggiungono.
+el: Η μηχανική αυτού του συστήματος είναι ενιαία: δεν διασπάται, αλλά οι αισθητήρες και οι κινητήρες του μετακινούνται, αφαιρούνται ή προστίθενται.
+zh: 该系统的机构是一个整体：不能拆分，但其传感器和电机可以移动、移除或添加。
+ru: Механика этой системы цельная: её нельзя разделить, но датчики и двигатели можно перемещать, убирать или добавлять.
+uk: Механіка цієї системи цілісна: її не можна розділити, але датчики й двигуни можна переміщати, прибирати чи додавати.
+ar: ميكانيكا هذا النظام كتلة واحدة: لا يُفكَّك، لكن حساساته ومحركاته تُنقل أو تُزال أو تُضاف.
+sq: Mekanika e këtij sistemi është një bllok i vetëm: nuk ndahet, por sensorët dhe motorët e tij zhvendosen, hiqen ose shtohen.
+
+fr: PARTIE OPÉRATIVE
+en: OPERATIVE PART
+es: PARTE OPERATIVA
+pt: PARTE OPERATIVA
+de: ARBEITSTEIL
+it: PARTE OPERATIVA
+el: ΕΠΙΧΕΙΡΗΣΙΑΚΟ ΜΕΡΟΣ
+zh: 操作部分
+ru: ИСПОЛНИТЕЛЬНАЯ ЧАСТЬ
+uk: ВИКОНАВЧА ЧАСТИНА
+ar: الجزء التشغيلي
+sq: PJESA OPERATIVE
+
+fr: Ce projet n'a pas encore de partie opérative : créez-la dans l'onglet « Partie opérative ».
+en: This project has no operative part yet: create it in the “Operative part” tab.
+es: Este proyecto aún no tiene parte operativa: créela en la pestaña «Parte operativa».
+pt: Este projeto ainda não tem parte operativa: crie-a no separador «Parte operativa».
+de: Dieses Projekt hat noch keinen Arbeitsteil: im Reiter „Arbeitsteil“ erstellen.
+it: Questo progetto non ha ancora una parte operativa: createla nella scheda «Parte operativa».
+el: Αυτό το έργο δεν έχει ακόμα επιχειρησιακό μέρος: δημιουργήστε το στην καρτέλα «Επιχειρησιακό μέρος».
+zh: 本项目还没有操作部分：请在“操作部分”选项卡中创建。
+ru: В этом проекте ещё нет исполнительной части: создайте её на вкладке «Исполнительная часть».
+uk: У цьому проєкті ще немає виконавчої частини: створіть її на вкладці «Виконавча частина».
+ar: لا يحتوي هذا المشروع بعد على جزء تشغيلي: أنشئه في تبويب «الجزء التشغيلي».
+sq: Ky projekt ende nuk ka pjesë operative: krijojeni te skeda «Pjesa operative».
+
+fr: Pré-rempli d'après la recherche : la carte gardera l'adresse {} (adresse fixe).
+en: Pre-filled from the search: the board will keep address {} (fixed address).
+es: Rellenado según la búsqueda: la placa conservará la dirección {} (dirección fija).
+pt: Pré-preenchido a partir da pesquisa: a placa manterá o endereço {} (endereço fixo).
+de: Aus der Suche vorausgefüllt: die Platine behält die Adresse {} (feste Adresse).
+it: Precompilato dalla ricerca: la scheda manterrà l'indirizzo {} (indirizzo fisso).
+el: Προσυμπληρώθηκε από την αναζήτηση: η πλακέτα θα κρατήσει τη διεύθυνση {} (σταθερή διεύθυνση).
+zh: 已根据搜索结果预填：开发板将保持地址 {}（固定地址）。
+ru: Заполнено по результатам поиска: плата сохранит адрес {} (фиксированный адрес).
+uk: Заповнено за результатами пошуку: плата збереже адресу {} (фіксовану адресу).
+ar: مُعبأ مسبقًا من البحث: ستحتفظ اللوحة بالعنوان {} (عنوان ثابت).
+sq: E paraplotësuar nga kërkimi: pllaka do ta mbajë adresën {} (adresë fikse).
+
+fr: Passerelle du réseau : {}.
+en: Network gateway: {}.
+es: Puerta de enlace de la red: {}.
+pt: Gateway da rede: {}.
+de: Gateway des Netzwerks: {}.
+it: Gateway della rete: {}.
+el: Πύλη του δικτύου: {}.
+zh: 网络网关：{}。
+ru: Шлюз сети: {}.
+uk: Шлюз мережі: {}.
+ar: بوابة الشبكة: {}.
+sq: Porta e rrjetit: {}.
+
+fr: Passerelle : laissez vide si vous ne la connaissez pas.
+en: Gateway: leave empty if you do not know it.
+es: Puerta de enlace: déjela vacía si no la conoce.
+pt: Gateway: deixe vazio se não o conhecer.
+de: Gateway: leer lassen, wenn unbekannt.
+it: Gateway: lasciate vuoto se non lo conoscete.
+el: Πύλη: αφήστε κενό αν δεν τη γνωρίζετε.
+zh: 网关：如不清楚请留空。
+ru: Шлюз: оставьте пустым, если не знаете его.
+uk: Шлюз: залиште порожнім, якщо не знаєте його.
+ar: البوابة: اتركها فارغة إن كنت لا تعرفها.
+sq: Porta: lëreni bosh nëse nuk e dini.
+
+fr: « Enregistrer », puis un transfert par USB, envoient ces réglages dans la carte. Pour superviser tout de suite, « Fermer » puis « 📡 Superviser ».
+en: “Save”, then a USB transfer, send these settings to the board. To monitor right away, “Close” then “📡 Monitor”.
+es: «Guardar» y luego una transferencia por USB envían estos ajustes a la placa. Para supervisar enseguida, «Cerrar» y luego «📡 Supervisar».
+pt: «Guardar» e depois uma transferência por USB enviam estas definições para a placa. Para supervisionar já, «Fechar» e depois «📡 Supervisionar».
+de: „Speichern“ und dann eine USB-Übertragung senden diese Einstellungen an die Platine. Zum sofortigen Überwachen „Schließen“, dann „📡 Überwachen“.
+it: «Salva», poi un trasferimento via USB, inviano queste impostazioni alla scheda. Per supervisionare subito, «Chiudi» poi «📡 Supervisionare».
+el: Το «Αποθήκευση» και μετά μια μεταφορά μέσω USB στέλνουν αυτές τις ρυθμίσεις στην πλακέτα. Για άμεση επίβλεψη, «Κλείσιμο» και μετά «📡 Επίβλεψη».
+zh: 点击“保存”，再通过 USB 传输，即可将这些设置写入开发板。要立即监控，请点击“关闭”，然后点击“📡 监控”。
+ru: «Сохранить», затем передача по USB отправляют эти настройки в плату. Чтобы сразу начать мониторинг: «Закрыть», затем «📡 Мониторинг».
+uk: «Зберегти», потім передача через USB надсилають ці налаштування в плату. Щоб одразу почати моніторинг: «Закрити», потім «📡 Моніторинг».
+ar: «حفظ» ثم نقل عبر USB يرسلان هذه الإعدادات إلى اللوحة. للمراقبة فورًا: «إغلاق» ثم «📡 مراقبة».
+sq: «Ruaj», pastaj një transferim me USB, i dërgojnë këto rregullime në pllakë. Për mbikëqyrje menjëherë, «Mbyll» pastaj «📡 Mbikëqyr».
+
+fr: Mon système
+en: My system
+es: Mi sistema
+pt: O meu sistema
+de: Mein System
+it: Il mio sistema
+el: Το σύστημά μου
+zh: 我的系统
+ru: Моя система
+uk: Моя система
+ar: نظامي
+sq: Sistemi im

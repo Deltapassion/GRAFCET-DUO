@@ -1,0 +1,25 @@
+fr: Luminaire fluorescent 2 tubes
+en: Fluorescent fitting, 2 tubes
+es: Luminaria fluorescente de 2 tubos
+pt: Luminária fluorescente de 2 tubos
+de: Leuchtstoffleuchte 2 Röhren
+it: Plafoniera fluorescente a 2 tubi
+el: Φωτιστικό φθορισμού 2 λαμπτήρων
+zh: 荧光灯具，2 管
+ru: Люминесцентный светильник на 2 лампы
+uk: Люмінесцентний світильник на 2 лампи
+ar: مصباح فلوري، 2 أنبوب
+sq: Ndriçues fluoreshent me 2 tuba
+
+fr: Réglette fluorescente 1 tube
+en: Fluorescent batten, 1 tube
+es: Regleta fluorescente de 1 tubo
+pt: Régua fluorescente de 1 tubo
+de: Leuchtstoff-Lichtleiste 1 Röhre
+it: Plafoniera fluorescente a 1 tubo
+el: Φωτιστικό φθορισμού 1 λαμπτήρα
+zh: 荧光灯条，1 管
+ru: Люминесцентный светильник на 1 лампу
+uk: Люмінесцентний світильник на 1 лампу
+ar: مصباح فلوري، 1 أنبوب
+sq: Ndriçues fluoreshent me 1 tub

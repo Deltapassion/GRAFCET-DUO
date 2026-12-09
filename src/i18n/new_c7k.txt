@@ -1,0 +1,220 @@
+fr: Pas de dictionnaire pour cette langue : le correcteur orthographique est inactif.
+en: No dictionary for this language: the spell checker is inactive.
+es: No hay diccionario para este idioma: el corrector ortográfico está inactivo.
+pt: Não há dicionário para esta língua: o corretor ortográfico está inativo.
+de: Kein Wörterbuch für diese Sprache: Die Rechtschreibprüfung ist inaktiv.
+it: Nessun dizionario per questa lingua: il correttore ortografico è inattivo.
+el: Δεν υπάρχει λεξικό για αυτή τη γλώσσα: ο ορθογραφικός έλεγχος είναι ανενεργός.
+zh: 该语言没有词典：拼写检查未启用。
+ru: Для этого языка нет словаря: проверка орфографии отключена.
+uk: Для цієї мови немає словника: перевірку правопису вимкнено.
+ar: لا يوجد قاموس لهذه اللغة: المدقق الإملائي غير مفعّل.
+sq: Nuk ka fjalor për këtë gjuhë: kontrolli drejtshkrimor është joaktiv.
+
+fr: Correcteur orthographique : les mots inconnus sont soulignés ; clic droit pour les suggestions.
+en: Spell checker: unknown words are underlined; right-click for suggestions.
+es: Corrector ortográfico: las palabras desconocidas se subrayan; clic derecho para ver sugerencias.
+pt: Corretor ortográfico: as palavras desconhecidas são sublinhadas; clique direito para sugestões.
+de: Rechtschreibprüfung: Unbekannte Wörter werden unterstrichen; Rechtsklick für Vorschläge.
+it: Correttore ortografico: le parole sconosciute sono sottolineate; clic destro per i suggerimenti.
+el: Ορθογραφικός έλεγχος: οι άγνωστες λέξεις υπογραμμίζονται· δεξί κλικ για προτάσεις.
+zh: 拼写检查：未知单词会加下划线；右键单击查看建议。
+ru: Проверка орфографии: незнакомые слова подчёркиваются; правый щелчок — варианты.
+uk: Перевірка правопису: незнайомі слова підкреслюються; клацніть правою кнопкою для варіантів.
+ar: المدقق الإملائي: تُسطَّر الكلمات غير المعروفة؛ انقر بالزر الأيمن للاقتراحات.
+sq: Kontrolli drejtshkrimor: fjalët e panjohura nënvizohen; kliko djathtas për sugjerime.
+
+fr: Orthographe
+en: Spelling
+es: Ortografía
+pt: Ortografia
+de: Rechtschreibung
+it: Ortografia
+el: Ορθογραφία
+zh: 拼写
+ru: Орфография
+uk: Правопис
+ar: الإملاء
+sq: Drejtshkrimi
+
+fr: désactivée
+en: off
+es: desactivada
+pt: desativada
+de: aus
+it: disattivata
+el: απενεργοποιημένη
+zh: 关闭
+ru: выключена
+uk: вимкнено
+ar: معطّل
+sq: joaktiv
+
+fr: langue du logiciel
+en: software language
+es: idioma del programa
+pt: língua do programa
+de: Sprache der Software
+it: lingua del programma
+el: γλώσσα του λογισμικού
+zh: 软件语言
+ru: язык программы
+uk: мова програми
+ar: لغة البرنامج
+sq: gjuha e programit
+
+fr: 📦 Dossier complet
+en: 📦 Complete folder
+es: 📦 Carpeta completa
+pt: 📦 Pasta completa
+de: 📦 Vollständiger Ordner
+it: 📦 Cartella completa
+el: 📦 Πλήρης φάκελος
+zh: 📦 完整文件包
+ru: 📦 Полный комплект
+uk: 📦 Повний комплект
+ar: 📦 ملف كامل
+sq: 📦 Dosja e plotë
+
+fr: Un fichier .zip avec tout : projet complet (corrigé), sujet élève, partie opérative (.gdpo), images et fiche imprimable
+en: One .zip file with everything: complete project (answer key), student exercise, operative part (.gdpo), images and printable sheet
+es: Un archivo .zip con todo: proyecto completo (solución), ejercicio del alumno, parte operativa (.gdpo), imágenes y ficha imprimible
+pt: Um ficheiro .zip com tudo: projeto completo (correção), enunciado do aluno, parte operativa (.gdpo), imagens e ficha imprimível
+de: Eine .zip-Datei mit allem: vollständiges Projekt (Lösung), Schüleraufgabe, Anlage (.gdpo), Bilder und druckbares Blatt
+it: Un file .zip con tutto: progetto completo (soluzione), esercizio per gli studenti, parte operativa (.gdpo), immagini e scheda stampabile
+el: Ένα αρχείο .zip με όλα: πλήρες έργο (λύση), άσκηση μαθητή, εγκατάσταση (.gdpo), εικόνες και εκτυπώσιμο φύλλο
+zh: 一个包含全部内容的 .zip 文件：完整项目（答案）、学生题目、受控部分（.gdpo）、图片和可打印表单
+ru: Один файл .zip со всем: полный проект (решение), задание для ученика, объект управления (.gdpo), изображения и карточка для печати
+uk: Один файл .zip з усім: повний проєкт (розв'язок), завдання для учня, об'єкт керування (.gdpo), зображення й картка для друку
+ar: ملف .zip واحد يضم كل شيء: المشروع الكامل (الحل)، تمرين الطالب، الجزء التشغيلي (.gdpo)، الصور وبطاقة قابلة للطباعة
+sq: Një skedar .zip me gjithçka: projekti i plotë (zgjidhja), ushtrimi i nxënësit, pjesa operative (.gdpo), imazhet dhe fleta për shtyp
+
+fr: dossier complet exporté par GRAFCET DUO
+en: complete folder exported by GRAFCET DUO
+es: carpeta completa exportada por GRAFCET DUO
+pt: pasta completa exportada pelo GRAFCET DUO
+de: vollständiger Ordner, exportiert von GRAFCET DUO
+it: cartella completa esportata da GRAFCET DUO
+el: πλήρης φάκελος που εξήχθη από το GRAFCET DUO
+zh: 由 GRAFCET DUO 导出的完整文件包
+ru: полный комплект, экспортированный GRAFCET DUO
+uk: повний комплект, експортований GRAFCET DUO
+ar: ملف كامل صدّره GRAFCET DUO
+sq: dosje e plotë e eksportuar nga GRAFCET DUO
+
+fr: projet complet avec le corrigé (bouton « Ouvrir » de GRAFCET DUO).
+en: complete project with the answer key (GRAFCET DUO “Open” button).
+es: proyecto completo con la solución (botón «Abrir» de GRAFCET DUO).
+pt: projeto completo com a correção (botão «Abrir» do GRAFCET DUO).
+de: vollständiges Projekt mit Lösung (Schaltfläche „Öffnen“ in GRAFCET DUO).
+it: progetto completo con la soluzione (pulsante «Apri» di GRAFCET DUO).
+el: πλήρες έργο με τη λύση (κουμπί «Άνοιγμα» του GRAFCET DUO).
+zh: 带答案的完整项目（GRAFCET DUO 的“打开”按钮）。
+ru: полный проект с решением (кнопка «Открыть» в GRAFCET DUO).
+uk: повний проєкт із розв'язком (кнопка «Відкрити» в GRAFCET DUO).
+ar: المشروع الكامل مع الحل (زر «فتح» في GRAFCET DUO).
+sq: projekti i plotë me zgjidhjen (butoni «Hap» i GRAFCET DUO).
+
+fr: partie opérative, fonctionnement et affectation, sans GRAFCET ni schéma (à donner aux élèves).
+en: operative part, operation and I/O assignment, without GRAFCET or diagram (for the students).
+es: parte operativa, funcionamiento y asignación, sin GRAFCET ni esquema (para los alumnos).
+pt: parte operativa, funcionamento e atribuição, sem GRAFCET nem esquema (para os alunos).
+de: Anlage, Funktionsbeschreibung und Zuordnung, ohne GRAFCET und Schaltplan (für die Schüler).
+it: parte operativa, funzionamento e assegnazione, senza GRAFCET né schema (da dare agli studenti).
+el: εγκατάσταση, λειτουργία και αντιστοίχιση, χωρίς GRAFCET ή σχέδιο (για τους μαθητές).
+zh: 受控部分、运行说明和 I/O 分配，不含 GRAFCET 和接线图（发给学生）。
+ru: объект управления, описание работы и распределение входов/выходов, без GRAFCET и схемы (для учеников).
+uk: об'єкт керування, опис роботи й розподіл входів/виходів, без GRAFCET і схеми (для учнів).
+ar: الجزء التشغيلي والتشغيل والتخصيص، دون GRAFCET أو مخطط (للطلاب).
+sq: pjesa operative, funksionimi dhe caktimi, pa GRAFCET dhe skemë (për nxënësit).
+
+fr: partie opérative pour la liste « Système prêt » (onglet Partie opérative → Importer).
+en: operative part for the “Ready-made system” list (Operative part tab → Import).
+es: parte operativa para la lista «Sistema listo» (pestaña Parte operativa → Importar).
+pt: parte operativa para a lista «Sistema pronto» (separador Parte operativa → Importar).
+de: Anlage für die Liste „Fertiges System“ (Reiter Anlage → Importieren).
+it: parte operativa per l'elenco «Sistema pronto» (scheda Parte operativa → Importa).
+el: εγκατάσταση για τη λίστα «Έτοιμο σύστημα» (καρτέλα Εγκατάσταση → Εισαγωγή).
+zh: 用于“现成系统”列表的受控部分（“受控部分”标签页 → 导入）。
+ru: объект управления для списка «Готовая система» (вкладка «Объект управления» → «Импорт»).
+uk: об'єкт керування для списку «Готова система» (вкладка «Об'єкт керування» → «Імпорт»).
+ar: الجزء التشغيلي لقائمة «نظام جاهز» (تبويب الجزء التشغيلي ← استيراد).
+sq: pjesa operative për listën «Sistem i gatshëm» (skeda Pjesa operative → Importo).
+
+fr: fiche imprimable : fonctionnement, dessin de la partie opérative, variables.
+en: printable sheet: operation, drawing of the operative part, variables.
+es: ficha imprimible: funcionamiento, dibujo de la parte operativa, variables.
+pt: ficha imprimível: funcionamento, desenho da parte operativa, variáveis.
+de: druckbares Blatt: Funktionsbeschreibung, Zeichnung der Anlage, Variablen.
+it: scheda stampabile: funzionamento, disegno della parte operativa, variabili.
+el: εκτυπώσιμο φύλλο: λειτουργία, σχέδιο εγκατάστασης, μεταβλητές.
+zh: 可打印表单：运行说明、受控部分图示、变量。
+ru: карточка для печати: описание работы, рисунок объекта управления, переменные.
+uk: картка для друку: опис роботи, малюнок об'єкта керування, змінні.
+ar: بطاقة قابلة للطباعة: التشغيل، رسم الجزء التشغيلي، المتغيرات.
+sq: fletë për shtyp: funksionimi, vizatimi i pjesës operative, ndryshoret.
+
+fr: dessin de la partie opérative.
+en: drawing of the operative part.
+es: dibujo de la parte operativa.
+pt: desenho da parte operativa.
+de: Zeichnung der Anlage.
+it: disegno della parte operativa.
+el: σχέδιο της εγκατάστασης.
+zh: 受控部分图示。
+ru: рисунок объекта управления.
+uk: малюнок об'єкта керування.
+ar: رسم الجزء التشغيلي.
+sq: vizatimi i pjesës operative.
+
+fr: GRAFCET corrigé.
+en: GRAFCET answer key.
+es: GRAFCET corregido.
+pt: GRAFCET corrigido.
+de: GRAFCET-Lösung.
+it: GRAFCET corretto.
+el: Διορθωμένο GRAFCET.
+zh: GRAFCET 答案。
+ru: GRAFCET с решением.
+uk: GRAFCET із розв'язком.
+ar: GRAFCET المصحَّح.
+sq: GRAFCET i korrigjuar.
+
+fr: Dossier complet enregistré : {} fichiers dans un .zip.
+en: Complete folder saved: {} files in a .zip.
+es: Carpeta completa guardada: {} archivos en un .zip.
+pt: Pasta completa guardada: {} ficheiros num .zip.
+de: Vollständiger Ordner gespeichert: {} Dateien in einer .zip-Datei.
+it: Cartella completa salvata: {} file in un .zip.
+el: Ο πλήρης φάκελος αποθηκεύτηκε: {} αρχεία σε ένα .zip.
+zh: 完整文件包已保存：.zip 中有 {} 个文件。
+ru: Полный комплект сохранён: {} файлов в архиве .zip.
+uk: Повний комплект збережено: {} файлів в архіві .zip.
+ar: تم حفظ الملف الكامل: {} ملفات في ملف .zip.
+sq: Dosja e plotë u ruajt: {} skedarë në një .zip.
+
+fr: Description
+en: Description
+es: Descripción
+pt: Descrição
+de: Beschreibung
+it: Descrizione
+el: Περιγραφή
+zh: 说明
+ru: Описание
+uk: Опис
+ar: الوصف
+sq: Përshkrimi
+
+fr: Fonctionnement à programmer
+en: Operation to program
+es: Funcionamiento que programar
+pt: Funcionamento a programar
+de: Zu programmierende Funktion
+it: Funzionamento da programmare
+el: Λειτουργία προς προγραμματισμό
+zh: 待编程的运行说明
+ru: Работа, которую нужно запрограммировать
+uk: Робота, яку потрібно запрограмувати
+ar: التشغيل المطلوب برمجته
+sq: Funksionimi për t'u programuar

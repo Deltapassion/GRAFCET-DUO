@@ -1,0 +1,1442 @@
+fr: : cliquez sur une transition, puis « ⏱ Temporisation » : durée et étape, le texte s'écrit tout seul.
+en: : click a transition, then “⏱ Timer”: duration and step, the text writes itself.
+es: : haga clic en una transición y luego en «⏱ Temporización»: duración y etapa, el texto se escribe solo.
+pt: : clique numa transição e depois em «⏱ Temporização»: duração e etapa, o texto escreve-se sozinho.
+de: : Klicken Sie auf einen Übergang, dann auf „⏱ Zeitglied“: Dauer und Schritt, der Text schreibt sich von selbst.
+it: : fate clic su una transizione, poi su «⏱ Temporizzazione»: durata e fase, il testo si scrive da solo.
+el: : πατήστε σε μια μετάβαση και μετά «⏱ Χρονοκαθυστέρηση»: διάρκεια και βήμα, το κείμενο γράφεται μόνο του.
+zh: ：点击一个转换，然后点“⏱ 定时”：填写时长和步，文本自动生成。
+ru: : щёлкните по переходу, затем «⏱ Таймер»: длительность и шаг, текст напишется сам.
+uk: : клацніть на перехід, потім «⏱ Таймер»: тривалість і крок, текст напишеться сам.
+ar: : انقر على انتقال ثم «⏱ مؤقت»: المدة والمرحلة، ويُكتب النص تلقائيًا.
+sq: : klikoni mbi një kalim, pastaj «⏱ Kohëmatës»: kohëzgjatja dhe hapi, teksti shkruhet vetë.
+
+fr: Temporisation
+en: Timer
+es: Temporización
+pt: Temporização
+de: Zeitglied
+it: Temporizzazione
+el: Χρονοκαθυστέρηση
+zh: 定时
+ru: Таймер
+uk: Таймер
+ar: مؤقت
+sq: Kohëmatës
+
+fr: Une temporisation devient vraie un temps donné après l'activation d'une étape. On la place en général sur la transition sous cette étape : l'étape dure alors ce temps.
+en: A timer becomes true a set time after a step is activated. It is usually placed on the transition below that step: the step then lasts that long.
+es: Una temporización se vuelve verdadera un tiempo dado después de la activación de una etapa. Se coloca en general en la transición bajo esa etapa: la etapa dura entonces ese tiempo.
+pt: Uma temporização torna-se verdadeira um tempo dado após a ativação de uma etapa. Coloca-se em geral na transição por baixo dessa etapa: a etapa dura então esse tempo.
+de: Ein Zeitglied wird eine bestimmte Zeit nach der Aktivierung eines Schritts wahr. Man setzt es meist auf den Übergang unter diesem Schritt: Der Schritt dauert dann diese Zeit.
+it: Una temporizzazione diventa vera un tempo dato dopo l'attivazione di una fase. Di solito si mette sulla transizione sotto quella fase: la fase dura allora quel tempo.
+el: Μια χρονοκαθυστέρηση γίνεται αληθής ορισμένο χρόνο μετά την ενεργοποίηση ενός βήματος. Συνήθως μπαίνει στη μετάβαση κάτω από το βήμα: το βήμα διαρκεί τότε αυτόν τον χρόνο.
+zh: 定时在某一步激活后经过设定时间变为真。通常放在该步下方的转换上：该步就持续这段时间。
+ru: Таймер становится истинным через заданное время после активации шага. Обычно его ставят на переход под этим шагом: шаг тогда длится это время.
+uk: Таймер стає істинним через заданий час після активації кроку. Зазвичай його ставлять на перехід під цим кроком: крок тоді триває цей час.
+ar: يصبح المؤقت صحيحًا بعد مدة محددة من تفعيل مرحلة. يوضع عادةً على الانتقال الواقع تحت تلك المرحلة: فتدوم المرحلة تلك المدة.
+sq: Një kohëmatës bëhet i vërtetë pas një kohe të caktuar nga aktivizimi i një hapi. Zakonisht vendoset në kalimin poshtë atij hapi: hapi zgjat atëherë atë kohë.
+
+fr: après l'activation de
+en: after activation of
+es: después de la activación de
+pt: após a ativação de
+de: nach der Aktivierung von
+it: dopo l'attivazione di
+el: μετά την ενεργοποίηση του
+zh: 在以下步激活后
+ru: после активации
+uk: після активації
+ar: بعد تفعيل
+sq: pas aktivizimit të
+
+fr: Insérer dans la réceptivité
+en: Insert into the receptivity
+es: Insertar en la receptividad
+pt: Inserir na recetividade
+de: In die Weiterschaltbedingung einfügen
+it: Inserisci nella ricettività
+el: Εισαγωγή στη συνθήκη μετάβασης
+zh: 插入到接收条件
+ru: Вставить в условие перехода
+uk: Вставити в умову переходу
+ar: إدراج في شرط الانتقال
+sq: Fut në kushtin e kalimit
+
+fr: S'écrit
+en: Written
+es: Se escribe
+pt: Escreve-se
+de: Schreibweise
+it: Si scrive
+el: Γράφεται
+zh: 写作
+ru: Записывается
+uk: Записується
+ar: تُكتب
+sq: Shkruhet
+
+fr: ou
+en: or
+es: o
+pt: ou
+de: oder
+it: o
+el: ή
+zh: 或
+ru: или
+uk: або
+ar: أو
+sq: ose
+
+fr: Avec une autre condition :
+en: With another condition:
+es: Con otra condición:
+pt: Com outra condição:
+de: Mit einer anderen Bedingung:
+it: Con un'altra condizione:
+el: Με άλλη συνθήκη:
+zh: 与其他条件组合：
+ru: С другим условием:
+uk: З іншою умовою:
+ar: مع شرط آخر:
+sq: Me një kusht tjetër:
+
+fr: Action retardée dans une étape :
+en: Delayed action in a step:
+es: Acción retardada en una etapa:
+pt: Ação retardada numa etapa:
+de: Verzögerte Aktion in einem Schritt:
+it: Azione ritardata in una fase:
+el: Καθυστερημένη ενέργεια σε βήμα:
+zh: 步中的延时动作：
+ru: Задержанное действие в шаге:
+uk: Затримана дія в кроці:
+ar: إجراء مؤجل في مرحلة:
+sq: Veprim i vonuar në një hap:
+
+fr: Cette étape n'existe pas.
+en: This step does not exist.
+es: Esta etapa no existe.
+pt: Esta etapa não existe.
+de: Dieser Schritt existiert nicht.
+it: Questa fase non esiste.
+el: Αυτό το βήμα δεν υπάρχει.
+zh: 该步不存在。
+ru: Этот шаг не существует.
+uk: Цей крок не існує.
+ar: هذه المرحلة غير موجودة.
+sq: Ky hap nuk ekziston.
+
+fr: Ce n'est pas l'étape au-dessus de cette transition : vérifiez que c'est voulu.
+en: This is not the step above this transition: check that this is intended.
+es: No es la etapa encima de esta transición: compruebe que es lo deseado.
+pt: Não é a etapa acima desta transição: verifique se é intencional.
+de: Das ist nicht der Schritt über diesem Übergang: Prüfen Sie, ob das gewollt ist.
+it: Non è la fase sopra questa transizione: verificate che sia voluto.
+el: Δεν είναι το βήμα πάνω από αυτή τη μετάβαση: ελέγξτε ότι είναι σκόπιμο.
+zh: 这不是该转换上方的步：请确认这是有意的。
+ru: Это не шаг над этим переходом: проверьте, что так задумано.
+uk: Це не крок над цим переходом: перевірте, що так задумано.
+ar: ليست هذه المرحلة التي فوق هذا الانتقال: تحقق من أن ذلك مقصود.
+sq: Ky nuk është hapi mbi këtë kalim: kontrolloni që është i qëllimshëm.
+
+fr: Dans le programme ladder (Zelio, LOGO!) :
+en: In the ladder program (Zelio, LOGO!):
+es: En el programa ladder (Zelio, LOGO!):
+pt: No programa ladder (Zelio, LOGO!):
+de: Im KOP-Programm (Zelio, LOGO!):
+it: Nel programma ladder (Zelio, LOGO!):
+el: Στο πρόγραμμα ladder (Zelio, LOGO!):
+zh: 在梯形图程序中（Zelio、LOGO!）：
+ru: В релейной программе (Zelio, LOGO!):
+uk: У релейній програмі (Zelio, LOGO!):
+ar: في برنامج السلم (Zelio، LOGO!):
+sq: Në programin ladder (Zelio, LOGO!):
+
+fr: bobine
+en: coil
+es: bobina
+pt: bobina
+de: Spule
+it: bobina
+el: πηνίο
+zh: 线圈
+ru: катушка
+uk: котушка
+ar: ملف
+sq: bobinë
+
+fr: commandée par l'étape
+en: driven by step
+es: mandada por la etapa
+pt: comandada pela etapa
+de: angesteuert vom Schritt
+it: comandata dalla fase
+el: που οδηγείται από το βήμα
+zh: 由该步驱动
+ru: управляемая шагом
+uk: керована кроком
+ar: يتحكم بها المرحلة
+sq: e komanduar nga hapi
+
+fr: contact
+en: contact
+es: contacto
+pt: contacto
+de: Kontakt
+it: contatto
+el: επαφή
+zh: 触点
+ru: контакт
+uk: контакт
+ar: تماس
+sq: kontakt
+
+fr: fonction A « retard à l'enclenchement »
+en: function A “on-delay”
+es: función A «retardo a la conexión»
+pt: função A «atraso na ligação»
+de: Funktion A „Einschaltverzögerung“
+it: funzione A «ritardo all'eccitazione»
+el: λειτουργία A «καθυστέρηση ενεργοποίησης»
+zh: 功能 A“通电延时”
+ru: функция A «задержка включения»
+uk: функція A «затримка ввімкнення»
+ar: الوظيفة A «تأخير عند التشغيل»
+sq: funksioni A «vonesë në ndezje»
+
+fr: présélection
+en: preset
+es: preselección
+pt: pré-seleção
+de: Vorwahl
+it: preselezione
+el: προεπιλογή
+zh: 预设值
+ru: уставка
+uk: уставка
+ar: القيمة المسبقة
+sq: paracaktim
+
+fr: Accès et véhicules
+en: Access and vehicles
+es: Accesos y vehículos
+pt: Acessos e veículos
+de: Zugang und Fahrzeuge
+it: Accessi e veicoli
+el: Πρόσβαση και οχήματα
+zh: 出入与车辆
+ru: Доступ и транспорт
+uk: Доступ і транспорт
+ar: المداخل والمركبات
+sq: Hyrje dhe automjete
+
+fr: Éclairage
+en: Lighting
+es: Iluminación
+pt: Iluminação
+de: Beleuchtung
+it: Illuminazione
+el: Φωτισμός
+zh: 照明
+ru: Освещение
+uk: Освітлення
+ar: الإنارة
+sq: Ndriçimi
+
+fr: Chauffage et ouvrants
+en: Heating and shutters
+es: Calefacción y cerramientos
+pt: Aquecimento e estores
+de: Heizung und Rollläden
+it: Riscaldamento e chiusure
+el: Θέρμανση και ρολά
+zh: 供暖与门窗
+ru: Отопление и ставни
+uk: Опалення і ролети
+ar: التدفئة والمصاريع
+sq: Ngrohja dhe grilat
+
+fr: Agitateur (facultatif)
+en: Stirrer (optional)
+es: Agitador (opcional)
+pt: Agitador (opcional)
+de: Rührwerk (optional)
+it: Agitatore (facoltativo)
+el: Αναδευτήρας (προαιρετικό)
+zh: 搅拌器（可选）
+ru: Мешалка (необязательно)
+uk: Мішалка (необов'язково)
+ar: خلاط (اختياري)
+sq: Përzierës (opsional)
+
+fr: Ampoule sur douille (boîte Plexo)
+en: Bulb on lampholder (Plexo box)
+es: Bombilla en portalámparas (caja Plexo)
+pt: Lâmpada em casquilho (caixa Plexo)
+de: Glühlampe in Fassung (Plexo-Dose)
+it: Lampadina su portalampada (scatola Plexo)
+el: Λάμπα σε ντουί (κουτί Plexo)
+zh: 灯座灯泡（Plexo 盒）
+ru: Лампа в патроне (коробка Plexo)
+uk: Лампа в патроні (коробка Plexo)
+ar: مصباح على دواية (علبة Plexo)
+sq: Llambë në fole (kuti Plexo)
+
+fr: Boucle de détection magnétique au sol
+en: Ground magnetic detection loop
+es: Lazo de detección magnética en el suelo
+pt: Laço de deteção magnética no solo
+de: Induktionsschleife im Boden
+it: Spira di rilevamento magnetico a terra
+el: Μαγνητικός βρόχος ανίχνευσης στο έδαφος
+zh: 地面磁感应线圈
+ru: Магнитная петля обнаружения в полу
+uk: Магнітна петля виявлення в підлозі
+ar: حلقة كشف مغناطيسية في الأرض
+sq: Lak magnetik zbulimi në tokë
+
+fr: Camion de chargement (benne ou citerne)
+en: Loading truck (tipper or tanker)
+es: Camión de carga (volquete o cisterna)
+pt: Camião de carga (basculante ou cisterna)
+de: Lastwagen (Kipper oder Tankwagen)
+it: Camion di carico (ribaltabile o cisterna)
+el: Φορτηγό φόρτωσης (ανατρεπόμενο ή βυτίο)
+zh: 装载卡车（自卸或罐车）
+ru: Грузовик (самосвал или цистерна)
+uk: Вантажівка (самоскид або цистерна)
+ar: شاحنة تحميل (قلاب أو صهريج)
+sq: Kamion ngarkimi (vetëshkarkues ose cisternë)
+
+fr: Camion en place (facultatif)
+en: Truck in position (optional)
+es: Camión en posición (opcional)
+pt: Camião em posição (opcional)
+de: Lkw in Position (optional)
+it: Camion in posizione (facoltativo)
+el: Φορτηγό στη θέση του (προαιρετικό)
+zh: 卡车就位（可选）
+ru: Грузовик на месте (необязательно)
+uk: Вантажівка на місці (необов'язково)
+ar: الشاحنة في مكانها (اختياري)
+sq: Kamioni në vend (opsional)
+
+fr: Camion plein (facultatif)
+en: Truck full (optional)
+es: Camión lleno (opcional)
+pt: Camião cheio (opcional)
+de: Lkw voll (optional)
+it: Camion pieno (facoltativo)
+el: Φορτηγό γεμάτο (προαιρετικό)
+zh: 卡车已满（可选）
+ru: Грузовик полон (необязательно)
+uk: Вантажівка повна (необов'язково)
+ar: الشاحنة ممتلئة (اختياري)
+sq: Kamioni plot (opsional)
+
+fr: Capacité (en charges de wagonnet)
+en: Capacity (in mine-cart loads)
+es: Capacidad (en cargas de vagoneta)
+pt: Capacidade (em cargas de vagoneta)
+de: Kapazität (in Lorenladungen)
+it: Capacità (in carichi di vagoncino)
+el: Χωρητικότητα (σε φορτία βαγονέτου)
+zh: 容量（以矿车装载量计）
+ru: Вместимость (в загрузках вагонетки)
+uk: Місткість (у завантаженнях вагонетки)
+ar: السعة (بعدد حمولات العربة)
+sq: Kapaciteti (në ngarkesa vagoni)
+
+fr: Chaud (pompe à chaleur, facultatif)
+en: Heat (heat pump, optional)
+es: Calor (bomba de calor, opcional)
+pt: Calor (bomba de calor, opcional)
+de: Heizen (Wärmepumpe, optional)
+it: Caldo (pompa di calore, facoltativo)
+el: Θέρμανση (αντλία θερμότητας, προαιρετικό)
+zh: 制热（热泵，可选）
+ru: Тепло (тепловой насос, необязательно)
+uk: Тепло (тепловий насос, необов'язково)
+ar: تدفئة (مضخة حرارية، اختياري)
+sq: Ngrohje (pompë nxehtësie, opsional)
+
+fr: Chauffe
+en: Heating
+es: Calienta
+pt: Aquece
+de: Heizt
+it: Riscalda
+el: Θερμαίνει
+zh: 加热
+ru: Нагрев
+uk: Нагрів
+ar: تسخين
+sq: Ngroh
+
+fr: Climatisation (unité murale)
+en: Air conditioner (wall unit)
+es: Aire acondicionado (unidad mural)
+pt: Ar condicionado (unidade mural)
+de: Klimaanlage (Wandgerät)
+it: Climatizzatore (unità a parete)
+el: Κλιματιστικό (επιτοίχια μονάδα)
+zh: 空调（壁挂式）
+ru: Кондиционер (настенный блок)
+uk: Кондиціонер (настінний блок)
+ar: مكيّف (وحدة جدارية)
+sq: Kondicioner (njësi muri)
+
+fr: Code
+en: Code
+es: Código
+pt: Código
+de: Code
+it: Codice
+el: Κωδικός
+zh: 密码
+ru: Код
+uk: Код
+ar: الرمز
+sq: Kodi
+
+fr: Code bon (contact temporisé)
+en: Correct code (timed contact)
+es: Código correcto (contacto temporizado)
+pt: Código correto (contacto temporizado)
+de: Code richtig (zeitgesteuerter Kontakt)
+it: Codice giusto (contatto temporizzato)
+el: Σωστός κωδικός (χρονικά ελεγχόμενη επαφή)
+zh: 密码正确（定时触点）
+ru: Код верный (контакт с выдержкой)
+uk: Код правильний (контакт із витримкою)
+ar: رمز صحيح (تماس مؤقت)
+sq: Kod i saktë (kontakt me kohë)
+
+fr: Code faux (facultatif)
+en: Wrong code (optional)
+es: Código erróneo (opcional)
+pt: Código errado (opcional)
+de: Code falsch (optional)
+it: Codice errato (facoltativo)
+el: Λάθος κωδικός (προαιρετικό)
+zh: 密码错误（可选）
+ru: Код неверный (необязательно)
+uk: Код неправильний (необов'язково)
+ar: رمز خاطئ (اختياري)
+sq: Kod i gabuar (opsional)
+
+fr: Consigne (°C)
+en: Setpoint (°C)
+es: Consigna (°C)
+pt: Valor de referência (°C)
+de: Sollwert (°C)
+it: Setpoint (°C)
+el: Επιθυμητή τιμή (°C)
+zh: 设定值（°C）
+ru: Уставка (°C)
+uk: Уставка (°C)
+ar: القيمة المطلوبة (°C)
+sq: Vlera e caktuar (°C)
+
+fr: Couleur de la cabine
+en: Cab colour
+es: Color de la cabina
+pt: Cor da cabina
+de: Farbe des Führerhauses
+it: Colore della cabina
+el: Χρώμα καμπίνας
+zh: 驾驶室颜色
+ru: Цвет кабины
+uk: Колір кабіни
+ar: لون المقصورة
+sq: Ngjyra e kabinës
+
+fr: Couleur de la toile
+en: Fabric colour
+es: Color de la lona
+pt: Cor da lona
+de: Farbe des Tuchs
+it: Colore della tela
+el: Χρώμα υφάσματος
+zh: 篷布颜色
+ru: Цвет полотна
+uk: Колір полотна
+ar: لون القماش
+sq: Ngjyra e pëlhurës
+
+fr: Couleur des vêtements
+en: Clothing colour
+es: Color de la ropa
+pt: Cor da roupa
+de: Farbe der Kleidung
+it: Colore dei vestiti
+el: Χρώμα ρούχων
+zh: 衣服颜色
+ru: Цвет одежды
+uk: Колір одягу
+ar: لون الملابس
+sq: Ngjyra e rrobave
+
+fr: Couleur du filtre
+en: Filter colour
+es: Color del filtro
+pt: Cor do filtro
+de: Filterfarbe
+it: Colore del filtro
+el: Χρώμα φίλτρου
+zh: 滤色片颜色
+ru: Цвет фильтра
+uk: Колір фільтра
+ar: لون المرشح
+sq: Ngjyra e filtrit
+
+fr: Cuve chauffante
+en: Heated tank
+es: Depósito calefactado
+pt: Tanque aquecido
+de: Beheizter Behälter
+it: Serbatoio riscaldato
+el: Θερμαινόμενη δεξαμενή
+zh: 加热罐
+ru: Нагреваемая ёмкость
+uk: Ємність із підігрівом
+ar: خزان مُسخَّن
+sq: Rezervuar ngrohës
+
+fr: Côté du déchargement de la benne
+en: Tipping side of the bucket
+es: Lado de descarga de la caja
+pt: Lado de descarga da caixa
+de: Kippseite der Mulde
+it: Lato di scarico del cassone
+el: Πλευρά εκφόρτωσης του κάδου
+zh: 车斗卸料方向
+ru: Сторона опрокидывания кузова
+uk: Бік перекидання кузова
+ar: جهة تفريغ الحاوية
+sq: Ana e shkarkimit të kovës
+
+fr: Dalle LED carrée (600 × 600)
+en: Square LED panel (600 × 600)
+es: Panel LED cuadrado (600 × 600)
+pt: Painel LED quadrado (600 × 600)
+de: Quadratisches LED-Panel (600 × 600)
+it: Pannello LED quadrato (600 × 600)
+el: Τετράγωνο πάνελ LED (600 × 600)
+zh: 方形 LED 面板（600 × 600）
+ru: Квадратная LED-панель (600 × 600)
+uk: Квадратна LED-панель (600 × 600)
+ar: لوح LED مربع (600 × 600)
+sq: Panel LED katror (600 × 600)
+
+fr: Demande de chauffage (T < consigne)
+en: Heating demand (T < setpoint)
+es: Demanda de calefacción (T < consigna)
+pt: Pedido de aquecimento (T < referência)
+de: Heizanforderung (T < Sollwert)
+it: Richiesta di riscaldamento (T < setpoint)
+el: Αίτηση θέρμανσης (T < επιθυμητή)
+zh: 供暖请求（T < 设定值）
+ru: Запрос на отопление (T < уставки)
+uk: Запит на опалення (T < уставки)
+ar: طلب تدفئة (T < المطلوب)
+sq: Kërkesë ngrohjeje (T < vlera)
+
+fr: Demande de froid (T > consigne, facultatif)
+en: Cooling demand (T > setpoint, optional)
+es: Demanda de frío (T > consigna, opcional)
+pt: Pedido de frio (T > referência, opcional)
+de: Kühlanforderung (T > Sollwert, optional)
+it: Richiesta di freddo (T > setpoint, facoltativo)
+el: Αίτηση ψύξης (T > επιθυμητή, προαιρετικό)
+zh: 制冷请求（T > 设定值，可选）
+ru: Запрос на охлаждение (T > уставки, необязательно)
+uk: Запит на охолодження (T > уставки, необов'язково)
+ar: طلب تبريد (T > المطلوب، اختياري)
+sq: Kërkesë ftohjeje (T > vlera, opsional)
+
+fr: Digicode (clavier à code)
+en: Keypad (code lock)
+es: Teclado de código
+pt: Teclado de código
+de: Codeschloss (Tastatur)
+it: Tastierino a codice
+el: Πληκτρολόγιο κωδικού
+zh: 密码键盘
+ru: Кодовая панель
+uk: Кодова панель
+ar: لوحة مفاتيح بالرمز
+sq: Tastierë me kod
+
+fr: Durée de malaxage pour un mélange homogène (s)
+en: Mixing time for an even mix (s)
+es: Duración de mezclado para una mezcla homogénea (s)
+pt: Duração da mistura para uma mistura homogénea (s)
+de: Mischdauer für eine homogene Mischung (s)
+it: Durata di miscelazione per un impasto omogeneo (s)
+el: Διάρκεια ανάμειξης για ομοιογενές μείγμα (s)
+zh: 均匀搅拌所需时间（秒）
+ru: Время перемешивания до однородности (с)
+uk: Час перемішування до однорідності (с)
+ar: مدة الخلط لمزيج متجانس (ث)
+sq: Koha e përzierjes për përzierje homogjene (s)
+
+fr: Durée du contact « code bon » (s)
+en: “Correct code” contact duration (s)
+es: Duración del contacto «código correcto» (s)
+pt: Duração do contacto «código correto» (s)
+de: Dauer des Kontakts „Code richtig“ (s)
+it: Durata del contatto «codice giusto» (s)
+el: Διάρκεια επαφής «σωστός κωδικός» (s)
+zh: “密码正确”触点持续时间（秒）
+ru: Длительность контакта «код верный» (с)
+uk: Тривалість контакту «код правильний» (с)
+ar: مدة تماس «رمز صحيح» (ث)
+sq: Kohëzgjatja e kontaktit «kod i saktë» (s)
+
+fr: Débit de remplissage (part par seconde)
+en: Filling rate (fraction per second)
+es: Caudal de llenado (fracción por segundo)
+pt: Caudal de enchimento (fração por segundo)
+de: Füllrate (Anteil pro Sekunde)
+it: Portata di riempimento (frazione al secondo)
+el: Ρυθμός πλήρωσης (κλάσμα ανά δευτερόλεπτο)
+zh: 进料速率（每秒比例）
+ru: Скорость наполнения (доля в секунду)
+uk: Швидкість наповнення (частка за секунду)
+ar: معدل التعبئة (جزء في الثانية)
+sq: Shpejtësia e mbushjes (pjesë në sekondë)
+
+fr: Débit de vidange (part par seconde)
+en: Emptying rate (fraction per second)
+es: Caudal de vaciado (fracción por segundo)
+pt: Caudal de esvaziamento (fração por segundo)
+de: Entleerrate (Anteil pro Sekunde)
+it: Portata di svuotamento (frazione al secondo)
+el: Ρυθμός εκκένωσης (κλάσμα ανά δευτερόλεπτο)
+zh: 排空速率（每秒比例）
+ru: Скорость опорожнения (доля в секунду)
+uk: Швидкість спорожнення (частка за секунду)
+ar: معدل التفريغ (جزء في الثانية)
+sq: Shpejtësia e zbrazjes (pjesë në sekondë)
+
+fr: Déroulement (sortie du store)
+en: Unrolling (awning out)
+es: Desenrollado (salida del toldo)
+pt: Desenrolar (saída do toldo)
+de: Ausfahren (Markise aus)
+it: Svolgimento (uscita della tenda)
+el: Ξετύλιγμα (άνοιγμα τέντας)
+zh: 展开（遮阳篷伸出）
+ru: Разворачивание (выдвижение маркизы)
+uk: Розгортання (висування маркізи)
+ar: فرد المظلة (خروج)
+sq: Shpalosja (dalja e tendës)
+
+fr: Enroulement (rentrée du store)
+en: Rolling up (awning in)
+es: Enrollado (entrada del toldo)
+pt: Enrolar (recolha do toldo)
+de: Einfahren (Markise ein)
+it: Avvolgimento (rientro della tenda)
+el: Τύλιγμα (κλείσιμο τέντας)
+zh: 收卷（遮阳篷收回）
+ru: Сворачивание (втягивание маркизы)
+uk: Згортання (втягування маркізи)
+ar: لفّ المظلة (دخول)
+sq: Mbështjellja (hyrja e tendës)
+
+fr: Fin de course bas (volet fermé)
+en: Bottom limit switch (shutter closed)
+es: Final de carrera inferior (persiana cerrada)
+pt: Fim de curso inferior (estore fechado)
+de: Endschalter unten (Rollladen zu)
+it: Finecorsa basso (tapparella chiusa)
+el: Τερματικός κάτω (ρολό κλειστό)
+zh: 下限位开关（卷帘关闭）
+ru: Нижний концевик (ставня закрыта)
+uk: Нижній кінцевик (ролета закрита)
+ar: مفتاح نهاية سفلي (المصراع مغلق)
+sq: Fundkursi poshtë (grila e mbyllur)
+
+fr: Fin de course haut (volet ouvert)
+en: Top limit switch (shutter open)
+es: Final de carrera superior (persiana abierta)
+pt: Fim de curso superior (estore aberto)
+de: Endschalter oben (Rollladen offen)
+it: Finecorsa alto (tapparella aperta)
+el: Τερματικός πάνω (ρολό ανοιχτό)
+zh: 上限位开关（卷帘打开）
+ru: Верхний концевик (ставня открыта)
+uk: Верхній кінцевик (ролета відкрита)
+ar: مفتاح نهاية علوي (المصراع مفتوح)
+sq: Fundkursi lart (grila e hapur)
+
+fr: Four électrique (thermostat de consigne)
+en: Electric oven (setpoint thermostat)
+es: Horno eléctrico (termostato de consigna)
+pt: Forno elétrico (termóstato de referência)
+de: Elektrobackofen (Sollwert-Thermostat)
+it: Forno elettrico (termostato di setpoint)
+el: Ηλεκτρικός φούρνος (θερμοστάτης)
+zh: 电烤箱（设定温控器）
+ru: Электродуховка (термостат уставки)
+uk: Електродуховка (термостат уставки)
+ar: فرن كهربائي (ترموستات ضبط)
+sq: Furrë elektrike (termostat)
+
+fr: Froid
+en: Cooling
+es: Frío
+pt: Frio
+de: Kühlen
+it: Freddo
+el: Ψύξη
+zh: 制冷
+ru: Холод
+uk: Холод
+ar: تبريد
+sq: Ftohje
+
+fr: Hublot (verre et grille de protection)
+en: Bulkhead light (glass and guard)
+es: Aplique estanco (cristal y rejilla)
+pt: Aplique estanque (vidro e grelha)
+de: Feuchtraumleuchte (Glas und Schutzgitter)
+it: Plafoniera stagna (vetro e griglia)
+el: Στεγανό φωτιστικό (γυαλί και πλέγμα)
+zh: 防护壁灯（玻璃罩与护网）
+ru: Светильник-иллюминатор (стекло и решётка)
+uk: Світильник-ілюмінатор (скло і ґратка)
+ar: مصباح محمي (زجاج وشبكة)
+sq: Llambë hublo (xham dhe rrjetë)
+
+fr: Inclinaison (°)
+en: Tilt (°)
+es: Inclinación (°)
+pt: Inclinação (°)
+de: Neigung (°)
+it: Inclinazione (°)
+el: Κλίση (°)
+zh: 倾角（°）
+ru: Наклон (°)
+uk: Нахил (°)
+ar: الميل (°)
+sq: Pjerrësia (°)
+
+fr: Lampe
+en: Lamp
+es: Lámpara
+pt: Lâmpada
+de: Lampe
+it: Lampada
+el: Λάμπα
+zh: 灯
+ru: Лампа
+uk: Лампа
+ar: المصباح
+sq: Llamba
+
+fr: Lampe du four (facultatif)
+en: Oven lamp (optional)
+es: Lámpara del horno (opcional)
+pt: Lâmpada do forno (opcional)
+de: Backofenlampe (optional)
+it: Lampada del forno (facoltativo)
+el: Λάμπα φούρνου (προαιρετικό)
+zh: 烤箱灯（可选）
+ru: Лампа духовки (необязательно)
+uk: Лампа духовки (необов'язково)
+ar: مصباح الفرن (اختياري)
+sq: Llamba e furrës (opsional)
+
+fr: Luminaire fluorescent 2 tubes
+en: Twin-tube fluorescent fitting
+es: Luminaria fluorescente de 2 tubos
+pt: Luminária fluorescente de 2 tubos
+de: Leuchtstoffleuchte 2 Röhren
+it: Plafoniera fluorescente a 2 tubi
+el: Φωτιστικό φθορισμού 2 λαμπτήρων
+zh: 双管荧光灯具
+ru: Люминесцентный светильник на 2 лампы
+uk: Люмінесцентний світильник на 2 лампи
+ar: مصباح فلوري بأنبوبين
+sq: Ndriçues fluoreshent me 2 tuba
+
+fr: Lyre motorisée (animation lumineuse)
+en: Moving head (light show)
+es: Cabeza móvil (animación luminosa)
+pt: Cabeça móvel (animação luminosa)
+de: Moving Head (Lichtshow)
+it: Testa mobile (animazione luminosa)
+el: Κινητή κεφαλή (φωτεινά εφέ)
+zh: 电脑摇头灯（灯光秀）
+ru: Вращающаяся голова (световое шоу)
+uk: Обертова голова (світлове шоу)
+ar: رأس متحرك (عرض ضوئي)
+sq: Kokë lëvizëse (shfaqje dritash)
+
+fr: Malaxeur vide (facultatif)
+en: Mixer empty (optional)
+es: Mezcladora vacía (opcional)
+pt: Misturadora vazia (opcional)
+de: Mischer leer (optional)
+it: Mescolatore vuoto (facoltativo)
+el: Αναμικτήρας άδειος (προαιρετικό)
+zh: 搅拌机已空（可选）
+ru: Смеситель пуст (необязательно)
+uk: Змішувач порожній (необов'язково)
+ar: الخلاط فارغ (اختياري)
+sq: Përzierësi bosh (opsional)
+
+fr: Montée en température (°C/s)
+en: Temperature rise (°C/s)
+es: Subida de temperatura (°C/s)
+pt: Subida de temperatura (°C/s)
+de: Temperaturanstieg (°C/s)
+it: Aumento di temperatura (°C/s)
+el: Άνοδος θερμοκρασίας (°C/s)
+zh: 升温速度（°C/s）
+ru: Рост температуры (°C/с)
+uk: Зростання температури (°C/с)
+ar: ارتفاع الحرارة (°C/ث)
+sq: Rritja e temperaturës (°C/s)
+
+fr: Montée en température, cuve pleine (°C/s)
+en: Temperature rise, full tank (°C/s)
+es: Subida de temperatura, depósito lleno (°C/s)
+pt: Subida de temperatura, tanque cheio (°C/s)
+de: Temperaturanstieg, voller Behälter (°C/s)
+it: Aumento di temperatura, serbatoio pieno (°C/s)
+el: Άνοδος θερμοκρασίας, γεμάτη δεξαμενή (°C/s)
+zh: 升温速度，满罐（°C/s）
+ru: Рост температуры при полной ёмкости (°C/с)
+uk: Зростання температури при повній ємності (°C/с)
+ar: ارتفاع الحرارة، خزان ممتلئ (°C/ث)
+sq: Rritja e temperaturës, rezervuar plot (°C/s)
+
+fr: Moteur du malaxeur
+en: Mixer motor
+es: Motor de la mezcladora
+pt: Motor da misturadora
+de: Mischermotor
+it: Motore del mescolatore
+el: Κινητήρας αναμικτήρα
+zh: 搅拌电机
+ru: Двигатель смесителя
+uk: Двигун змішувача
+ar: محرك الخلاط
+sq: Motori i përzierësit
+
+fr: Mouvement de la tête
+en: Head movement
+es: Movimiento de la cabeza
+pt: Movimento da cabeça
+de: Kopfbewegung
+it: Movimento della testa
+el: Κίνηση κεφαλής
+zh: 灯头摆动
+ru: Движение головы
+uk: Рух голови
+ar: حركة الرأس
+sq: Lëvizja e kokës
+
+fr: Mélange homogène (facultatif)
+en: Even mix (optional)
+es: Mezcla homogénea (opcional)
+pt: Mistura homogénea (opcional)
+de: Homogene Mischung (optional)
+it: Impasto omogeneo (facoltativo)
+el: Ομοιογενές μείγμα (προαιρετικό)
+zh: 混合均匀（可选）
+ru: Однородная смесь (необязательно)
+uk: Однорідна суміш (необов'язково)
+ar: مزيج متجانس (اختياري)
+sq: Përzierje homogjene (opsional)
+
+fr: Niveau bas (liquide présent)
+en: Low level (liquid present)
+es: Nivel bajo (líquido presente)
+pt: Nível baixo (líquido presente)
+de: Niedriger Füllstand (Flüssigkeit vorhanden)
+it: Livello basso (liquido presente)
+el: Χαμηλή στάθμη (υπάρχει υγρό)
+zh: 低液位（有液体）
+ru: Нижний уровень (жидкость есть)
+uk: Нижній рівень (рідина є)
+ar: مستوى منخفض (يوجد سائل)
+sq: Nivel i ulët (ka lëng)
+
+fr: Niveau de départ (0 à 1)
+en: Starting level (0 to 1)
+es: Nivel inicial (0 a 1)
+pt: Nível inicial (0 a 1)
+de: Anfangsfüllstand (0 bis 1)
+it: Livello iniziale (da 0 a 1)
+el: Αρχική στάθμη (0 έως 1)
+zh: 初始液位（0 至 1）
+ru: Начальный уровень (от 0 до 1)
+uk: Початковий рівень (від 0 до 1)
+ar: المستوى الابتدائي (0 إلى 1)
+sq: Niveli fillestar (0 deri 1)
+
+fr: Niveau haut
+en: High level
+es: Nivel alto
+pt: Nível alto
+de: Hoher Füllstand
+it: Livello alto
+el: Υψηλή στάθμη
+zh: 高液位
+ru: Верхний уровень
+uk: Верхній рівень
+ar: مستوى مرتفع
+sq: Nivel i lartë
+
+fr: Niveau haut (facultatif)
+en: High level (optional)
+es: Nivel alto (opcional)
+pt: Nível alto (opcional)
+de: Hoher Füllstand (optional)
+it: Livello alto (facoltativo)
+el: Υψηλή στάθμη (προαιρετικό)
+zh: 高料位（可选）
+ru: Верхний уровень (необязательно)
+uk: Верхній рівень (необов'язково)
+ar: مستوى مرتفع (اختياري)
+sq: Nivel i lartë (opsional)
+
+fr: Personne
+en: Person
+es: Persona
+pt: Pessoa
+de: Person
+it: Persona
+el: Άτομο
+zh: 人员
+ru: Человек
+uk: Людина
+ar: شخص
+sq: Person
+
+fr: Plaque
+en: Number plate
+es: Matrícula
+pt: Matrícula
+de: Kennzeichen
+it: Targa
+el: Πινακίδα
+zh: 车牌
+ru: Номер
+uk: Номер
+ar: اللوحة
+sq: Targa
+
+fr: Position de départ
+en: Starting position
+es: Posición inicial
+pt: Posição inicial
+de: Startposition
+it: Posizione iniziale
+el: Αρχική θέση
+zh: 初始位置
+ru: Начальное положение
+uk: Початкове положення
+ar: الوضع الابتدائي
+sq: Pozicioni fillestar
+
+fr: Poste de déchargement
+en: Unloading station
+es: Puesto de descarga
+pt: Posto de descarga
+de: Entladestation
+it: Postazione di scarico
+el: Σταθμός εκφόρτωσης
+zh: 卸料工位
+ru: Пост разгрузки
+uk: Пост розвантаження
+ar: محطة التفريغ
+sq: Stacioni i shkarkimit
+
+fr: Projecteur de scène (PAR)
+en: Stage spotlight (PAR)
+es: Foco de escenario (PAR)
+pt: Projetor de palco (PAR)
+de: Bühnenscheinwerfer (PAR)
+it: Proiettore da palco (PAR)
+el: Προβολέας σκηνής (PAR)
+zh: 舞台灯（PAR）
+ru: Сценический прожектор (PAR)
+uk: Сценічний прожектор (PAR)
+ar: كشاف مسرح (PAR)
+sq: Projektor skene (PAR)
+
+fr: Présence détectée (facultatif)
+en: Presence detected (optional)
+es: Presencia detectada (opcional)
+pt: Presença detetada (opcional)
+de: Anwesenheit erkannt (optional)
+it: Presenza rilevata (facoltativo)
+el: Ανιχνεύθηκε παρουσία (προαιρετικό)
+zh: 检测到人员（可选）
+ru: Присутствие обнаружено (необязательно)
+uk: Присутність виявлено (необов'язково)
+ar: تم كشف وجود (اختياري)
+sq: Prania e zbuluar (opsional)
+
+fr: Puissance (W)
+en: Power (W)
+es: Potencia (W)
+pt: Potência (W)
+de: Leistung (W)
+it: Potenza (W)
+el: Ισχύς (W)
+zh: 功率（W）
+ru: Мощность (Вт)
+uk: Потужність (Вт)
+ar: القدرة (W)
+sq: Fuqia (W)
+
+fr: Radiateur électrique
+en: Electric radiator
+es: Radiador eléctrico
+pt: Radiador elétrico
+de: Elektroheizkörper
+it: Radiatore elettrico
+el: Ηλεκτρικό καλοριφέρ
+zh: 电暖器
+ru: Электрорадиатор
+uk: Електрорадіатор
+ar: مدفأة كهربائية
+sq: Radiator elektrik
+
+fr: Roue de couleurs (facultatif)
+en: Colour wheel (optional)
+es: Rueda de colores (opcional)
+pt: Roda de cores (opcional)
+de: Farbrad (optional)
+it: Ruota colori (facoltativo)
+el: Τροχός χρωμάτων (προαιρετικό)
+zh: 色轮（可选）
+ru: Цветовое колесо (необязательно)
+uk: Колірне колесо (необов'язково)
+ar: عجلة الألوان (اختياري)
+sq: Rrota e ngjyrave (opsional)
+
+fr: Réglette fluorescente 1 tube
+en: Single-tube fluorescent batten
+es: Regleta fluorescente de 1 tubo
+pt: Régua fluorescente de 1 tubo
+de: Leuchtstoff-Lichtleiste 1 Röhre
+it: Plafoniera fluorescente a 1 tubo
+el: Φωτιστικό φθορισμού 1 λαμπτήρα
+zh: 单管荧光灯
+ru: Люминесцентный светильник на 1 лампу
+uk: Люмінесцентний світильник на 1 лампу
+ar: مصباح فلوري بأنبوب واحد
+sq: Ndriçues fluoreshent me 1 tub
+
+fr: Résistance de chauffe
+en: Heating element
+es: Resistencia calefactora
+pt: Resistência de aquecimento
+de: Heizwiderstand
+it: Resistenza riscaldante
+el: Θερμαντική αντίσταση
+zh: 加热电阻
+ru: Нагревательный элемент
+uk: Нагрівальний елемент
+ar: مقاومة التسخين
+sq: Rezistenca ngrohëse
+
+fr: Spot encastré LED
+en: Recessed LED spotlight
+es: Foco LED empotrado
+pt: Foco LED encastrado
+de: LED-Einbaustrahler
+it: Faretto LED a incasso
+el: Χωνευτό σποτ LED
+zh: LED 嵌入式射灯
+ru: Встраиваемый LED-светильник
+uk: Вбудований LED-світильник
+ar: سبوت LED مدمج
+sq: Spot LED i futur
+
+fr: Store banne motorisé
+en: Motorised awning
+es: Toldo motorizado
+pt: Toldo motorizado
+de: Motorisierte Markise
+it: Tenda da sole motorizzata
+el: Μηχανοκίνητη τέντα
+zh: 电动遮阳篷
+ru: Моторизованная маркиза
+uk: Моторизована маркіза
+ar: مظلة آلية
+sq: Tendë e motorizuar
+
+fr: Store rentré
+en: Awning retracted
+es: Toldo recogido
+pt: Toldo recolhido
+de: Markise eingefahren
+it: Tenda rientrata
+el: Τέντα μαζεμένη
+zh: 遮阳篷已收回
+ru: Маркиза втянута
+uk: Маркіза втягнута
+ar: المظلة مطوية
+sq: Tenda e mbledhur
+
+fr: Store sorti (facultatif)
+en: Awning extended (optional)
+es: Toldo extendido (opcional)
+pt: Toldo estendido (opcional)
+de: Markise ausgefahren (optional)
+it: Tenda estesa (facoltativo)
+el: Τέντα ανοιγμένη (προαιρετικό)
+zh: 遮阳篷已展开（可选）
+ru: Маркиза выдвинута (необязательно)
+uk: Маркіза висунута (необов'язково)
+ar: المظلة مفرودة (اختياري)
+sq: Tenda e shtrirë (opsional)
+
+fr: Température atteinte
+en: Temperature reached
+es: Temperatura alcanzada
+pt: Temperatura atingida
+de: Temperatur erreicht
+it: Temperatura raggiunta
+el: Επιτεύχθηκε θερμοκρασία
+zh: 温度已达到
+ru: Температура достигнута
+uk: Температура досягнута
+ar: تم بلوغ الحرارة
+sq: Temperatura u arrit
+
+fr: Température atteinte (thermostat)
+en: Temperature reached (thermostat)
+es: Temperatura alcanzada (termostato)
+pt: Temperatura atingida (termóstato)
+de: Temperatur erreicht (Thermostat)
+it: Temperatura raggiunta (termostato)
+el: Επιτεύχθηκε θερμοκρασία (θερμοστάτης)
+zh: 温度已达到（温控器）
+ru: Температура достигнута (термостат)
+uk: Температура досягнута (термостат)
+ar: تم بلوغ الحرارة (ترموستات)
+sq: Temperatura u arrit (termostat)
+
+fr: Température de départ de la pièce (°C)
+en: Starting room temperature (°C)
+es: Temperatura inicial de la sala (°C)
+pt: Temperatura inicial da sala (°C)
+de: Anfangstemperatur des Raums (°C)
+it: Temperatura iniziale della stanza (°C)
+el: Αρχική θερμοκρασία χώρου (°C)
+zh: 房间初始温度（°C）
+ru: Начальная температура помещения (°C)
+uk: Початкова температура приміщення (°C)
+ar: حرارة الغرفة الابتدائية (°C)
+sq: Temperatura fillestare e dhomës (°C)
+
+fr: Température extérieure (°C)
+en: Outdoor temperature (°C)
+es: Temperatura exterior (°C)
+pt: Temperatura exterior (°C)
+de: Außentemperatur (°C)
+it: Temperatura esterna (°C)
+el: Εξωτερική θερμοκρασία (°C)
+zh: 室外温度（°C）
+ru: Наружная температура (°C)
+uk: Зовнішня температура (°C)
+ar: الحرارة الخارجية (°C)
+sq: Temperatura e jashtme (°C)
+
+fr: Thermostat d'ambiance
+en: Room thermostat
+es: Termostato de ambiente
+pt: Termóstato ambiente
+de: Raumthermostat
+it: Termostato ambiente
+el: Θερμοστάτης χώρου
+zh: 室内温控器
+ru: Комнатный термостат
+uk: Кімнатний термостат
+ar: ترموستات الغرفة
+sq: Termostat ambienti
+
+fr: Trappe de vidange
+en: Discharge gate
+es: Trampilla de vaciado
+pt: Comporta de descarga
+de: Entleerklappe
+it: Botola di scarico
+el: Θυρίδα εκκένωσης
+zh: 卸料闸门
+ru: Разгрузочный люк
+uk: Розвантажувальний люк
+ar: بوابة التفريغ
+sq: Kapaku i shkarkimit
+
+fr: Trémie avec malaxeur
+en: Hopper with mixer
+es: Tolva con mezcladora
+pt: Tremonha com misturadora
+de: Trichter mit Mischer
+it: Tramoggia con mescolatore
+el: Χοάνη με αναμικτήρα
+zh: 带搅拌器的料斗
+ru: Бункер со смесителем
+uk: Бункер зі змішувачем
+ar: قادوس مع خلاط
+sq: Hinkë me përzierës
+
+fr: Tubes LED (allumage instantané)
+en: LED tubes (instant start)
+es: Tubos LED (encendido instantáneo)
+pt: Tubos LED (acendimento instantâneo)
+de: LED-Röhren (Sofortstart)
+it: Tubi LED (accensione istantanea)
+el: Λαμπτήρες LED (άμεσο άναμμα)
+zh: LED 灯管（瞬时点亮）
+ru: LED-трубки (мгновенное включение)
+uk: LED-трубки (миттєве ввімкнення)
+ar: أنابيب LED (إضاءة فورية)
+sq: Tuba LED (ndezje e menjëhershme)
+
+fr: Vitesse du balayage (aller-retour en s)
+en: Sweep speed (back-and-forth in s)
+es: Velocidad del barrido (ida y vuelta en s)
+pt: Velocidade do varrimento (ida e volta em s)
+de: Schwenkgeschwindigkeit (hin und zurück in s)
+it: Velocità della scansione (andata e ritorno in s)
+el: Ταχύτητα σάρωσης (πήγαινε-έλα σε s)
+zh: 扫动速度（往返秒数）
+ru: Скорость качания (туда-обратно, с)
+uk: Швидкість гойдання (туди-назад, с)
+ar: سرعة المسح (ذهابًا وإيابًا بالثانية)
+sq: Shpejtësia e lëkundjes (vajtje-ardhje në s)
+
+fr: Voiture (vue de face ou de l'arrière)
+en: Car (front or rear view)
+es: Coche (vista frontal o trasera)
+pt: Carro (vista de frente ou de trás)
+de: Auto (Front- oder Heckansicht)
+it: Auto (vista frontale o posteriore)
+el: Αυτοκίνητο (μπροστινή ή πίσω όψη)
+zh: 汽车（正面或背面视图）
+ru: Автомобиль (вид спереди или сзади)
+uk: Автомобіль (вид спереду або ззаду)
+ar: سيارة (منظر أمامي أو خلفي)
+sq: Makinë (pamje nga përpara ose prapa)
+
+fr: Volet roulant motorisé
+en: Motorised roller shutter
+es: Persiana enrollable motorizada
+pt: Estore motorizado
+de: Motorisierter Rollladen
+it: Tapparella motorizzata
+el: Μηχανοκίνητο ρολό
+zh: 电动卷帘
+ru: Моторизованная рольставня
+uk: Моторизована ролета
+ar: مصراع دوّار آلي
+sq: Grilë rrotulluese e motorizuar
+
+fr: Voyant vert d'accès (facultatif)
+en: Green access light (optional)
+es: Piloto verde de acceso (opcional)
+pt: Sinalizador verde de acesso (opcional)
+de: Grüne Zugangsleuchte (optional)
+it: Spia verde di accesso (facoltativo)
+el: Πράσινη ενδεικτική λυχνία πρόσβασης (προαιρετικό)
+zh: 绿色通行指示灯（可选）
+ru: Зелёный индикатор доступа (необязательно)
+uk: Зелений індикатор доступу (необов'язково)
+ar: مؤشر دخول أخضر (اختياري)
+sq: Dritë jeshile hyrjeje (opsional)
+
+fr: Vue
+en: View
+es: Vista
+pt: Vista
+de: Ansicht
+it: Vista
+el: Όψη
+zh: 视图
+ru: Вид
+uk: Вигляд
+ar: المنظر
+sq: Pamja
+
+fr: Véhicule détecté
+en: Vehicle detected
+es: Vehículo detectado
+pt: Veículo detetado
+de: Fahrzeug erkannt
+it: Veicolo rilevato
+el: Ανιχνεύθηκε όχημα
+zh: 检测到车辆
+ru: Транспорт обнаружен
+uk: Транспорт виявлено
+ar: تم كشف مركبة
+sq: Automjet i zbuluar
+
+fr: Écart de régulation (°C)
+en: Control band (°C)
+es: Diferencial de regulación (°C)
+pt: Diferencial de regulação (°C)
+de: Schaltdifferenz (°C)
+it: Differenziale di regolazione (°C)
+el: Διαφορικό ρύθμισης (°C)
+zh: 控制回差（°C）
+ru: Гистерезис регулирования (°C)
+uk: Гістерезис регулювання (°C)
+ar: فرق التنظيم (°C)
+sq: Diferenca e rregullimit (°C)
+
+fr: Électrovanne de remplissage (facultatif)
+en: Filling solenoid valve (optional)
+es: Electroválvula de llenado (opcional)
+pt: Eletroválvula de enchimento (opcional)
+de: Füll-Magnetventil (optional)
+it: Elettrovalvola di riempimento (facoltativo)
+el: Ηλεκτροβάνα πλήρωσης (προαιρετικό)
+zh: 进液电磁阀（可选）
+ru: Электроклапан наполнения (необязательно)
+uk: Електроклапан наповнення (необов'язково)
+ar: صمام تعبئة كهربائي (اختياري)
+sq: Elektrovalvula e mbushjes (opsional)
+
+fr: Électrovanne de vidange (facultatif)
+en: Draining solenoid valve (optional)
+es: Electroválvula de vaciado (opcional)
+pt: Eletroválvula de esvaziamento (opcional)
+de: Entleer-Magnetventil (optional)
+it: Elettrovalvola di svuotamento (facoltativo)
+el: Ηλεκτροβάνα εκκένωσης (προαιρετικό)
+zh: 排液电磁阀（可选）
+ru: Электроклапан слива (необязательно)
+uk: Електроклапан зливу (необов'язково)
+ar: صمام تفريغ كهربائي (اختياري)
+sq: Elektrovalvula e zbrazjes (opsional)
+
+fr: ambre
+en: amber
+es: ámbar
+pt: âmbar
+de: Bernstein
+it: ambra
+el: κεχριμπαρί
+zh: 琥珀色
+ru: янтарный
+uk: бурштиновий
+ar: كهرماني
+sq: qelibar
+
+fr: arrière
+en: rear
+es: trasera
+pt: traseira
+de: hinten
+it: posteriore
+el: πίσω
+zh: 后
+ru: сзади
+uk: ззаду
+ar: خلفي
+sq: prapa
+
+fr: avant
+en: front
+es: frontal
+pt: frente
+de: vorne
+it: frontale
+el: μπροστά
+zh: 前
+ru: спереди
+uk: спереду
+ar: أمامي
+sq: përpara
+
+fr: benne
+en: tipper
+es: volquete
+pt: basculante
+de: Kipper
+it: ribaltabile
+el: ανατρεπόμενο
+zh: 自卸
+ru: самосвал
+uk: самоскид
+ar: قلاب
+sq: vetëshkarkues
+
+fr: citerne
+en: tanker
+es: cisterna
+pt: cisterna
+de: Tankwagen
+it: cisterna
+el: βυτίο
+zh: 罐车
+ru: цистерна
+uk: цистерна
+ar: صهريج
+sq: cisternë
+
+fr: blanc chaud
+en: warm white
+es: blanco cálido
+pt: branco quente
+de: Warmweiß
+it: bianco caldo
+el: θερμό λευκό
+zh: 暖白
+ru: тёплый белый
+uk: теплий білий
+ar: أبيض دافئ
+sq: e bardhë e ngrohtë
+
+fr: blanc froid
+en: cool white
+es: blanco frío
+pt: branco frio
+de: Kaltweiß
+it: bianco freddo
+el: ψυχρό λευκό
+zh: 冷白
+ru: холодный белый
+uk: холодний білий
+ar: أبيض بارد
+sq: e bardhë e ftohtë
+
+fr: dernier
+en: last
+es: último
+pt: último
+de: letzte
+it: ultimo
+el: τελευταίος
+zh: 最后
+ru: последний
+uk: останній
+ar: الأخير
+sq: i fundit
+
+fr: rose
+en: pink
+es: rosa
+pt: rosa
+de: Rosa
+it: rosa
+el: ροζ
+zh: 粉色
+ru: розовый
+uk: рожевий
+ar: وردي
+sq: rozë

@@ -1,0 +1,77 @@
+fr: Commandes
+en: Controls
+es: Mandos
+pt: Comandos
+de: Bedienelemente
+it: Comandi
+el: Χειριστήρια
+zh: 控制器件
+ru: Органы управления
+uk: Органи керування
+ar: أجهزة التحكم
+sq: Komandat
+
+fr: Signalisation
+en: Signalling
+es: Señalización
+pt: Sinalização
+de: Signalisierung
+it: Segnalazione
+el: Σήμανση
+zh: 信号指示
+ru: Сигнализация
+uk: Сигналізація
+ar: الإشارات
+sq: Sinjalizimi
+
+fr: Actionneurs
+en: Actuators
+es: Actuadores
+pt: Atuadores
+de: Aktoren
+it: Attuatori
+el: Ενεργοποιητές
+zh: 执行器
+ru: Исполнительные механизмы
+uk: Виконавчі механізми
+ar: المشغلات
+sq: Aktuatorët
+
+fr: Systèmes
+en: Systems
+es: Sistemas
+pt: Sistemas
+de: Systeme
+it: Sistemi
+el: Συστήματα
+zh: 系统
+ru: Системы
+uk: Системи
+ar: الأنظمة
+sq: Sistemet
+
+fr: Hydraulique
+en: Hydraulics
+es: Hidráulica
+pt: Hidráulica
+de: Hydraulik
+it: Idraulica
+el: Υδραυλικά
+zh: 液压
+ru: Гидравлика
+uk: Гідравліка
+ar: الهيدروليك
+sq: Hidraulika
+
+fr: Éléments séparés
+en: Separate elements
+es: Elementos separados
+pt: Elementos separados
+de: Einzelelemente
+it: Elementi separati
+el: Ξεχωριστά στοιχεία
+zh: 独立元件
+ru: Отдельные элементы
+uk: Окремі елементи
+ar: عناصر منفصلة
+sq: Elemente të veçanta

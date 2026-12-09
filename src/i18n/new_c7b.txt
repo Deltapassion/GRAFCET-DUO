@@ -1,0 +1,12 @@
+fr: L'adresse fixe {} était celle de la passerelle (le téléphone ou la box) : elle a été effacée. La carte prendra une adresse automatique, qu'elle indiquera par le câble USB.
+en: The fixed address {} was the gateway's (the phone or router): it has been erased. The board will get an automatic address, which it will report over the USB cable.
+es: La dirección fija {} era la de la puerta de enlace (el teléfono o el router): se ha borrado. La placa tomará una dirección automática, que indicará por el cable USB.
+pt: O endereço fixo {} era o do gateway (o telemóvel ou o router): foi apagado. A placa terá um endereço automático, que indicará pelo cabo USB.
+de: Die feste Adresse {} war die des Gateways (Telefon oder Router): sie wurde gelöscht. Die Platine erhält eine automatische Adresse, die sie über das USB-Kabel meldet.
+it: L'indirizzo fisso {} era quello del gateway (il telefono o il router): è stato cancellato. La scheda prenderà un indirizzo automatico, che indicherà tramite il cavo USB.
+el: Η σταθερή διεύθυνση {} ήταν αυτή της πύλης (το τηλέφωνο ή το router): διαγράφηκε. Η πλακέτα θα πάρει αυτόματη διεύθυνση, την οποία θα δείξει μέσω του καλωδίου USB.
+zh: 固定地址 {} 是网关（手机或路由器）的地址：已清除。开发板将自动获取地址，并通过 USB 线显示。
+ru: Фиксированный адрес {} был адресом шлюза (телефона или роутера): он удалён. Плата получит адрес автоматически и сообщит его по кабелю USB.
+uk: Фіксована адреса {} була адресою шлюзу (телефона або роутера): її видалено. Плата отримає адресу автоматично й повідомить її через кабель USB.
+ar: كان العنوان الثابت {} هو عنوان البوابة (الهاتف أو الموجّه): تم حذفه. ستأخذ اللوحة عنوانًا تلقائيًا تعرضه عبر كابل USB.
+sq: Adresa fikse {} ishte ajo e portës (telefoni ose ruteri): u fshi. Pllaka do të marrë një adresë automatike, që do ta tregojë me kabllon USB.

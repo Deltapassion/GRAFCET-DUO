@@ -1,0 +1,285 @@
+fr: L'adresse IP fixe de la carte ({}) est celle de la passerelle (box ou téléphone) : laissez l'adresse vide (automatique) dans « ⚙ Réseau », ou choisissez-en une autre.
+en: The board's fixed IP address ({}) is the gateway's (router or phone): leave the address empty (automatic) in “⚙ Network”, or choose another one.
+es: La dirección IP fija de la placa ({}) es la de la puerta de enlace (router o teléfono): deje la dirección vacía (automática) en «⚙ Red» o elija otra.
+pt: O endereço IP fixo da placa ({}) é o do gateway (router ou telemóvel): deixe o endereço vazio (automático) em «⚙ Rede» ou escolha outro.
+de: Die feste IP-Adresse der Platine ({}) ist die des Gateways (Router oder Telefon): Adresse in „⚙ Netzwerk“ leer lassen (automatisch) oder eine andere wählen.
+it: L'indirizzo IP fisso della scheda ({}) è quello del gateway (router o telefono): lasciate l'indirizzo vuoto (automatico) in «⚙ Rete» o sceglietene un altro.
+el: Η σταθερή διεύθυνση IP της πλακέτας ({}) είναι αυτή της πύλης (router ή τηλέφωνο): αφήστε τη διεύθυνση κενή (αυτόματη) στο «⚙ Δίκτυο» ή επιλέξτε άλλη.
+zh: 开发板的固定 IP 地址（{}）与网关（路由器或手机）相同：请在“⚙ 网络”中留空（自动获取），或换一个地址。
+ru: Фиксированный IP-адрес платы ({}) совпадает с адресом шлюза (роутер или телефон): оставьте адрес пустым (автоматически) в «⚙ Сеть» или выберите другой.
+uk: Фіксована IP-адреса плати ({}) збігається з адресою шлюзу (роутер або телефон): залиште адресу порожньою (автоматично) у «⚙ Мережа» або виберіть іншу.
+ar: عنوان IP الثابت للوحة ({}) هو عنوان البوابة (الموجّه أو الهاتف): اترك العنوان فارغًا (تلقائي) في «⚙ الشبكة» أو اختر عنوانًا آخر.
+sq: Adresa IP fikse e pllakës ({}) është ajo e portës (ruteri ose telefoni): lëreni adresën bosh (automatike) te «⚙ Rrjeti» ose zgjidhni një tjetër.
+
+fr: La carte ne répond pas à l'adresse {} : vérifiez qu'elle est allumée et sur le même réseau que cet ordinateur. Branchez-la par USB et cliquez sur « Superviser » (liaison « Câble USB ») : la carte indique alors l'état de son Wi-Fi ou de son Ethernet, et son adresse.
+en: The board does not answer at address {}: check that it is powered and on the same network as this computer. Plug it in by USB and click “Monitor” (“USB cable” link): the board then reports the state of its Wi-Fi or Ethernet, and its address.
+es: La placa no responde en la dirección {}: compruebe que está encendida y en la misma red que este ordenador. Conéctela por USB y haga clic en «Supervisar» (enlace «Cable USB»): la placa indica entonces el estado de su Wi-Fi o Ethernet, y su dirección.
+pt: A placa não responde no endereço {}: verifique se está ligada e na mesma rede que este computador. Ligue-a por USB e clique em «Supervisionar» (ligação «Cabo USB»): a placa indica então o estado do Wi-Fi ou da Ethernet, e o seu endereço.
+de: Die Platine antwortet nicht unter der Adresse {}: prüfen, ob sie eingeschaltet und im selben Netzwerk wie dieser Computer ist. Per USB anschließen und auf „Überwachen“ klicken (Verbindung „USB-Kabel“): die Platine meldet dann den Zustand ihres WLAN oder Ethernet und ihre Adresse.
+it: La scheda non risponde all'indirizzo {}: verificate che sia accesa e sulla stessa rete di questo computer. Collegatela via USB e cliccate su «Supervisionare» (collegamento «Cavo USB»): la scheda indica allora lo stato del suo Wi-Fi o Ethernet e il suo indirizzo.
+el: Η πλακέτα δεν απαντά στη διεύθυνση {}: ελέγξτε ότι είναι αναμμένη και στο ίδιο δίκτυο με αυτόν τον υπολογιστή. Συνδέστε τη μέσω USB και πατήστε «Επίβλεψη» (σύνδεση «Καλώδιο USB»): η πλακέτα δείχνει τότε την κατάσταση του Wi-Fi ή του Ethernet και τη διεύθυνσή της.
+zh: 开发板在地址 {} 上没有响应：请检查它已通电，并与本电脑在同一网络。用 USB 连接后点击“监控”（连接方式“USB 线”）：开发板会显示其 Wi-Fi 或以太网的状态以及地址。
+ru: Плата не отвечает по адресу {}: проверьте, что она включена и находится в той же сети, что и этот компьютер. Подключите её по USB и нажмите «Мониторинг» (связь «Кабель USB»): плата сообщит состояние своего Wi-Fi или Ethernet и свой адрес.
+uk: Плата не відповідає за адресою {}: перевірте, що вона увімкнена й у тій самій мережі, що й цей комп'ютер. Підключіть її через USB і натисніть «Моніторинг» (зв'язок «Кабель USB»): плата повідомить стан свого Wi-Fi або Ethernet і свою адресу.
+ar: اللوحة لا تستجيب على العنوان {}: تحقّق من أنها مشغّلة وعلى نفس شبكة هذا الحاسوب. صِلها عبر USB وانقر «مراقبة» (الاتصال «كابل USB»): تعرض اللوحة عندها حالة Wi-Fi أو Ethernet وعنوانها.
+sq: Pllaka nuk përgjigjet në adresën {}: kontrolloni që është e ndezur dhe në të njëjtin rrjet me këtë kompjuter. Lidheni me USB dhe klikoni «Mbikëqyr» (lidhja «Kabllo USB»): pllaka tregon atëherë gjendjen e Wi-Fi ose Ethernet dhe adresën e saj.
+
+fr: La carte est sur le réseau à l'adresse {} : vous pouvez choisir la liaison « Réseau ».
+en: The board is on the network at address {}: you can choose the “Network” link.
+es: La placa está en la red en la dirección {}: puede elegir el enlace «Red».
+pt: A placa está na rede no endereço {}: pode escolher a ligação «Rede».
+de: Die Platine ist im Netzwerk unter der Adresse {}: Sie können die Verbindung „Netzwerk“ wählen.
+it: La scheda è in rete all'indirizzo {}: potete scegliere il collegamento «Rete».
+el: Η πλακέτα είναι στο δίκτυο στη διεύθυνση {}: μπορείτε να επιλέξετε τη σύνδεση «Δίκτυο».
+zh: 开发板已在网络上，地址为 {}：可以选择“网络”连接方式。
+ru: Плата в сети по адресу {}: можно выбрать связь «Сеть».
+uk: Плата в мережі за адресою {}: можна вибрати зв'язок «Мережа».
+ar: اللوحة على الشبكة بالعنوان {}: يمكنك اختيار الاتصال «الشبكة».
+sq: Pllaka është në rrjet në adresën {}: mund të zgjidhni lidhjen «Rrjet».
+
+fr: Wi-Fi « {} » introuvable par la carte : vérifiez le nom exact (majuscules comprises) et que le partage de connexion du téléphone est en 2,4 GHz (l'ESP32 ne capte pas le 5 GHz ; sur iPhone : « Optimiser la compatibilité »).
+en: Wi-Fi “{}” not found by the board: check the exact name (including capitals) and that the phone's hotspot uses 2.4 GHz (the ESP32 cannot see 5 GHz; on iPhone: “Maximise Compatibility”).
+es: La placa no encuentra el Wi-Fi «{}»: compruebe el nombre exacto (mayúsculas incluidas) y que el punto de acceso del teléfono está en 2,4 GHz (el ESP32 no capta 5 GHz; en iPhone: «Maximizar compatibilidad»).
+pt: A placa não encontra o Wi-Fi «{}»: verifique o nome exato (maiúsculas incluídas) e que o hotspot do telemóvel está em 2,4 GHz (o ESP32 não capta 5 GHz; no iPhone: «Maximizar compatibilidade»).
+de: WLAN „{}“ von der Platine nicht gefunden: genauen Namen prüfen (Groß-/Kleinschreibung) und ob der Hotspot des Telefons 2,4 GHz nutzt (der ESP32 empfängt kein 5 GHz; auf dem iPhone: „Kompatibilität maximieren“).
+it: Wi-Fi «{}» non trovato dalla scheda: verificate il nome esatto (maiuscole comprese) e che l'hotspot del telefono sia a 2,4 GHz (l'ESP32 non riceve i 5 GHz; su iPhone: «Massimizza compatibilità»).
+el: Η πλακέτα δεν βρίσκει το Wi-Fi «{}»: ελέγξτε το ακριβές όνομα (με τα κεφαλαία) και ότι το hotspot του τηλεφώνου είναι στα 2,4 GHz (το ESP32 δεν πιάνει τα 5 GHz· στο iPhone: «Μεγιστοποίηση συμβατότητας»).
+zh: 开发板找不到 Wi-Fi“{}”：请检查名称完全一致（包括大小写），并确认手机热点使用 2.4 GHz（ESP32 无法接收 5 GHz；iPhone 上请开启“最大兼容性”）。
+ru: Плата не находит Wi-Fi «{}»: проверьте точное имя (с учётом регистра) и что точка доступа телефона работает на 2,4 ГГц (ESP32 не видит 5 ГГц; на iPhone: «Максимальная совместимость»).
+uk: Плата не знаходить Wi-Fi «{}»: перевірте точну назву (з урахуванням регістру) і що точка доступу телефона працює на 2,4 ГГц (ESP32 не бачить 5 ГГц; на iPhone: «Максимальна сумісність»).
+ar: لا تجد اللوحة شبكة Wi-Fi «{}»: تحقّق من الاسم الدقيق (بما في ذلك الأحرف الكبيرة) ومن أن نقطة اتصال الهاتف تعمل على 2.4 GHz (لا يلتقط ESP32 تردد 5 GHz؛ على iPhone: «زيادة التوافق»).
+sq: Pllaka nuk e gjen Wi-Fi «{}»: kontrolloni emrin e saktë (me shkronjat e mëdha) dhe që pika e qasjes e telefonit është në 2,4 GHz (ESP32 nuk kap 5 GHz; në iPhone: «Maksimizo përputhshmërinë»).
+
+fr: Wi-Fi « {} » : mot de passe refusé.
+en: Wi-Fi “{}”: password refused.
+es: Wi-Fi «{}»: contraseña rechazada.
+pt: Wi-Fi «{}»: palavra-passe recusada.
+de: WLAN „{}“: Passwort abgelehnt.
+it: Wi-Fi «{}»: password rifiutata.
+el: Wi-Fi «{}»: ο κωδικός απορρίφθηκε.
+zh: Wi-Fi“{}”：密码被拒绝。
+ru: Wi-Fi «{}»: пароль отклонён.
+uk: Wi-Fi «{}»: пароль відхилено.
+ar: Wi-Fi «{}»: كلمة المرور مرفوضة.
+sq: Wi-Fi «{}»: fjalëkalimi u refuzua.
+
+fr: Wi-Fi « {} » : connexion refusée par le réseau (trop d'appareils connectés, ou filtrage des appareils).
+en: Wi-Fi “{}”: connection refused by the network (too many devices connected, or device filtering).
+es: Wi-Fi «{}»: conexión rechazada por la red (demasiados dispositivos conectados o filtrado de dispositivos).
+pt: Wi-Fi «{}»: ligação recusada pela rede (demasiados dispositivos ligados ou filtragem de dispositivos).
+de: WLAN „{}“: Verbindung vom Netzwerk abgelehnt (zu viele Geräte verbunden oder Gerätefilter).
+it: Wi-Fi «{}»: connessione rifiutata dalla rete (troppi dispositivi connessi o filtro dei dispositivi).
+el: Wi-Fi «{}»: η σύνδεση απορρίφθηκε από το δίκτυο (πάρα πολλές συνδεδεμένες συσκευές ή φιλτράρισμα συσκευών).
+zh: Wi-Fi“{}”：网络拒绝连接（连接的设备过多，或启用了设备过滤）。
+ru: Wi-Fi «{}»: сеть отклонила подключение (слишком много устройств или фильтрация устройств).
+uk: Wi-Fi «{}»: мережа відхилила підключення (забагато пристроїв або фільтрація пристроїв).
+ar: Wi-Fi «{}»: رفضت الشبكة الاتصال (أجهزة متصلة كثيرة جدًا، أو تصفية الأجهزة).
+sq: Wi-Fi «{}»: rrjeti e refuzoi lidhjen (shumë pajisje të lidhura ose filtrim pajisjesh).
+
+fr: Wi-Fi « {} » : signal perdu, nouvel essai…
+en: Wi-Fi “{}”: signal lost, trying again…
+es: Wi-Fi «{}»: señal perdida, nuevo intento…
+pt: Wi-Fi «{}»: sinal perdido, nova tentativa…
+de: WLAN „{}“: Signal verloren, neuer Versuch…
+it: Wi-Fi «{}»: segnale perso, nuovo tentativo…
+el: Wi-Fi «{}»: χάθηκε το σήμα, νέα προσπάθεια…
+zh: Wi-Fi“{}”：信号丢失，正在重试……
+ru: Wi-Fi «{}»: сигнал потерян, новая попытка…
+uk: Wi-Fi «{}»: сигнал втрачено, нова спроба…
+ar: Wi-Fi «{}»: فُقدت الإشارة، محاولة جديدة…
+sq: Wi-Fi «{}»: sinjali humbi, provë e re…
+
+fr: Connexion au Wi-Fi « {} » en cours…
+en: Connecting to Wi-Fi “{}”…
+es: Conectando al Wi-Fi «{}»…
+pt: A ligar ao Wi-Fi «{}»…
+de: Verbindung mit WLAN „{}“…
+it: Connessione al Wi-Fi «{}» in corso…
+el: Σύνδεση στο Wi-Fi «{}»…
+zh: 正在连接 Wi-Fi“{}”……
+ru: Подключение к Wi-Fi «{}»…
+uk: Підключення до Wi-Fi «{}»…
+ar: جارٍ الاتصال بشبكة Wi-Fi «{}»…
+sq: Po lidhet me Wi-Fi «{}»…
+
+fr: La carte attend le réseau « {} »…
+en: The board is waiting for network “{}”…
+es: La placa espera la red «{}»…
+pt: A placa aguarda a rede «{}»…
+de: Die Platine wartet auf das Netzwerk „{}“…
+it: La scheda attende la rete «{}»…
+el: Η πλακέτα περιμένει το δίκτυο «{}»…
+zh: 开发板正在等待网络“{}”……
+ru: Плата ждёт сеть «{}»…
+uk: Плата чекає мережу «{}»…
+ar: اللوحة تنتظر الشبكة «{}»…
+sq: Pllaka pret rrjetin «{}»…
+
+fr: Ethernet : pas de liaison (câble débranché, ou appareil en face éteint).
+en: Ethernet: no link (cable unplugged, or the device at the other end is off).
+es: Ethernet: sin enlace (cable desconectado o el equipo del otro extremo está apagado).
+pt: Ethernet: sem ligação (cabo desligado ou o aparelho do outro lado está desligado).
+de: Ethernet: keine Verbindung (Kabel abgezogen oder Gegengerät ausgeschaltet).
+it: Ethernet: nessun collegamento (cavo scollegato o apparecchio dall'altra parte spento).
+el: Ethernet: καμία σύνδεση (καλώδιο αποσυνδεδεμένο ή η συσκευή στην άλλη άκρη σβηστή).
+zh: 以太网：没有链路（网线未插好，或对端设备已关闭）。
+ru: Ethernet: нет связи (кабель отключён или устройство на другом конце выключено).
+uk: Ethernet: немає зв'язку (кабель від'єднано або пристрій на іншому кінці вимкнено).
+ar: Ethernet: لا يوجد اتصال (الكابل مفصول أو الجهاز في الطرف الآخر مطفأ).
+sq: Ethernet: nuk ka lidhje (kablloja e shkëputur ose pajisja në anën tjetër e fikur).
+
+fr: Ethernet branché : la carte attend une adresse (DHCP). Sans box, donnez-lui une adresse fixe dans « ⚙ Réseau ».
+en: Ethernet plugged in: the board is waiting for an address (DHCP). Without a router, give it a fixed address in “⚙ Network”.
+es: Ethernet conectado: la placa espera una dirección (DHCP). Sin router, dele una dirección fija en «⚙ Red».
+pt: Ethernet ligada: a placa aguarda um endereço (DHCP). Sem router, dê-lhe um endereço fixo em «⚙ Rede».
+de: Ethernet angeschlossen: die Platine wartet auf eine Adresse (DHCP). Ohne Router in „⚙ Netzwerk“ eine feste Adresse vergeben.
+it: Ethernet collegato: la scheda attende un indirizzo (DHCP). Senza router, assegnatele un indirizzo fisso in «⚙ Rete».
+el: Ethernet συνδεδεμένο: η πλακέτα περιμένει διεύθυνση (DHCP). Χωρίς router, δώστε της σταθερή διεύθυνση στο «⚙ Δίκτυο».
+zh: 以太网已连接：开发板正在等待分配地址（DHCP）。没有路由器时，请在“⚙ 网络”中设置固定地址。
+ru: Ethernet подключён: плата ждёт адрес (DHCP). Без роутера задайте ей фиксированный адрес в «⚙ Сеть».
+uk: Ethernet підключено: плата чекає адресу (DHCP). Без роутера задайте їй фіксовану адресу в «⚙ Мережа».
+ar: Ethernet موصول: اللوحة تنتظر عنوانًا (DHCP). بدون موجّه، أعطها عنوانًا ثابتًا في «⚙ الشبكة».
+sq: Ethernet i lidhur: pllaka pret një adresë (DHCP). Pa ruter, jepini një adresë fikse te «⚙ Rrjeti».
+
+fr: Réseau de la carte pas encore connecté (état {}).
+en: Board network not connected yet (state {}).
+es: Red de la placa aún no conectada (estado {}).
+pt: Rede da placa ainda não ligada (estado {}).
+de: Netzwerk der Platine noch nicht verbunden (Zustand {}).
+it: Rete della scheda non ancora connessa (stato {}).
+el: Το δίκτυο της πλακέτας δεν έχει συνδεθεί ακόμα (κατάσταση {}).
+zh: 开发板网络尚未连接（状态 {}）。
+ru: Сеть платы ещё не подключена (состояние {}).
+uk: Мережа плати ще не підключена (стан {}).
+ar: شبكة اللوحة غير متصلة بعد (الحالة {}).
+sq: Rrjeti i pllakës ende i palidhur (gjendja {}).
+
+fr: Passerelle : la box, ou le téléphone qui partage sa connexion (ce n'est pas la carte)
+en: Gateway: the router, or the phone sharing its connection (this is not the board)
+es: Puerta de enlace: el router, o el teléfono que comparte su conexión (no es la placa)
+pt: Gateway: o router, ou o telemóvel que partilha a ligação (não é a placa)
+de: Gateway: der Router oder das Telefon, das seine Verbindung teilt (nicht die Platine)
+it: Gateway: il router, o il telefono che condivide la connessione (non è la scheda)
+el: Πύλη: το router ή το τηλέφωνο που μοιράζεται τη σύνδεσή του (δεν είναι η πλακέτα)
+zh: 网关：路由器，或共享网络的手机（不是开发板）
+ru: Шлюз: роутер или телефон, раздающий интернет (это не плата)
+uk: Шлюз: роутер або телефон, що роздає інтернет (це не плата)
+ar: البوابة: الموجّه، أو الهاتف الذي يشارك اتصاله (ليست اللوحة)
+sq: Porta: ruteri, ose telefoni që ndan lidhjen (nuk është pllaka)
+
+fr: Téléphone, tablette ou ordinateur (adresse MAC privée) : ce n'est pas une carte ESP32
+en: Phone, tablet or computer (private MAC address): this is not an ESP32 board
+es: Teléfono, tableta u ordenador (dirección MAC privada): no es una placa ESP32
+pt: Telemóvel, tablet ou computador (endereço MAC privado): não é uma placa ESP32
+de: Telefon, Tablet oder Computer (private MAC-Adresse): keine ESP32-Platine
+it: Telefono, tablet o computer (indirizzo MAC privato): non è una scheda ESP32
+el: Τηλέφωνο, tablet ή υπολογιστής (ιδιωτική διεύθυνση MAC): δεν είναι πλακέτα ESP32
+zh: 手机、平板或电脑（私有 MAC 地址）：不是 ESP32 开发板
+ru: Телефон, планшет или компьютер (частный MAC-адрес): это не плата ESP32
+uk: Телефон, планшет або комп'ютер (приватна MAC-адреса): це не плата ESP32
+ar: هاتف أو جهاز لوحي أو حاسوب (عنوان MAC خاص): ليست لوحة ESP32
+sq: Telefon, tablet ose kompjuter (adresë MAC private): nuk është pllakë ESP32
+
+fr: Branchez la carte par USB et supervisez-la (liaison « Câble USB ») : elle indique l'état de son Wi-Fi ou de son Ethernet.
+en: Plug the board in by USB and monitor it (“USB cable” link): it reports the state of its Wi-Fi or Ethernet.
+es: Conecte la placa por USB y supervísela (enlace «Cable USB»): indica el estado de su Wi-Fi o Ethernet.
+pt: Ligue a placa por USB e supervisione-a (ligação «Cabo USB»): indica o estado do Wi-Fi ou da Ethernet.
+de: Platine per USB anschließen und überwachen (Verbindung „USB-Kabel“): sie meldet den Zustand ihres WLAN oder Ethernet.
+it: Collegate la scheda via USB e supervisionatela (collegamento «Cavo USB»): indica lo stato del suo Wi-Fi o Ethernet.
+el: Συνδέστε την πλακέτα μέσω USB και επιβλέψτε τη (σύνδεση «Καλώδιο USB»): δείχνει την κατάσταση του Wi-Fi ή του Ethernet.
+zh: 用 USB 连接开发板并进行监控（连接方式“USB 线”）：它会显示 Wi-Fi 或以太网的状态。
+ru: Подключите плату по USB и запустите мониторинг (связь «Кабель USB»): она сообщит состояние своего Wi-Fi или Ethernet.
+uk: Підключіть плату через USB і запустіть моніторинг (зв'язок «Кабель USB»): вона повідомить стан свого Wi-Fi або Ethernet.
+ar: صِل اللوحة عبر USB وراقبها (الاتصال «كابل USB»): تعرض حالة Wi-Fi أو Ethernet.
+sq: Lidheni pllakën me USB dhe mbikëqyreni (lidhja «Kabllo USB»): ajo tregon gjendjen e Wi-Fi ose Ethernet.
+
+fr: 💡 Conseillé : laissez « Adresse IP fixe » et « Passerelle » vides : la box ou le téléphone donne une adresse à la carte, et « 🔍 Rechercher » la retrouve. N'écrivez jamais l'adresse de la box ou du téléphone (la passerelle) comme adresse de la carte. L'adresse fixe ne sert que sans box (câble direct entre l'ordinateur et la carte).
+en: 💡 Recommended: leave “Fixed IP address” and “Gateway” empty: the router or phone gives the board an address, and “🔍 Search” finds it. Never enter the router's or phone's address (the gateway) as the board's address. A fixed address is only needed without a router (direct cable between the computer and the board).
+es: 💡 Recomendado: deje vacíos «Dirección IP fija» y «Puerta de enlace»: el router o el teléfono da una dirección a la placa, y «🔍 Buscar» la encuentra. No escriba nunca la dirección del router o del teléfono (la puerta de enlace) como dirección de la placa. La dirección fija solo sirve sin router (cable directo entre el ordenador y la placa).
+pt: 💡 Recomendado: deixe «Endereço IP fixo» e «Gateway» vazios: o router ou o telemóvel dá um endereço à placa, e «🔍 Procurar» encontra-o. Nunca escreva o endereço do router ou do telemóvel (o gateway) como endereço da placa. O endereço fixo só serve sem router (cabo direto entre o computador e a placa).
+de: 💡 Empfohlen: „Feste IP-Adresse“ und „Gateway“ leer lassen: Router oder Telefon vergeben der Platine eine Adresse, und „🔍 Suchen“ findet sie. Nie die Adresse des Routers oder Telefons (das Gateway) als Adresse der Platine eintragen. Eine feste Adresse braucht man nur ohne Router (direktes Kabel zwischen Computer und Platine).
+it: 💡 Consigliato: lasciate vuoti «Indirizzo IP fisso» e «Gateway»: il router o il telefono assegna un indirizzo alla scheda, e «🔍 Cerca» lo ritrova. Non scrivete mai l'indirizzo del router o del telefono (il gateway) come indirizzo della scheda. L'indirizzo fisso serve solo senza router (cavo diretto tra computer e scheda).
+el: 💡 Συνιστάται: αφήστε κενά τα «Σταθερή διεύθυνση IP» και «Πύλη»: το router ή το τηλέφωνο δίνει διεύθυνση στην πλακέτα και η «🔍 Αναζήτηση» τη βρίσκει. Μη γράφετε ποτέ τη διεύθυνση του router ή του τηλεφώνου (την πύλη) ως διεύθυνση της πλακέτας. Η σταθερή διεύθυνση χρειάζεται μόνο χωρίς router (απευθείας καλώδιο υπολογιστή–πλακέτας).
+zh: 💡 建议：“固定 IP 地址”和“网关”留空：路由器或手机会给开发板分配地址，“🔍 搜索”可以找到它。切勿把路由器或手机的地址（网关）填作开发板地址。只有在没有路由器时（电脑与开发板直接用网线连接）才需要固定地址。
+ru: 💡 Рекомендуется: оставьте «Фиксированный IP-адрес» и «Шлюз» пустыми: роутер или телефон выдаст плате адрес, а «🔍 Поиск» его найдёт. Никогда не указывайте адрес роутера или телефона (шлюза) как адрес платы. Фиксированный адрес нужен только без роутера (прямой кабель между компьютером и платой).
+uk: 💡 Рекомендовано: залиште «Фіксована IP-адреса» і «Шлюз» порожніми: роутер або телефон видасть платі адресу, а «🔍 Пошук» її знайде. Ніколи не вказуйте адресу роутера чи телефона (шлюзу) як адресу плати. Фіксована адреса потрібна лише без роутера (прямий кабель між комп'ютером і платою).
+ar: 💡 يُنصح بترك «عنوان IP ثابت» و«البوابة» فارغين: يعطي الموجّه أو الهاتف عنوانًا للوحة، ويجده «🔍 بحث». لا تكتب أبدًا عنوان الموجّه أو الهاتف (البوابة) كعنوان للوحة. العنوان الثابت مفيد فقط بدون موجّه (كابل مباشر بين الحاسوب واللوحة).
+sq: 💡 Këshillohet: lërini bosh «Adresa IP fikse» dhe «Porta»: ruteri ose telefoni i jep pllakës një adresë, dhe «🔍 Kërko» e gjen. Mos shkruani kurrë adresën e ruterit ose të telefonit (portën) si adresë të pllakës. Adresa fikse duhet vetëm pa ruter (kabllo e drejtpërdrejtë mes kompjuterit dhe pllakës).
+
+fr: Pour que la partie opérative commande la carte, choisissez « Entrées virtuelles (forçage) » dans le panneau de droite.
+en: For the operative part to control the board, choose “Virtual inputs (forcing)” in the right-hand panel.
+es: Para que la parte operativa mande la placa, elija «Entradas virtuales (forzado)» en el panel de la derecha.
+pt: Para que a parte operativa comande a placa, escolha «Entradas virtuais (forçagem)» no painel da direita.
+de: Damit der Arbeitsteil die Platine steuert, im rechten Bereich „Virtuelle Eingänge (Forcen)“ wählen.
+it: Perché la parte operativa comandi la scheda, scegliete «Ingressi virtuali (forzatura)» nel pannello di destra.
+el: Για να ελέγχει το επιχειρησιακό μέρος την πλακέτα, επιλέξτε «Εικονικές είσοδοι (εξαναγκασμός)» στο δεξί πλαίσιο.
+zh: 要让操作部分控制开发板，请在右侧面板中选择“虚拟输入（强制）”。
+ru: Чтобы исполнительная часть управляла платой, выберите «Виртуальные входы (форсирование)» на правой панели.
+uk: Щоб виконавча частина керувала платою, виберіть «Віртуальні входи (форсування)» на правій панелі.
+ar: لكي يتحكم الجزء التشغيلي في اللوحة، اختر «مداخل افتراضية (فرض)» في اللوحة اليمنى.
+sq: Që pjesa operative të komandojë pllakën, zgjidhni «Hyrje virtuale (detyrim)» në panelin djathtas.
+
+fr: Cette carte ne permet pas de commander ses entrées depuis l'ordinateur : agissez sur les entrées câblées.
+en: This board does not allow its inputs to be controlled from the computer: use the wired inputs.
+es: Esta placa no permite mandar sus entradas desde el ordenador: actúe sobre las entradas cableadas.
+pt: Esta placa não permite comandar as entradas a partir do computador: atue nas entradas cabladas.
+de: Diese Platine erlaubt keine Steuerung ihrer Eingänge vom Computer: die verdrahteten Eingänge benutzen.
+it: Questa scheda non permette di comandare gli ingressi dal computer: agite sugli ingressi cablati.
+el: Αυτή η πλακέτα δεν επιτρέπει τον έλεγχο των εισόδων της από τον υπολογιστή: χρησιμοποιήστε τις καλωδιωμένες εισόδους.
+zh: 此开发板不支持从电脑控制其输入：请操作接线的输入。
+ru: Эта плата не позволяет управлять входами с компьютера: используйте подключённые входы.
+uk: Ця плата не дозволяє керувати входами з комп'ютера: використовуйте підключені входи.
+ar: لا تسمح هذه اللوحة بالتحكم في مداخلها من الحاسوب: استخدم المداخل الموصولة.
+sq: Kjo pllakë nuk lejon komandimin e hyrjeve nga kompjuteri: përdorni hyrjet e lidhura me kabllo.
+
+fr: Ce programme utilise des variables : il ne se traduit pas en ladder. S'il vient du GRAFCET, utilisez « Ladder direct », qui part du GRAFCET.
+en: This program uses variables: it cannot be translated into ladder. If it comes from the GRAFCET, use “Direct ladder”, which starts from the GRAFCET.
+es: Este programa usa variables: no se traduce a ladder. Si viene del GRAFCET, use «Ladder directo», que parte del GRAFCET.
+pt: Este programa usa variáveis: não se traduz em ladder. Se vem do GRAFCET, use «Ladder direto», que parte do GRAFCET.
+de: Dieses Programm verwendet Variablen: es lässt sich nicht in Ladder übersetzen. Kommt es aus dem GRAFCET, „Ladder direkt“ verwenden, das vom GRAFCET ausgeht.
+it: Questo programma usa variabili: non si traduce in ladder. Se viene dal GRAFCET, usate «Ladder diretto», che parte dal GRAFCET.
+el: Αυτό το πρόγραμμα χρησιμοποιεί μεταβλητές: δεν μεταφράζεται σε ladder. Αν προέρχεται από το GRAFCET, χρησιμοποιήστε «Άμεσο ladder», που ξεκινά από το GRAFCET.
+zh: 此程序使用了变量：无法转换为梯形图。如果它来自 GRAFCET，请使用“直接梯形图”，它会从 GRAFCET 生成。
+ru: Программа использует переменные: она не переводится в ladder. Если она получена из GRAFCET, используйте «Прямой ladder», который строится из GRAFCET.
+uk: Програма використовує змінні: вона не перекладається в ladder. Якщо вона отримана з GRAFCET, використовуйте «Прямий ladder», який будується з GRAFCET.
+ar: يستخدم هذا البرنامج متغيرات: لا يُترجم إلى ladder. إذا كان مأخوذًا من GRAFCET فاستخدم «Ladder مباشر» الذي ينطلق من GRAFCET.
+sq: Ky program përdor variabla: nuk përkthehet në ladder. Nëse vjen nga GRAFCET, përdorni «Ladder i drejtpërdrejtë», që nis nga GRAFCET.
+
+fr: Le Python a été modifié à la main et ne correspond plus aux blocs. Le remplacer par la traduction des blocs ? (Annuler : garder votre Python.)
+en: The Python was edited by hand and no longer matches the blocks. Replace it with the translation of the blocks? (Cancel: keep your Python.)
+es: El Python se modificó a mano y ya no corresponde a los bloques. ¿Sustituirlo por la traducción de los bloques? (Cancelar: conservar su Python.)
+pt: O Python foi modificado à mão e já não corresponde aos blocos. Substituí-lo pela tradução dos blocos? (Cancelar: manter o seu Python.)
+de: Das Python wurde von Hand geändert und passt nicht mehr zu den Blöcken. Durch die Übersetzung der Blöcke ersetzen? (Abbrechen: Ihr Python behalten.)
+it: Il Python è stato modificato a mano e non corrisponde più ai blocchi. Sostituirlo con la traduzione dei blocchi? (Annulla: mantenere il vostro Python.)
+el: Το Python τροποποιήθηκε με το χέρι και δεν αντιστοιχεί πια στα μπλοκ. Αντικατάσταση με τη μετάφραση των μπλοκ; (Άκυρο: διατήρηση του Python σας.)
+zh: Python 已被手动修改，与积木不再一致。要用积木的转换结果替换吗？（取消：保留您的 Python。）
+ru: Python изменён вручную и больше не соответствует блокам. Заменить его переводом блоков? (Отмена: оставить ваш Python.)
+uk: Python змінено вручну, і він більше не відповідає блокам. Замінити його перекладом блоків? (Скасувати: залишити ваш Python.)
+ar: عُدّل Python يدويًا ولم يعد يطابق الكتل. هل تريد استبداله بترجمة الكتل؟ (إلغاء: الاحتفاظ بـ Python الخاص بك.)
+sq: Python u ndryshua me dorë dhe nuk përputhet më me blloqet. Të zëvendësohet me përkthimin e blloqeve? (Anulo: mbaje Python-in tënd.)
+
+fr: Le C/C++ a été modifié à la main et ne correspond plus aux blocs. Le remplacer par la traduction des blocs ? (Annuler : garder votre C/C++.)
+en: The C/C++ was edited by hand and no longer matches the blocks. Replace it with the translation of the blocks? (Cancel: keep your C/C++.)
+es: El C/C++ se modificó a mano y ya no corresponde a los bloques. ¿Sustituirlo por la traducción de los bloques? (Cancelar: conservar su C/C++.)
+pt: O C/C++ foi modificado à mão e já não corresponde aos blocos. Substituí-lo pela tradução dos blocos? (Cancelar: manter o seu C/C++.)
+de: Das C/C++ wurde von Hand geändert und passt nicht mehr zu den Blöcken. Durch die Übersetzung der Blöcke ersetzen? (Abbrechen: Ihr C/C++ behalten.)
+it: Il C/C++ è stato modificato a mano e non corrisponde più ai blocchi. Sostituirlo con la traduzione dei blocchi? (Annulla: mantenere il vostro C/C++.)
+el: Το C/C++ τροποποιήθηκε με το χέρι και δεν αντιστοιχεί πια στα μπλοκ. Αντικατάσταση με τη μετάφραση των μπλοκ; (Άκυρο: διατήρηση του C/C++ σας.)
+zh: C/C++ 已被手动修改，与积木不再一致。要用积木的转换结果替换吗？（取消：保留您的 C/C++。）
+ru: C/C++ изменён вручную и больше не соответствует блокам. Заменить его переводом блоков? (Отмена: оставить ваш C/C++.)
+uk: C/C++ змінено вручну, і він більше не відповідає блокам. Замінити його перекладом блоків? (Скасувати: залишити ваш C/C++.)
+ar: عُدّل C/C++ يدويًا ولم يعد يطابق الكتل. هل تريد استبداله بترجمة الكتل؟ (إلغاء: الاحتفاظ بـ C/C++ الخاص بك.)
+sq: C/C++ u ndryshua me dorë dhe nuk përputhet më me blloqet. Të zëvendësohet me përkthimin e blloqeve? (Anulo: mbaje C/C++-in tënd.)
+
+fr: Il se trouve dans l'onglet « 🧩 Blocs / Python / C++ ». Le GRAFCET de ce projet est encore vide : dessinez-le ici, puis « ⟲ Depuis le GRAFCET » (onglet Blocs) refait le programme à partir du GRAFCET.
+en: It is in the “🧩 Blocks / Python / C++” tab. This project's GRAFCET is still empty: draw it here, then “⟲ From the GRAFCET” (Blocks tab) remakes the program from the GRAFCET.
+es: Está en la pestaña «🧩 Bloques / Python / C++». El GRAFCET de este proyecto aún está vacío: dibújelo aquí y luego «⟲ Desde el GRAFCET» (pestaña Bloques) rehace el programa a partir del GRAFCET.
+pt: Encontra-se no separador «🧩 Blocos / Python / C++». O GRAFCET deste projeto ainda está vazio: desenhe-o aqui e depois «⟲ A partir do GRAFCET» (separador Blocos) refaz o programa a partir do GRAFCET.
+de: Es befindet sich im Reiter „🧩 Blöcke / Python / C++“. Der GRAFCET dieses Projekts ist noch leer: hier zeichnen, dann erstellt „⟲ Aus dem GRAFCET“ (Reiter Blöcke) das Programm aus dem GRAFCET neu.
+it: Si trova nella scheda «🧩 Blocchi / Python / C++». Il GRAFCET di questo progetto è ancora vuoto: disegnatelo qui, poi «⟲ Dal GRAFCET» (scheda Blocchi) rifà il programma a partire dal GRAFCET.
+el: Βρίσκεται στην καρτέλα «🧩 Μπλοκ / Python / C++». Το GRAFCET αυτού του έργου είναι ακόμα κενό: σχεδιάστε το εδώ και μετά το «⟲ Από το GRAFCET» (καρτέλα Μπλοκ) ξαναφτιάχνει το πρόγραμμα από το GRAFCET.
+zh: 它位于“🧩 积木 / Python / C++”选项卡中。本项目的 GRAFCET 仍为空：请在这里绘制，然后在积木选项卡中点击“⟲ 从 GRAFCET 生成”，即可根据 GRAFCET 重新生成程序。
+ru: Она находится на вкладке «🧩 Блоки / Python / C++». GRAFCET этого проекта ещё пуст: нарисуйте его здесь, затем «⟲ Из GRAFCET» (вкладка Блоки) заново создаст программу из GRAFCET.
+uk: Вона на вкладці «🧩 Блоки / Python / C++». GRAFCET цього проєкту ще порожній: намалюйте його тут, потім «⟲ З GRAFCET» (вкладка Блоки) заново створить програму з GRAFCET.
+ar: يوجد في تبويب «🧩 كتل / Python / C++». مخطط GRAFCET لهذا المشروع ما زال فارغًا: ارسمه هنا، ثم يعيد «⟲ من GRAFCET» (تبويب الكتل) إنشاء البرنامج انطلاقًا من GRAFCET.
+sq: Ndodhet te skeda «🧩 Blloqe / Python / C++». GRAFCET i këtij projekti është ende bosh: vizatojeni këtu, pastaj «⟲ Nga GRAFCET» (skeda Blloqe) e ribën programin nga GRAFCET.

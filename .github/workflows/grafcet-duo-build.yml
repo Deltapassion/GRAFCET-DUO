@@ -1,0 +1,143 @@
+name: GRAFCET DUO - Compilation et publication
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publier les fichiers dans GitHub Releases après compilation
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: grafcet-duo-build-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    name: ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {platform: Windows-x64, os: windows-2022, target: win, arch: x64}
+          - {platform: macOS-Intel, os: macos-15-intel, target: mac, arch: x64}
+          - {platform: macOS-Apple-Silicon, os: macos-15, target: mac, arch: arm64}
+          - {platform: Linux-x64, os: ubuntu-24.04, target: linux, arch: x64}
+          - {platform: Linux-RaspberryPi-arm64, os: ubuntu-24.04-arm, target: linux, arch: arm64}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Préparer le HTML et les ressources
+        run: node packaging/ci/prepare.cjs
+      - name: Installer les dépendances Linux
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y fakeroot dpkg-dev rpm libfuse2t64
+      - name: Installer Electron et electron-builder
+        working-directory: desktop
+        shell: bash
+        run: |
+          if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+      - name: Compiler
+        working-directory: desktop
+        shell: bash
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+          TARGET: ${{ matrix.target }}
+          ARCH: ${{ matrix.arch }}
+        run: npx --no-install electron-builder --"$TARGET" --"$ARCH" --publish never
+      - name: Vérifier les fichiers produits
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+          ARCH: ${{ matrix.arch }}
+        run: |
+          python - <<'PY'
+          import os, pathlib, shutil
+          target=os.environ['TARGET']; arch=os.environ['ARCH']; dist=pathlib.Path('desktop/dist')
+          expected={'win':['GRAFCET-DUO-Windows-Setup.exe','GRAFCET-DUO-Windows-portable.exe',f'GRAFCET-DUO-Windows-{arch}.zip'], 'mac':[f'GRAFCET-DUO-macOS-{arch}.dmg',f'GRAFCET-DUO-macOS-{arch}.zip'], 'linux':[f'GRAFCET-DUO-Linux-{arch}.AppImage',f'GRAFCET-DUO-Linux-{arch}.deb',f'GRAFCET-DUO-Linux-{arch}.tar.gz']}[target]
+          out=pathlib.Path('release-files');out.mkdir(exist_ok=True)
+          for name in expected:
+              p=dist/name
+              if not p.is_file() or p.stat().st_size==0: raise SystemExit('Fichier de compilation absent : '+str(p))
+              shutil.copy2(p,out/name)
+              print(name,p.stat().st_size)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grafcet-${{ matrix.platform }}
+          path: release-files/*
+          if-no-files-found: error
+          compression-level: 0
+  web:
+    name: Version HTML autonome
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node packaging/ci/prepare.cjs
+      - run: |
+          mkdir -p release-files
+          cp GRAFCET-DUO.html release-files/
+          zip -j release-files/GRAFCET-DUO.zip GRAFCET-DUO.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grafcet-web
+          path: release-files/*
+          if-no-files-found: error
+  release:
+    name: Publier la Release GitHub
+    needs: [build, web]
+    if: github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && inputs.publish)
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: grafcet-*
+          path: release-files
+          merge-multiple: true
+      - name: Publier uniquement après réussite de toutes les compilations
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./desktop/package.json').version")
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="v$version"
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            test "$(git rev-list -n 1 "$tag")" = "$GITHUB_SHA" || { echo "Le tag $tag pointe vers un autre commit : utilisez une nouvelle version."; exit 1; }
+          fi
+          test "$(find release-files -maxdepth 1 -type f | wc -l)" -eq 15
+          (cd release-files && sha256sum * > SHA256SUMS.txt)
+          notes="NOUVEAUTES-$version.txt"
+          args=(--title "GRAFCET DUO $version" --target "$GITHUB_SHA")
+          if [ -f "$notes" ]; then args+=(--notes-file "$notes"); else args+=(--generate-notes); fi
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" release-files/* --clobber
+          else
+            gh release create "$tag" release-files/* "${args[@]}"
+          fi

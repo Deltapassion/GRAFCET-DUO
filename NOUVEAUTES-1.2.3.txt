@@ -1,0 +1,50 @@
+GRAFCET DUO 1.2.3 — nouveautés depuis la version 1.2.0
+Jacques Branas, en collaboration avec Claude.ai — licence GNU GPL v3
+
+========== 1.2.3 ==========
+Correcteur orthographique
+- Le texte « Fonctionnement à programmer » (scénario), le titre et les noms sont corrigés pendant la frappe :
+  les mots inconnus sont soulignés, clic droit pour les suggestions et « Ajouter au dictionnaire ».
+- Choix de la langue dans l'éditeur du scénario (✓ Orthographe) : langue du logiciel par défaut, ou français,
+  anglais, espagnol, portugais, allemand, italien, grec, russe, ukrainien, albanais. Arabe et chinois : pas de
+  dictionnaire disponible (le correcteur reste inactif pour ces langues).
+- Version installée : dictionnaires fournis avec le logiciel (dossier desktop/dicts, dictionnaires Hunspell
+  publiés avec Electron), fonctionne sans Internet. Version en ligne : correcteur du navigateur.
+- Les champs de code (réceptivités, actions, adresses) ne sont jamais soulignés.
+- Actif dès l'ouverture, sans réglage : dans la zone de saisie du fonctionnement, dans les zones de texte de la
+  partie opérative (curseur placé dans le texte à la création) et dans les commentaires du ladder ; le texte déjà
+  écrit est revérifié dès que le dictionnaire est prêt. Indicateur ✓ à côté du choix de la langue.
+
+Supervision avec entrées virtuelles (forçage)
+- Correction : les capteurs déjà actionnés au passage en forçage (par exemple fch, panier en haut) n'étaient pas
+  toujours transmis à la carte (deux écritures simultanées sur le port USB, la seconde était perdue). Les commandes
+  partent maintenant l'une après l'autre, et l'état complet des entrées virtuelles est renvoyé toutes les 2 s.
+- Autre système chargé pendant la supervision : le message « cliquez sur Transférer » apparaît si la carte contient
+  encore le programme précédent.
+
+Partie opérative : dossier complet
+- Bouton « 📦 Dossier complet » : un fichier .zip avec le projet complet (corrigé), le sujet élève, la partie
+  opérative (.gdpo), le dessin de la partie opérative (.svg), le GRAFCET corrigé (.svg), une fiche imprimable
+  (fonctionnement, dessin, variables et repères) et un LISEZ-MOI.
+- « Exporter » (.gdpo) enregistre toujours l'état actuel de la partie opérative (et non la version enregistrée
+  plus tôt dans la liste) et contient tout le projet (ladder, schéma…) ; « Système + GRAFCET corrigé » le restaure.
+
+========== 1.2.2 ==========
+- Correctif USB : choix du port COM toujours affiché, port libéré proprement.
+- Sécurité de la version installée : seule la page du logiciel accède aux fonctions locales ; liaison réseau
+  avec les cartes ESP32 authentifiée par code, limites de taille, vérification des adresses IP, masque et DNS.
+- Recherche réseau : paramètres détectés affichés en lecture seule (adresse, masque, passerelle, DNS, MAC).
+- Le mot de passe Wi-Fi et le code réseau ne sont jamais enregistrés dans les fichiers .grafcet exportés.
+- Contrôles supplémentaires du GRAFCET (numéros d'étapes et de transitions, liaisons) et des programmes générés.
+
+========== Mises à jour de décembre (depuis 1.2.0) ==========
+- Supervision des automates du commerce : Siemens LOGO! 8 (Ethernet, Modbus TCP, version installée),
+  LOGO! 0BA4 à 0BA6 (câble PC USB), Zelio Logic SR2 / SR3 (câble SR2USB01, lecture partielle).
+- Bibliothèque de la partie opérative : éclairage (spots, réglettes fluorescentes 1 et 2 tubes, dalle LED,
+  ampoule sur boîte Plexo, hublot, projecteur de scène, lyre motorisée), chauffage et ouvrants (radiateur,
+  climatisation, four, thermostat d'ambiance, volet roulant, store banne), accès et véhicules (boucle magnétique,
+  voiture, personne, digicode), trémie avec malaxeur, camion benne ou citerne, cuve chauffante, wagonnet de mine
+  et trémies motorisées ; côté de déchargement du wagonnet réglable.
+- Guide des temporisations dans le panneau d'une transition (durée, étape, correspondance dans le ladder).
+- Parties opératives modifiables (capteurs et moteurs retirables, décomposition en éléments), « Mes systèmes ».
+- Zoom dans chaque zone ; partie opérative à côté des blocs, du Python et du C/C++.

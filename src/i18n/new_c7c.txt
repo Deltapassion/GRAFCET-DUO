@@ -1,0 +1,77 @@
+fr: Retour au GRAFCET du projet : le ladder n'a pas été retouché, il suit de nouveau le GRAFCET.
+en: Back to the project's GRAFCET: the ladder was not edited, it follows the GRAFCET again.
+es: Vuelta al GRAFCET del proyecto: el ladder no se ha retocado, vuelve a seguir el GRAFCET.
+pt: Regresso ao GRAFCET do projeto: o ladder não foi retocado, volta a seguir o GRAFCET.
+de: Zurück zum GRAFCET des Projekts: das Ladder wurde nicht geändert, es folgt wieder dem GRAFCET.
+it: Ritorno al GRAFCET del progetto: il ladder non è stato ritoccato, segue di nuovo il GRAFCET.
+el: Επιστροφή στο GRAFCET του έργου: το ladder δεν τροποποιήθηκε, ακολουθεί ξανά το GRAFCET.
+zh: 已返回项目的 GRAFCET：梯形图未被修改，将重新跟随 GRAFCET。
+ru: Возврат к GRAFCET проекта: ladder не изменялся, он снова следует за GRAFCET.
+uk: Повернення до GRAFCET проєкту: ladder не змінювався, він знову стежить за GRAFCET.
+ar: العودة إلى GRAFCET الخاص بالمشروع: لم يُعدَّل ladder، وهو يتبع GRAFCET من جديد.
+sq: Kthim te GRAFCET i projektit: ladder nuk u ndryshua, ai ndjek sërish GRAFCET.
+
+fr: La carte branchée ({}) n'est pas celle choisie dans la liste « Carte » : choisissez la bonne carte (par exemple « Automate ESP32-S3 8 entrées / 8 relais » pour l'automate), puis recommencez.
+en: The connected board ({}) is not the one chosen in the “Board” list: choose the right board (for example “ESP32-S3 controller, 8 inputs / 8 relays” for the controller), then try again.
+es: La placa conectada ({}) no es la elegida en la lista «Placa»: elija la placa correcta (por ejemplo «Autómata ESP32-S3 8 entradas / 8 relés» para el autómata) y vuelva a intentarlo.
+pt: A placa ligada ({}) não é a escolhida na lista «Placa»: escolha a placa certa (por exemplo «Autómato ESP32-S3 8 entradas / 8 relés» para o autómato) e tente de novo.
+de: Die angeschlossene Platine ({}) ist nicht die in der Liste „Platine“ gewählte: die richtige Platine wählen (zum Beispiel „Steuerung ESP32-S3 8 Eingänge / 8 Relais“ für die Steuerung) und erneut versuchen.
+it: La scheda collegata ({}) non è quella scelta nell'elenco «Scheda»: scegliete la scheda giusta (per esempio «Automa ESP32-S3 8 ingressi / 8 relè» per l'automa), poi riprovate.
+el: Η συνδεδεμένη πλακέτα ({}) δεν είναι αυτή που επιλέχθηκε στη λίστα «Πλακέτα»: επιλέξτε τη σωστή πλακέτα (για παράδειγμα «Ελεγκτής ESP32-S3 8 είσοδοι / 8 ρελέ» για τον ελεγκτή) και δοκιμάστε ξανά.
+zh: 连接的开发板（{}）与“开发板”列表中选择的不一致：请选择正确的开发板（例如控制器请选“ESP32-S3 控制器 8 输入 / 8 继电器”），然后重试。
+ru: Подключённая плата ({}) не та, что выбрана в списке «Плата»: выберите правильную плату (например «Контроллер ESP32-S3, 8 входов / 8 реле» для контроллера) и повторите.
+uk: Підключена плата ({}) не та, що вибрана у списку «Плата»: виберіть правильну плату (наприклад «Контролер ESP32-S3, 8 входів / 8 реле» для контролера) і повторіть.
+ar: اللوحة الموصولة ({}) ليست اللوحة المختارة في قائمة «اللوحة»: اختر اللوحة الصحيحة (مثلًا «متحكم ESP32-S3 بـ 8 مداخل / 8 مرحلات» للمتحكم) ثم أعد المحاولة.
+sq: Pllaka e lidhur ({}) nuk është ajo e zgjedhur në listën «Pllaka»: zgjidhni pllakën e duhur (për shembull «Automat ESP32-S3 8 hyrje / 8 rele» për automatin), pastaj provoni përsëri.
+
+fr: Cet ordinateur n'est pas sur le même réseau que la carte (adresses de l'ordinateur : {}) : connectez-le au même Wi-Fi que la carte.
+en: This computer is not on the same network as the board (computer addresses: {}): connect it to the same Wi-Fi as the board.
+es: Este ordenador no está en la misma red que la placa (direcciones del ordenador: {}): conéctelo al mismo Wi-Fi que la placa.
+pt: Este computador não está na mesma rede que a placa (endereços do computador: {}): ligue-o ao mesmo Wi-Fi que a placa.
+de: Dieser Computer ist nicht im selben Netzwerk wie die Platine (Adressen des Computers: {}): mit demselben WLAN wie die Platine verbinden.
+it: Questo computer non è sulla stessa rete della scheda (indirizzi del computer: {}): collegatelo allo stesso Wi-Fi della scheda.
+el: Αυτός ο υπολογιστής δεν είναι στο ίδιο δίκτυο με την πλακέτα (διευθύνσεις υπολογιστή: {}): συνδέστε τον στο ίδιο Wi-Fi με την πλακέτα.
+zh: 本电脑与开发板不在同一网络（电脑地址：{}）：请连接到与开发板相同的 Wi-Fi。
+ru: Этот компьютер не в той же сети, что и плата (адреса компьютера: {}): подключите его к тому же Wi-Fi, что и плату.
+uk: Цей комп'ютер не в тій самій мережі, що й плата (адреси комп'ютера: {}): підключіть його до того самого Wi-Fi, що й плату.
+ar: هذا الحاسوب ليس على نفس شبكة اللوحة (عناوين الحاسوب: {}): صِله بنفس شبكة Wi-Fi التي تتصل بها اللوحة.
+sq: Ky kompjuter nuk është në të njëjtin rrjet me pllakën (adresat e kompjuterit: {}): lidheni me të njëjtin Wi-Fi si pllaka.
+
+fr: La carte répond bien sur le réseau : réessayez « Superviser ».
+en: The board does answer on the network: try “Monitor” again.
+es: La placa responde bien en la red: vuelva a intentar «Supervisar».
+pt: A placa responde na rede: tente de novo «Supervisionar».
+de: Die Platine antwortet im Netzwerk: „Überwachen“ erneut versuchen.
+it: La scheda risponde in rete: riprovate «Supervisionare».
+el: Η πλακέτα απαντά στο δίκτυο: δοκιμάστε ξανά «Επίβλεψη».
+zh: 开发板在网络上有响应：请再次点击“监控”。
+ru: Плата отвечает в сети: попробуйте «Мониторинг» ещё раз.
+uk: Плата відповідає в мережі: спробуйте «Моніторинг» ще раз.
+ar: اللوحة تستجيب على الشبكة: أعد محاولة «مراقبة».
+sq: Pllaka përgjigjet në rrjet: provoni sërish «Mbikëqyr».
+
+fr: Un appareil répond à cette adresse, mais pas le programme GRAFCET DUO : transférez le programme par USB (avec « ⚙ Réseau » réglé), puis réessayez.
+en: A device answers at this address, but not the GRAFCET DUO program: transfer the program by USB (with “⚙ Network” set), then try again.
+es: Un equipo responde en esta dirección, pero no el programa GRAFCET DUO: transfiera el programa por USB (con «⚙ Red» configurado) y vuelva a intentarlo.
+pt: Um aparelho responde neste endereço, mas não o programa GRAFCET DUO: transfira o programa por USB (com «⚙ Rede» configurado) e tente de novo.
+de: Ein Gerät antwortet unter dieser Adresse, aber nicht das GRAFCET-DUO-Programm: das Programm per USB übertragen (mit eingestelltem „⚙ Netzwerk“) und erneut versuchen.
+it: Un dispositivo risponde a questo indirizzo, ma non il programma GRAFCET DUO: trasferite il programma via USB (con «⚙ Rete» impostato), poi riprovate.
+el: Μια συσκευή απαντά σε αυτή τη διεύθυνση, αλλά όχι το πρόγραμμα GRAFCET DUO: μεταφέρετε το πρόγραμμα μέσω USB (με ρυθμισμένο το «⚙ Δίκτυο») και δοκιμάστε ξανά.
+zh: 该地址上有设备响应，但不是 GRAFCET DUO 程序：请用 USB 传输程序（并设置好“⚙ 网络”），然后重试。
+ru: По этому адресу отвечает устройство, но не программа GRAFCET DUO: передайте программу по USB (с настроенной «⚙ Сеть») и повторите.
+uk: За цією адресою відповідає пристрій, але не програма GRAFCET DUO: передайте програму через USB (з налаштованою «⚙ Мережа») і повторіть.
+ar: يستجيب جهاز على هذا العنوان، لكن ليس برنامج GRAFCET DUO: انقل البرنامج عبر USB (مع ضبط «⚙ الشبكة») ثم أعد المحاولة.
+sq: Një pajisje përgjigjet në këtë adresë, por jo programi GRAFCET DUO: transferoni programin me USB (me «⚙ Rrjeti» të rregulluar), pastaj provoni përsëri.
+
+fr: Cet ordinateur ne joint pas l'adresse {}. Si la carte indique bien cette adresse par l'USB, le partage de connexion du téléphone isole peut-être les appareils entre eux : essayez avec une box, ou avec un câble Ethernet direct.
+en: This computer cannot reach address {}. If the board does report this address over USB, the phone's hotspot may be isolating devices from each other: try with a router, or with a direct Ethernet cable.
+es: Este ordenador no alcanza la dirección {}. Si la placa indica esta dirección por USB, puede que el punto de acceso del teléfono aísle los equipos entre sí: pruebe con un router o con un cable Ethernet directo.
+pt: Este computador não alcança o endereço {}. Se a placa indica este endereço por USB, o hotspot do telemóvel pode estar a isolar os aparelhos entre si: experimente com um router ou com um cabo Ethernet direto.
+de: Dieser Computer erreicht die Adresse {} nicht. Meldet die Platine diese Adresse über USB, isoliert der Hotspot des Telefons vielleicht die Geräte voneinander: mit einem Router oder einem direkten Ethernet-Kabel versuchen.
+it: Questo computer non raggiunge l'indirizzo {}. Se la scheda indica questo indirizzo via USB, l'hotspot del telefono forse isola i dispositivi tra loro: provate con un router o con un cavo Ethernet diretto.
+el: Αυτός ο υπολογιστής δεν φτάνει στη διεύθυνση {}. Αν η πλακέτα δείχνει αυτή τη διεύθυνση μέσω USB, ίσως το hotspot του τηλεφώνου απομονώνει τις συσκευές μεταξύ τους: δοκιμάστε με router ή με απευθείας καλώδιο Ethernet.
+zh: 本电脑无法访问地址 {}。如果开发板通过 USB 显示的确实是这个地址，手机热点可能隔离了各设备：请改用路由器，或用网线直接连接。
+ru: Этот компьютер не может связаться с адресом {}. Если плата по USB сообщает именно этот адрес, точка доступа телефона, возможно, изолирует устройства друг от друга: попробуйте роутер или прямой кабель Ethernet.
+uk: Цей комп'ютер не може зв'язатися з адресою {}. Якщо плата через USB повідомляє саме цю адресу, точка доступу телефона, можливо, ізолює пристрої один від одного: спробуйте роутер або прямий кабель Ethernet.
+ar: لا يصل هذا الحاسوب إلى العنوان {}. إذا كانت اللوحة تعرض هذا العنوان عبر USB، فربما تعزل نقطة اتصال الهاتف الأجهزة عن بعضها: جرّب موجّهًا أو كابل Ethernet مباشرًا.
+sq: Ky kompjuter nuk e arrin adresën {}. Nëse pllaka e tregon këtë adresë me USB, pika e qasjes e telefonit ndoshta i izolon pajisjet nga njëra-tjetra: provoni me një ruter ose me një kabllo Ethernet direkte.
