@@ -15,6 +15,28 @@ puis obtenir les **programmes d'automates** : ladder Zelio avec sa fiche de sais
 
 **Vidéos de présentation :** [en français](https://youtu.be/1c9ry7XGq6Q) · [in English](https://youtu.be/XAFYucfxG_k)
 
+## Nouveautés de la version 1.2.4 — correctif de traduction
+
+- Recherche bornée de la situation stable dans les traductions Arduino, Python et blocs.
+- Initialisation et réactivation des étapes, mémoires, compteurs, fronts et sorties recalculés.
+- Affectations de broches communes aux générateurs ; rejet d'une affectation indisponible dans les blocs.
+- Actualisation des blocs, du Python et du C/C++ liés au GRAFCET après une modification.
+- 12 scénarios comparés au simulateur, sur 5 chemins de génération avec matériel simulé.
+
+Voir [NOUVEAUTES-1.2.4.txt](NOUVEAUTES-1.2.4.txt). Ce ZIP fournit le HTML autonome et les sources modifiées ; il ne contient pas de nouvel exécutable Windows. La compilation complète demande le dépôt source complet.
+
+## Nouveautés de la version 1.2.3
+
+- **Correcteur orthographique** pour le scénario « Fonctionnement à programmer », le titre et les noms : mots inconnus
+  soulignés, suggestions au clic droit, langue au choix (10 langues ; dictionnaires fournis avec la version installée,
+  sans Internet).
+- **📦 Dossier complet** d'une partie opérative : un .zip avec le projet corrigé, le sujet élève, le fichier .gdpo,
+  les dessins et une fiche imprimable.
+- Supervision des automates **LOGO!** et **Zelio**, nombreux nouveaux appareils dans la bibliothèque (éclairage, chauffage,
+  volets, véhicules, digicode, malaxeur, camions, cuve chauffante), guide des temporisations, sécurité renforcée (1.2.2).
+
+Détail : [NOUVEAUTES-1.2.3.txt](NOUVEAUTES-1.2.3.txt)
+
 ## Nouveautés de la version 1.1.0
 
 - **Transfert direct, sans aucun autre logiciel** : bouton **⬇ Transférer** du mode *Transfert / supervision*.

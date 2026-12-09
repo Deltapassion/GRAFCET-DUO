@@ -108,9 +108,25 @@ const GC = (function () {
   // Actions :  KM1 (continue)   KM1 si a (conditionnelle)
   //            KM1:=1  KM1:=0 (mémorisées à l'activation)
   //            C1+  (incrémente le compteur)   C1:=0 (remise à zéro)
+  //            LCD1 "Pièces : " C1   OLED3 "…"   SEG C1   MSG "Cycle terminé" (affichages)
+  const DISP_RE = /^(LCD[12]|OLED[1-8]|SEG|MSG)\s+(?!(?:si|if)\b)(.+)$/i;
+  function parseDisp(s) {
+    const m = s.match(DISP_RE); if (!m) return null;
+    const dev = m[1].toUpperCase(), items = [];
+    const re = /"([^"]*)"|«\s?([^»]*?)\s?»|([A-Za-z_]\w*)|(\S)/g;
+    let x;
+    while ((x = re.exec(m[2]))) {
+      if (x[1] !== undefined || x[2] !== undefined) items.push({ t: 's', v: x[1] !== undefined ? x[1] : x[2] });
+      else if (x[3]) items.push({ t: 'v', v: x[3] });
+      else throw new Error('affichage : mettez le texte entre guillemets, par exemple ' + dev + ' "Bonjour"');
+    }
+    if (!items.length) throw new Error('affichage vide');
+    return { type: 'disp', dev, key: dev, items, src: s };
+  }
   function parseAction(src) {
     const s = String(src).trim();
     if (!s) return null;
+    const dsp = parseDisp(s); if (dsp) return dsp;
     let m = s.match(/^([A-Za-z_]\w*)\s*(?:\+\+|\+|:=\s*\1\s*\+\s*1)$/);
     if (m && isCounterName(m[1])) return { type: 'inc', name: m[1], src: s };
     // sorties de vérins : A+ / A- (sortie et rentrée de tige)
@@ -147,13 +163,18 @@ const GC = (function () {
     const types = mapping.types || {};
     const errors = [];
     const steps = model.steps.map((s) => ({ ...s, acts: [] }));
-    const byId = {}, byNum = {};
+    const byId = Object.create(null), byNum = Object.create(null);
     steps.forEach((s) => {
+      if(byId[s.id] || !Number.isSafeInteger(s.num) || s.num<0)errors.push({where:'X'+s.num,msg:'identifiant ou numéro d’étape invalide'});
       byId[s.id] = s;
       if (byNum[s.num] !== undefined) errors.push({ where: 'X' + s.num, msg: 'numéro d\'étape utilisé deux fois' });
       byNum[s.num] = s;
     });
+    const transitionNums = new Set();
     const trans = model.transitions.map((t) => {
+      if (!Number.isSafeInteger(t.num) || t.num < 0 || transitionNums.has(t.num)) errors.push({where:'t'+t.num,id:t.id,msg:'numéro de transition invalide ou utilisé deux fois'});
+      transitionNums.add(t.num);
+      if (t.up.some(id => !byId[id]) || t.down.some(id => !byId[id])) errors.push({where:'t'+t.num,id:t.id,msg:'liaison vers une étape inexistante'});
       let ast = null;
       try { ast = parseExpr(t.rec); } catch (e) { errors.push({ where: 't' + t.num, id: t.id, msg: e.message }); ast = { op: 'const', v: 0 }; }
       const up = t.up.filter((id) => byId[id]);
@@ -163,8 +184,13 @@ const GC = (function () {
       return { ...t, ast, up, down };
     });
     steps.forEach((s) => {
-      (s.actions || []).forEach((a) => {
-        try { const p = parseAction(a); if (p) s.acts.push(p); } catch (e) { errors.push({ where: 'X' + s.num, id: s.id, msg: e.message }); }
+      s.disp = [];
+      (s.actions || []).filter((a) => String(a).trim()).forEach((a, i) => {
+        try {
+          const p = parseAction(a); if (!p) return;
+          p.i = i; // place de la case d'action (surbrillance en simulation)
+          if (p.type === 'disp') s.disp.push(p); else s.acts.push(p);
+        } catch (e) { errors.push({ where: 'X' + s.num, id: s.id, msg: e.message }); }
       });
     });
     if (!steps.some((s) => s.initial)) errors.push({ where: 'GRAFCET', msg: 'aucune étape initiale' });
@@ -180,7 +206,7 @@ const GC = (function () {
         case 'var': if (!isStepName(ast.name)) readNames.add(ast.name);
           else if (!byNum[+ast.name.slice(1)]) errors.push({ where, msg: 'l\'étape ' + ast.name + ' n\'existe pas' });
           break;
-        case 'rise': case 'fall': readNames.add(ast.name); edges[ast.op + ':' + ast.name] = { kind: ast.op, name: ast.name, key: ast.op + ':' + ast.name }; break;
+        case 'rise': case 'fall': if (!isStepName(ast.name)) readNames.add(ast.name); else if (!byNum[+ast.name.slice(1)]) errors.push({where, msg: 'Étape inexistante : '+ast.name}); edges[ast.op + ':' + ast.name] = { kind: ast.op, name: ast.name, key: ast.op + ':' + ast.name }; break;
         case 'timer': {
           const k = 't' + ast.step + '_' + ast.ms;
           if (!byNum[ast.step]) errors.push({ where, msg: 'temporisation sur une étape X' + ast.step + ' inexistante' });
@@ -196,6 +222,17 @@ const GC = (function () {
       else actNames.add(a.name);
       if (a.cond) walk(a.cond, 'X' + s.num);
     }));
+    // valeurs montrées par les affichages : compteurs, étapes, variables
+    let hasDisp = false;
+    steps.forEach((s) => s.disp.forEach((d) => {
+      hasDisp = true;
+      d.items.forEach((it) => {
+        if (it.t !== 'v') return;
+        if (isCounterName(it.v)) counters.add(it.v);
+        else if (isStepName(it.v)) { if (!byNum[+it.v.slice(1)]) errors.push({ where: 'X' + s.num, id: s.id, msg: 'l\'étape ' + it.v + ' n\'existe pas' }); }
+        else readNames.add(it.v);
+      });
+    }));
     const outputs = [], internals = [];
     [...actNames].sort(natCmp).forEach((n) => {
       const ty = types[n] || (/^(M|B)\d/i.test(n) ? 'internal' : 'output');
@@ -206,7 +243,7 @@ const GC = (function () {
     const transSorted = [...trans].sort((a, b) => a.num - b.num);
 
     // contrôles de cohérence sur les sorties
-    const kinds = {};
+    const kinds = Object.create(null);
     steps.forEach((s) => s.acts.forEach((a) => { (kinds[a.name] = kinds[a.name] || new Set()).add(a.type); }));
     const warnings = [];
     Object.keys(kinds).forEach((n) => {
@@ -214,8 +251,9 @@ const GC = (function () {
       if ((k.has('cont') || k.has('cond')) && (k.has('set') || k.has('reset')))
         warnings.push(n + ' est à la fois une action continue et mémorisée : à éviter (la norme le déconseille).');
     });
+    if (hasDisp) warnings.push('Les actions d\'affichage (LCD, OLED, 7 segments, MSG) fonctionnent en simulation et sur ESP32 / Raspberry Pi Pico ; les autres automates les ignorent.');
     return {
-      steps: stepsSorted, trans: transSorted, byId, byNum, inputs, outputs, internals,
+      hasDisp, steps: stepsSorted, trans: transSorted, byId, byNum, inputs, outputs, internals,
       counters: [...counters].sort(natCmp), timers: Object.values(timers), edges: Object.values(edges), errors, warnings,
     };
   }
@@ -234,11 +272,12 @@ const GC = (function () {
       this.cnt = {}; c.counters.forEach((n) => (this.cnt[n] = 0));
       this.store = {}; this.vals = {};
       this.prevIn = { ...this.inputs };
-      this.prevVals = {};
+      this.prevVals = {}; this.prevSteps = new Set();
       this.lastEdge = {};
       this.initDone = false;
       this.trState = {};
       this.cycles = 0;
+      this.disp = {}; this.msgs = [];
       this.X.forEach((id) => this.activate(id));
       this.computeOutputs();
       this.initDone = true;
@@ -253,6 +292,11 @@ const GC = (function () {
         else if (a.type === 'inc') this.cnt[a.name] = (this.cnt[a.name] || 0) + 1;
         else if (a.type === 'creset') this.cnt[a.name] = 0;
       });
+      (s.disp || []).forEach((d) => { if (d.dev === 'MSG') { this.msgs.push(this.dispText(d)); if (this.msgs.length > 200) this.msgs.shift(); } });
+    }
+    // texte d'une action d'affichage : textes et valeurs (compteur, étape, variable)
+    dispText(d) {
+      return d.items.map((it) => (it.t === 's' ? it.v : isCounterName(it.v) ? String(this.cnt[it.v] || 0) : String(this.val(it.v)))).join('');
     }
     val(name, edgeOK) {
       if (isStepName(name)) { const s = this.c.byNum[+name.slice(1)]; return s && this.X.has(s.id) ? 1 : 0; }
@@ -261,8 +305,8 @@ const GC = (function () {
       return 0;
     }
     edgeVal(kind, name) {
-      const cur = name in this.inputs ? this.inputs[name] : this.vals[name];
-      const prev = name in this.inputs ? this.prevIn[name] : this.prevVals[name];
+      const cur = this.val(name);
+      const prev = isStepName(name) ? this.prevSteps.has(this.c.byNum[+name.slice(1)]?.id) : name in this.inputs ? this.prevIn[name] : this.prevVals[name];
       return kind === 'rise' ? (cur && !prev ? 1 : 0) : (!cur && prev ? 1 : 0);
     }
     timerDone(step, ms) {
@@ -283,7 +327,7 @@ const GC = (function () {
         case 'or': return ast.a.some((x) => this.ev(x, edgeOK)) ? 1 : 0;
         case 'not': return this.ev(ast.x, edgeOK) ? 0 : 1;
         case 'var': return this.val(ast.name);
-        case 'rise': case 'fall': return edgeOK ? this.edgeVal(ast.op, ast.name) : 0;
+        case 'rise': case 'fall': return edgeOK ? (this.lastEdge[ast.op+':'+ast.name] ?? this.edgeVal(ast.op, ast.name)) : 0;
         case 'timer': return this.timerDone(ast.step, ast.ms);
         case 'cmp': return this.cmpVal(ast.name, ast.cmp, ast.val);
       }
@@ -296,13 +340,19 @@ const GC = (function () {
       this.active = {};
       c.steps.forEach((s) => {
         if (!this.X.has(s.id)) return;
-        s.acts.forEach((a, i) => {
+        s.acts.forEach((a, k) => {
+          const i = a.i != null ? a.i : k;
           if (a.type === 'cont') { v[a.name] = 1; this.active[s.id + ':' + i] = 1; }
           else if (a.type === 'cond') { if (this.ev(a.cond, false)) { v[a.name] = 1; this.active[s.id + ':' + i] = 1; } }
           else this.active[s.id + ':' + i] = 1;
         });
       });
       this.vals = v;
+      // affichages des étapes actives (mis à jour tant que l'étape est active ; le texte reste ensuite)
+      c.steps.forEach((s) => {
+        if (!this.X.has(s.id)) return;
+        (s.disp || []).forEach((d) => { this.active[s.id + ':' + d.i] = 1; if (d.dev !== 'MSG') this.disp[d.dev] = this.dispText(d); });
+      });
     }
     updateTrState(edgeOK) {
       const st = {};
@@ -322,6 +372,7 @@ const GC = (function () {
       this.lastEdge = {};
       c.edges.forEach((e) => (this.lastEdge[e.key] = this.edgeVal(e.kind, e.name)));
       this.updateTrState(true);
+      this.prevIn = { ...this.inputs }; this.prevVals = { ...this.vals }; this.prevSteps = new Set(this.X);
       const firstState = this.trState;
       while (guard++ < 100) {
         const fire = c.trans.filter((t) => t.up.length && t.up.every((id) => this.X.has(id)) && this.ev(t.ast, edgeOK));
@@ -330,7 +381,7 @@ const GC = (function () {
         fire.forEach((t) => { t.up.forEach((id) => rem.add(id)); t.down.forEach((id) => add.add(id)); });
         rem.forEach((id) => this.X.delete(id));
         add.forEach((id) => this.X.add(id));       // priorité à l'activation
-        add.forEach((id) => this.activate(id));
+        c.steps.forEach(s => { if (add.has(s.id)) this.activate(s.id); });
         this.computeOutputs();
         edgeOK = false;
       }
@@ -338,8 +389,6 @@ const GC = (function () {
       this.updateTrState(false);
       // garde la trace des réceptivités vraies au début du cycle (fronts)
       Object.keys(firstState).forEach((k) => { if (firstState[k].rc) this.trState[k].seen = 1; });
-      this.prevIn = { ...this.inputs };
-      this.prevVals = { ...this.vals };
       return guard > 100 ? 'boucle' : null;
     }
   }
@@ -454,16 +503,60 @@ const GC = (function () {
     generic: { brand: 'Schneider', range: 'Zelio Logic', label: 'Zelio (générique)', in: null, out: null, sup: 'dc', outA: 8 },
     SR2A101FU: { brand: 'Schneider', range: 'Zelio Logic', ref: 'SR2A101FU', label: 'Schneider SR2A101FU — 100-240 V AC, 6 entrées 230 V AC, 4 sorties relais 8 A (sans afficheur)', in: ['I1', 'I2', 'I3', 'I4', 'I5', 'I6'], out: ['Q1', 'Q2', 'Q3', 'Q4'], sup: 'ac', display: false, outA: 8 },
     SR2B121BD: { brand: 'Schneider', range: 'Zelio Logic', ref: 'SR2B121BD', label: 'Schneider SR2B121BD — 24 V DC, 8 entrées (IB à IE : aussi analogiques 0-10 V), 4 sorties relais 8 A', in: ['I1', 'I2', 'I3', 'I4', 'IB', 'IC', 'ID', 'IE'], analog: ['IB', 'IC', 'ID', 'IE'], out: ['Q1', 'Q2', 'Q3', 'Q4'], sup: 'dc', outA: 8 },
+    SR2B201BD: { brand: 'Schneider', range: 'Zelio Logic', ref: 'SR2B201BD', label: 'Schneider SR2B201BD — 24 V DC, 12 entrées (IB à IG : aussi analogiques 0-10 V), 8 sorties relais 8 A', in: ['I1', 'I2', 'I3', 'I4', 'I5', 'I6', 'IB', 'IC', 'ID', 'IE', 'IF', 'IG'], analog: ['IB', 'IC', 'ID', 'IE', 'IF', 'IG'], out: ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8'], sup: 'dc', outA: 8 },
     SR2E201BD: { brand: 'Schneider', range: 'Zelio Logic', ref: 'SR2E201BD', label: 'Schneider SR2E201BD — 24 V DC, 12 entrées (IB à IG : aussi analogiques 0-10 V), 8 sorties relais', in: ['I1', 'I2', 'I3', 'I4', 'I5', 'I6', 'IB', 'IC', 'ID', 'IE', 'IF', 'IG'], analog: ['IB', 'IC', 'ID', 'IE', 'IF', 'IG'], out: ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8'], sup: 'dc', outA: 8 },
     CD12: { brand: 'Crouzet', range: 'Millenium 3', ref: 'CD12 (24 V DC)', label: 'Crouzet Millenium 3 CD12 — 24 V DC, 8 entrées (IB à IE : aussi analogiques 0-10 V), 4 sorties relais 8 A', in: ['I1', 'I2', 'I3', 'I4', 'IB', 'IC', 'ID', 'IE'], analog: ['IB', 'IC', 'ID', 'IE'], out: ['O1', 'O2', 'O3', 'O4'], sup: 'dc', outA: 8 },
     CD20: { brand: 'Crouzet', range: 'Millenium 3', ref: 'CD20 (24 V DC)', label: 'Crouzet Millenium 3 CD20 — 24 V DC, 12 entrées (IB à IG : aussi analogiques 0-10 V), 8 sorties relais 8 A', in: ['I1', 'I2', 'I3', 'I4', 'I5', 'I6', 'IB', 'IC', 'ID', 'IE', 'IF', 'IG'], analog: ['IB', 'IC', 'ID', 'IE', 'IF', 'IG'], out: ['O1', 'O2', 'O3', 'O4', 'O5', 'O6', 'O7', 'O8'], sup: 'dc', outA: 8 },
     RX03T: { brand: 'RX', range: 'RX03T', ref: 'RX03T', label: 'Automate RX03T (12-24 V DC, repères type Mitsubishi FX) — 8 entrées NPN X00 à X07 (commun XCOM), 7 sorties transistor Y00 à Y06 (communs YCOM)', in: ['X00', 'X01', 'X02', 'X03', 'X04', 'X05', 'X06', 'X07'], out: ['Y00', 'Y01', 'Y02', 'Y03', 'Y04', 'Y05', 'Y06'], sup: 'rx', outT: 'npn', display: false },
+    // automate ESP32-S3 (Waveshare ESP32-S3-ETH-8DI-8RO) : programmé directement par GRAFCET DUO (carte « esp8 »)
+    // entrées optocouplées bidirectionnelles 5-36 V : COM au 0 V → entrée active quand elle reçoit le +24 V (comme un automate classique)
+    ESP8DI8RO: { brand: 'Waveshare', range: 'ESP32-S3', ref: 'ESP32-S3-ETH-8DI-8RO', label: 'Automate ESP32-S3 Waveshare ESP32-S3-ETH-8DI-8RO — 7-36 V DC, 8 entrées DI1 à DI8 (5-36 V, commun COM), 8 sorties relais CH1 à CH8 10 A (NO / COM / NC)', in: ['DI1', 'DI2', 'DI3', 'DI4', 'DI5', 'DI6', 'DI7', 'DI8'], out: ['CH1', 'CH2', 'CH3', 'CH4', 'CH5', 'CH6', 'CH7', 'CH8'], sup: 'w8', outT: 'relay3', display: false, outA: 10, target: 'esp8' },
+    // cartes programmées directement par GRAFCET DUO (MicroPython ou moteur Arduino) : la colonne Automate
+    // est la même que celle de la carte (onglet Transfert) ; schéma de raccordement en 3,3 V / 5 V
+    ESP32DK: { brand: 'Espressif', range: 'ESP32', ref: 'ESP32 DevKit (WROOM-32)', label: 'Carte ESP32 DevKit (WROOM-32) — 3,3 V : entrées par contact vers le GND, sorties 3,3 V vers un module relais', in: ['GPIO32', 'GPIO33', 'GPIO25', 'GPIO26', 'GPIO27', 'GPIO14', 'GPIO13', 'GPIO4'], out: ['GPIO23', 'GPIO22', 'GPIO21', 'GPIO19', 'GPIO18', 'GPIO5', 'GPIO17', 'GPIO16'], sup: 'mcu', board: 'esp32', display: false, target: 'esp32' },
+    ESP32S3DK: { brand: 'Espressif', range: 'ESP32-S3', ref: 'ESP32-S3 DevKitC-1', label: 'Carte ESP32-S3 DevKitC-1 — 3,3 V : entrées par contact vers le GND, sorties 3,3 V vers un module relais', in: ['GPIO4', 'GPIO5', 'GPIO6', 'GPIO7', 'GPIO15', 'GPIO16', 'GPIO17', 'GPIO18'], out: ['GPIO8', 'GPIO9', 'GPIO10', 'GPIO11', 'GPIO12', 'GPIO13', 'GPIO14', 'GPIO21'], sup: 'mcu', board: 'esp32s3', display: false, target: 'esp32s3' },
+    PICO: { brand: 'Raspberry Pi', range: 'Pico', ref: 'Raspberry Pi Pico', label: 'Carte Raspberry Pi Pico — 3,3 V : entrées par contact vers le GND, sorties 3,3 V vers un module relais', in: ['GP2', 'GP3', 'GP4', 'GP5', 'GP6', 'GP7', 'GP8', 'GP9', 'GP10', 'GP11', 'GP12', 'GP13'], out: ['GP16', 'GP17', 'GP18', 'GP19', 'GP20', 'GP21', 'GP22', 'GP15'], sup: 'mcu', board: 'pico', display: false, target: 'pico' },
+    UNO: { brand: 'Arduino', range: 'Uno', ref: 'Arduino Uno / Nano', label: 'Carte Arduino Uno / Nano — 5 V : entrées par contact vers le GND, sorties 5 V vers un module relais', in: ['D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'D9', 'A0', 'A1', 'A2', 'A3'], out: ['D10', 'D11', 'D12', 'D13', 'A4', 'A5'], sup: 'mcu', board: 'arduino', display: false, target: 'arduino' },
     LOGO1224RCE: { brand: 'Siemens', range: 'LOGO!', ref: 'LOGO! 12/24RCE', label: 'Siemens LOGO! 12/24RCE — 12/24 V DC, 8 entrées (I1, I2, I7, I8 : aussi analogiques 0-10 V), 4 sorties relais 10 A', in: ['I1', 'I2', 'I3', 'I4', 'I5', 'I6', 'I7', 'I8'], analog: ['I1', 'I2', 'I7', 'I8'], out: ['Q1', 'Q2', 'Q3', 'Q4'], sup: 'logo', outA: 10 },
+    LOGO24RCE: { brand: 'Siemens', range: 'LOGO!', ref: 'LOGO! 24RCE', label: 'Siemens LOGO! 24RCE — 24 V AC/DC, 8 entrées 24 V AC/DC, 4 sorties relais 10 A', in: ['I1', 'I2', 'I3', 'I4', 'I5', 'I6', 'I7', 'I8'], out: ['Q1', 'Q2', 'Q3', 'Q4'], sup: 'logo', outA: 10 },
+    LOGO24RCEDM8: { brand: 'Siemens', range: 'LOGO!', ref: 'LOGO! 24RCE + DM8 24R', label: 'Siemens LOGO! 24RCE + module DM8 24R — 24 V AC/DC, 12 entrées, 8 sorties relais (Q5 à Q8 : 5 A)', in: ['I1', 'I2', 'I3', 'I4', 'I5', 'I6', 'I7', 'I8', 'I9', 'I10', 'I11', 'I12'], out: ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8'], sup: 'logo', outA: 5 },
   };
+  // repère d'un automate programmé par GRAFCET DUO (module ESP32-S3) : « 3 » → DI3 en entrée, CH3 en sortie
+  function normW8(v, isIn) {
+    const t = String(v == null ? '' : v).trim().toUpperCase(), m = t.match(/^(?:DI|IN|I|CH|R|K|Q|O)?\s*([1-8])$/);
+    return m ? (isIn ? 'DI' : 'CH') + m[1] : t;
+  }
+  // repère d'une carte : « 32 » → GPIO32 (ESP32), GP2 (Pico), D2 (Arduino) ; module ESP32-S3 : DI3 / CH3
+  function normPin(model, v, isIn) {
+    if (!model || model.target === 'esp8') return normW8(v, isIn);
+    const t = String(v == null ? '' : v).trim().toUpperCase();
+    if (model.board === 'arduino') return /^\d+$/.test(t) ? 'D' + t : t;
+    const m = t.match(/^(?:GPIO|GP|IO|D)?\s*(\d+)$/);
+    return m ? (model.board === 'pico' ? 'GP' : 'GPIO') + m[1] : t;
+  }
+  // valeur rangée dans la colonne de la carte (numéro de broche, comme à la saisie dans cette colonne)
+  function rawPin(model, v) {
+    if (!model || model.target === 'esp8') return v;
+    return String(v).replace(model.board === 'arduino' ? /^D(?=\d)/i : /^(GPIO|GP|IO|D)/i, '');
+  }
+  // repères imposés pour un automate lié à une carte (module ESP32-S3, cartes) : ceux de la colonne de la carte, et les repères valides de la colonne Automate
+  function syncedOverrides(comp, mapping, model) {
+    const z = mapping.zelio || {}, e = mapping[model.target] || {}, o = {};
+    comp.inputs.forEach((n) => { const v = e[n] != null && e[n] !== '' ? normPin(model, e[n], true) : z[n]; if (v && model.in.includes(v)) o[n] = v; });
+    comp.outputs.forEach((n) => { const v = e[n] != null && e[n] !== '' ? normPin(model, e[n], false) : z[n]; if (v && model.out.includes(v)) o[n] = v; });
+    Object.keys(z).forEach((n) => { if (!(n in o) && !comp.inputs.includes(n) && !comp.outputs.includes(n)) o[n] = z[n]; });
+    return o;
+  }
+  // changement d'automate (onglet Affectation, schéma de raccordement) ; un automate lié à une carte devient aussi la carte du transfert
+  function useModel(mapping, key) {
+    const m = ZELIO_MODELS[key]; if (!m) return;
+    mapping.zelioModel = key;
+    if (m.target) mapping.target = m.target;
+  }
   function allocate(comp, mapping, method) {
     mapping = mapping || {};
-    const ovr = mapping.zelio || {};
     const model = ZELIO_MODELS[mapping.zelioModel] || ZELIO_MODELS.generic;
+    const ovr = model.target ? syncedOverrides(comp, mapping, model) : mapping.zelio || {};
     const al = { in: {}, out: {}, step: {}, tr: {}, internal: {}, timer: {}, counter: {}, edge: {}, emem: {}, aux: [], init: null, mList: [] };
     const used = new Set(Object.values(ovr));
     let iI = 0, iQ = 0, iM = 0;
@@ -775,10 +868,12 @@ const GC = (function () {
   const ARD_OUT = ['10', '11', '12', '13', 'A4', 'A5'];
   function arduinoPins(comp, mapping) {
     const ap = (mapping && mapping.arduino) || {};
-    const p = {};
-    let i = 0, o = 0;
-    comp.inputs.forEach((n) => (p[n] = ap[n] || ARD_IN[i++] || '?'));
-    comp.outputs.forEach((n) => (p[n] = ap[n] || ARD_OUT[o++] || '?'));
+    const p = {}, raw = (v) => String(v).trim().toUpperCase().replace(/^D(?=\d)/, '');
+    // les broches imposées ne sont pas redonnées aux autres variables (même ordre que la colonne Automate « carte Arduino »)
+    const taken = new Set(comp.inputs.concat(comp.outputs).filter((n) => ap[n]).map((n) => raw(ap[n])));
+    const next = (list) => { const v = list.find((x) => !taken.has(x)); if (v !== undefined) taken.add(v); return v || '?'; };
+    comp.inputs.forEach((n) => (p[n] = ap[n] ? raw(ap[n]) : next(ARD_IN)));
+    comp.outputs.forEach((n) => (p[n] = ap[n] ? raw(ap[n]) : next(ARD_OUT)));
     return p;
   }
   function cExpr(ast, comp) {
@@ -791,8 +886,7 @@ const GC = (function () {
         if (isStepName(ast.name)) { const s = comp.byNum[+ast.name.slice(1)]; return 'X[' + comp.steps.indexOf(s) + ']'; }
         return 'v_' + safe(ast.name);
       }
-      case 'rise': return '(v_' + safe(ast.name) + ' && !p_' + safe(ast.name) + ')';
-      case 'fall': return '(!v_' + safe(ast.name) + ' && p_' + safe(ast.name) + ')';
+      case 'rise': case 'fall': return '(edgeOK && edge_' + comp.edges.findIndex(e=>e.kind===ast.op&&e.name===ast.name) + ')';
       case 'timer': { const s = comp.byNum[ast.step]; const i = comp.steps.indexOf(s); return '(X[' + i + '] && (now - tAct[' + i + '] >= ' + ast.ms + 'UL))'; }
       case 'cmp': return '(c_' + safe(ast.name) + ' ' + (ast.cmp === '=' ? '==' : ast.cmp === '<>' ? '!=' : ast.cmp) + ' ' + ast.val + ')';
     }
@@ -820,44 +914,34 @@ const GC = (function () {
     comp.counters.forEach((n) => L.push('int c_' + safe(n) + ' = 0;'));
     L.push('unsigned long lastFrame = 0;');
     L.push('');
+    const vars = comp.inputs.concat(comp.outputs, comp.internals), logical=comp.outputs.concat(comp.internals);
+    const activate=(s,i,ind)=>{L.push(ind+'tAct['+i+'] = now;'); s.acts.forEach(a=>{const n=safe(a.name), cmd={set:'m_'+n+' = true;',reset:'m_'+n+' = false;',inc:'c_'+n+'++;',creset:'c_'+n+' = 0;'}[a.type];if(cmd)L.push(ind+cmd);});};
+    const calc=(ind)=>{
+      logical.forEach(n=>L.push(ind+'v_'+safe(n)+' = '+(stored.has(n)?'m_'+safe(n):'false')+';'));
+      logical.forEach(n=>{const terms=[];comp.steps.forEach((s,i)=>s.acts.forEach(a=>{if(a.name===n&&a.type==='cont')terms.push('X['+i+']');if(a.name===n&&a.type==='cond')terms.push('(X['+i+'] && ('+cExpr(a.cond,comp)+'))');}));L.push(ind+'bool next_'+safe(n)+' = '+['v_'+safe(n),...terms].join(' || ')+';');});
+      logical.forEach(n=>L.push(ind+'v_'+safe(n)+' = next_'+safe(n)+';'));
+    };
     L.push('void setup() {');
     comp.inputs.forEach((n) => L.push('  pinMode(' + pins[n] + ', ' + (pull ? 'INPUT_PULLUP' : 'INPUT') + ');'));
     comp.outputs.forEach((n) => L.push('  pinMode(' + pins[n] + ', OUTPUT);'));
-    L.push('  Serial.begin(115200);');
+    L.push('  Serial.begin(115200);','  unsigned long now = millis();','  bool edgeOK = false;');
+    comp.edges.forEach((e,i)=>L.push('  bool edge_'+i+' = false;'));
     L.push('  for (int i = 0; i < NSTEPS; i++) { X[i] = false; XP[i] = false; tAct[i] = 0; }');
-    comp.steps.forEach((s, i) => { if (s.initial) L.push('  X[' + i + '] = true;   // étape initiale X' + s.num); });
-    L.push('}');
-    L.push('');
-    L.push('void loop() {');
-    L.push('  unsigned long now = millis();');
-    L.push('  // 1) Lecture des entrées');
-    comp.inputs.forEach((n) => { const nf = typeof RT !== 'undefined' && RT.isNF(mapping, n); L.push('  v_' + safe(n) + ' = (digitalRead(' + pins[n] + ') ' + (nf ? '!=' : '==') + ' ' + (pull ? 'LOW' : 'HIGH') + ');' + (nf ? '   // contact à ouverture (NF) : ' + n + ' = 1 quand le circuit s\'ouvre' : '')); });
-    L.push('  // 2) Conditions de franchissement');
-    comp.trans.forEach((t) => L.push('  t' + t.num + ' = ' + t.up.map((id) => 'X[' + idx(id) + ']').join(' && ') + ' && (' + cExpr(t.ast, comp) + ');'));
-    L.push('  // 3) Évolution : désactivation puis activation');
-    comp.trans.forEach((t) => L.push('  if (t' + t.num + ') { ' + t.up.map((id) => 'X[' + idx(id) + '] = false;').join(' ') + ' }'));
-    comp.trans.forEach((t) => L.push('  if (t' + t.num + ') { ' + t.down.map((id) => 'X[' + idx(id) + '] = true;').join(' ') + ' }'));
-    L.push('  // 4) Activations : départ des temporisations et actions mémorisées');
-    comp.steps.forEach((s, i) => {
-      const acts = s.acts.filter((a) => !['cont', 'cond'].includes(a.type));
-      const body = ['tAct[' + i + '] = now;'].concat(acts.map((a) => ({ set: 'm_' + safe(a.name) + ' = true;', reset: 'm_' + safe(a.name) + ' = false;', inc: 'c_' + safe(a.name) + '++;', creset: 'c_' + safe(a.name) + ' = 0;' }[a.type])));
-      L.push('  if (X[' + i + '] && !XP[' + i + ']) { ' + body.join(' ') + ' }   // X' + s.num);
-    });
-    L.push('  for (int i = 0; i < NSTEPS; i++) XP[i] = X[i];');
-    L.push('  // 5) Sorties');
-    comp.outputs.concat(comp.internals).forEach((n) => {
-      const terms = [];
-      comp.steps.forEach((s, i) => s.acts.forEach((a) => {
-        if (a.name !== n) return;
-        if (a.type === 'cont') terms.push('X[' + i + ']');
-        if (a.type === 'cond') terms.push('(X[' + i + '] && (' + cExpr(a.cond, comp) + '))');
-      }));
-      if (stored.has(n)) terms.push('m_' + safe(n));
-      L.push('  v_' + safe(n) + ' = ' + (terms.length ? terms.join(' || ') : 'false') + ';');
-    });
-    comp.outputs.forEach((n) => L.push('  digitalWrite(' + pins[n] + ', v_' + safe(n) + ' ? HIGH : LOW);'));
-    L.push('  // 6) Mémoire du cycle précédent (fronts)');
-    comp.inputs.concat(comp.outputs, comp.internals).forEach((n) => L.push('  p_' + safe(n) + ' = v_' + safe(n) + ';'));
+    comp.steps.forEach((s,i)=>{if(s.initial)L.push('  X['+i+'] = true;');});
+    comp.steps.forEach((s,i)=>{if(s.initial)activate(s,i,'  ');});
+    calc('  ');
+    L.push('}','','void loop() {','  unsigned long now = millis();','  // Lecture unique des entrées');
+    comp.inputs.forEach((n) => { const nf = typeof RT !== 'undefined' && RT.isNF(mapping, n); L.push('  v_' + safe(n) + ' = (digitalRead(' + pins[n] + ') ' + (nf ? '!=' : '==') + ' ' + (pull ? 'LOW' : 'HIGH') + ');'); });
+    comp.edges.forEach((e,i)=>{const j=comp.steps.indexOf(comp.byNum[+e.name.slice(1)]),v=isStepName(e.name)?'X['+j+']':'v_'+safe(e.name),p=isStepName(e.name)?'XP['+j+']':'p_'+safe(e.name); L.push('  bool edge_'+i+' = '+(e.kind==='rise'?v+' && !'+p:'!'+v+' && '+p)+';');});
+    vars.forEach(n=>L.push('  p_'+safe(n)+' = v_'+safe(n)+';'));
+    L.push('  for (int i = 0; i < NSTEPS; i++) XP[i] = X[i];','  bool edgeOK = true;','  // Recherche de stabilité (100 évolutions maximum)','  for (int guard = 0; guard < 100; guard++) {');
+    comp.trans.forEach(t=>L.push('    t'+t.num+' = '+(t.up.length?t.up.map(id=>'X['+idx(id)+']').join(' && ')+' && ('+cExpr(t.ast,comp)+')':'false')+';'));
+    L.push('    if (!('+ (comp.trans.map(t=>'t'+t.num).join(' || ')||'false') +')) break;');
+    comp.trans.forEach(t=>L.push('    if (t'+t.num+') { '+t.up.map(id=>'X['+idx(id)+'] = false;').join(' ')+' }'));
+    comp.trans.forEach(t=>L.push('    if (t'+t.num+') { '+t.down.map(id=>'X['+idx(id)+'] = true;').join(' ')+' }'));
+    comp.steps.forEach((s,i)=>{const inc=comp.trans.filter(t=>t.down.includes(s.id)).map(t=>'t'+t.num);if(inc.length){L.push('    if ('+inc.join(' || ')+') {');activate(s,i,'      ');L.push('    }');}});
+    L.push('    edgeOK = false;');calc('    ');L.push('  }','  edgeOK = false;');calc('  ');
+    comp.outputs.forEach(n=>L.push('  digitalWrite('+pins[n]+', v_'+safe(n)+' ? HIGH : LOW);'));
     L.push('  // 7) Trame de supervision (toutes les 100 ms)');
     L.push('  if (now - lastFrame >= 100) {');
     L.push('    lastFrame = now;');
@@ -889,9 +973,10 @@ const GC = (function () {
       E: (f.E || '').split(',').filter((x) => x !== '').map(Number),
       T: (f.T || '').split('').map((c) => c === '1'),
       H: f.H !== undefined && f.H !== '' ? +f.H : null,
+      F: f.F === '1', // entrées virtuelles (forçage depuis GRAFCET DUO) actives dans la carte
     };
   }
 
-  return { ZELIO_MODELS, tokenize, parseExpr, parseAction, compile, Sim, segments, exprText, exprHTML, fmtMs, dnf, allocate, genLadder, zelioText, equations, genST, genArduino, arduinoPins, parseFrame, esc, isStepName, natCmp };
+  return { DISP_RE, ZELIO_MODELS, normW8, normPin, rawPin, syncedOverrides, useModel, tokenize, parseExpr, parseAction, compile, Sim, segments, exprText, exprHTML, fmtMs, dnf, allocate, genLadder, zelioText, equations, genST, genArduino, arduinoPins, parseFrame, esc, isStepName, natCmp };
 })();
 if (typeof module !== 'undefined') module.exports = GC;

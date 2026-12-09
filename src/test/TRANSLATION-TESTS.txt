@@ -1,0 +1,7 @@
+Tests de traduction 1.2.4
+Depuis la racine du ZIP extrait :
+  python src/test/translation_generate.py
+  python src/test/translation_python.py
+  python src/test/translation_cpp.py
+Dépendances : Python 3, Playwright et Chromium (GD_CHROMIUM permet de définir son chemin), compilateur g++ pour la dernière commande.
+Le générateur charge le HTML dans Chromium, sérialise de vrais blocs Blockly et produit translation-results.json. Les deux autres scripts exécutent les programmes avec interfaces et horloge simulées et comparent les résultats au simulateur. Aucun transfert matériel.

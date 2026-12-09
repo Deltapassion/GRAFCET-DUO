@@ -1,0 +1,30 @@
+GRAFCET DUO 1.2.4 — correctif de traduction (9 décembre 2026)
+
+INSTALLATION
+1. Sauvegarder les projets .grafcet depuis la version précédente.
+2. Ouvrir GRAFCET-DUO.html dans Chrome ou Edge (notamment pour Web Serial).
+3. Ouvrir un projet, choisir la carte et vérifier les affectations.
+4. Dans Blocs / Python / C++, cliquer sur « Depuis le GRAFCET » pour retraduire.
+5. Simuler avant tout transfert vers une carte. Tester sans actionneur dangereux.
+
+CORRECTIONS
+- Inventaire des fronts sur étapes Xn (pas de fausse entrée physique).
+- Lecture des entrées et mémoire des fronts au début du cycle ; fronts utilisés lors de la première évolution.
+- Franchissements simultanés : calcul des FT, désactivation, activation, puis actions mémorisées.
+- Évolutions successives dans le même cycle ; limite de 100 évolutions pour éviter une boucle infinie.
+- Initialisation des actions mémorisées et compteurs Arduino ; temporisations relancées lors des activations.
+- Variables logiques et mémoires séparées dans les blocs ; sorties écrites après les évolutions, non entre deux étapes transitoires.
+- Affichages LCD/OLED/SEG recalculés en fin de cycle ; MSG à l'activation.
+- Affectations des broches : priorité aux affectations du projet, contrôle des conflits et des broches disponibles dans les blocs. Les banques fixes des blocs ne sont pas élargies.
+- Actualisation des programmes liés au GRAFCET à la modification des affectations ; refus de lancer une traduction liée non actualisée si la traduction échoue.
+
+VALIDATION SUR PC
+12 scénarios : cascade, front sortie, mémoire interne, initialisation, front étape, fronts montant/descendant, divergence/convergence ET, temporisation, compteur, réactivation, étape sans transition, action conditionnelle.
+5 chemins par scénario : Python des blocs, C/C++ retraduit en Python, Python généré directement, C/C++ des blocs compilé avec g++, Arduino généré compilé avec g++.
+6 cycles par scénario avec entrées et temps simulés. Comparaison des étapes, des valeurs des sorties/mémoires et des compteurs : 60/60 comparaisons de scénarios réussies.
+Chargement de l'application et de vrais espaces Blockly dans Chromium headless : pas d'erreur JavaScript observée pendant ces essais.
+Test affectation GPIO33 en entrée et GPIO22 en sortie : respectée ; GPIO25 en sortie hors banque fixe : refus explicite.
+
+LIMITES
+Les programmes ne sont pas certifiés pour des fonctions de sécurité. Le temps réel, l'USB, le Wi-Fi, les afficheurs physiques, la supervision et la chaîne Arduino embarquée (RT/firmware) n'ont pas été validés sur carte. Le firmware RT existant et les moteurs Ladder/ST ne sont pas réécrits dans ce correctif. La limite existante de 8 compteurs et 8 temporisations dans les blocs est conservée. Un GRAFCET instable doit être corrigé, et les projets utilisant des fronts doivent être vérifiés avant transfert. Les tests ne couvrent pas toutes les combinaisons possibles.
+Le ZIP initial est une archive de mise à jour partielle : build.js dépend de sources absentes (bibliothèques, firmware et autres modules). Le HTML a été reconstruit par remplacement des cinq modules exacts dans le HTML 1.2.3 autonome, en conservant toutes les autres ressources intégrées. Le numéro de version des sources desktop a été modifié, mais aucun nouvel EXE n'a été compilé. La notice PDF 1.2.3 reste utilisable ; elle n'a pas été modifiée.

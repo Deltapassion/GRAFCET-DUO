@@ -1,7 +1,7 @@
 {
   "name": "grafcet-duo",
   "productName": "GRAFCET DUO",
-  "version": "1.0.0",
+  "version": "1.2.4",
   "description": "GRAFCET, ladder, simulation, parties opératives animées, transfert direct vers Arduino, Raspberry Pi Pico et Raspberry Pi, programmes d'automates (Zelio, LOGO!, Millenium, OpenPLC)",
   "homepage": "https://deltapassion.github.io/GRAFCET-DUO/",
   "author": {
@@ -16,7 +16,8 @@
   },
   "devDependencies": {
     "electron": "^45.5.0",
-    "electron-builder": "^26.0.0"
+    "electron-builder": "^26.0.0",
+    "resedit": "^2.0.0"
   },
   "build": {
     "appId": "io.github.deltapassion.grafcetduo",
@@ -30,9 +31,10 @@
       "main.js",
       "preload.js",
       "icon.png",
-      "app/**"
+      "app/**",
+      "dicts/**"
     ],
-    "afterPack": "./signer-mac.js",
+    "afterPack": "./afterpack.js",
     "win": {
       "target": [
         {
@@ -46,10 +48,17 @@
           "arch": [
             "x64"
           ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
         }
       ],
       "icon": "build/icon.png",
-      "artifactName": "GRAFCET-DUO-Windows-${arch}.${ext}"
+      "artifactName": "GRAFCET-DUO-Windows-${arch}.${ext}",
+      "signAndEditExecutable": false
     },
     "nsis": {
       "oneClick": false,
@@ -88,6 +97,9 @@
       "maintainer": "Jacques Branas <deltapassion@gmx.com>",
       "synopsis": "GRAFCET, simulation et programmes d'automates",
       "artifactName": "GRAFCET-DUO-Linux-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "GRAFCET-DUO-Windows-portable.${ext}"
     }
   }
 }
